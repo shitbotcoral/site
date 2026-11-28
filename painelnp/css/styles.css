@@ -1,0 +1,87 @@
+﻿body { font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #f5f5f5; }
+::-webkit-scrollbar-thumb { background: #171717; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+.toast-enter { animation: slideInRight 0.2s ease-out forwards; }
+
+.tab-btn { color: #525252; }
+.tab-btn:hover { color: #0a0a0a; }
+.tab-btn.active { background-color: #0a0a0a; color: #ffffff; }
+.sort-btn.active { background-color: #0a0a0a; color: #ffffff; border-color: #0a0a0a; }
+
+.rota-dropzone.drag-over { outline: 3px dashed #dc2626; outline-offset: -3px; background-color: #fef2f2; }
+.card-rota-draggable { cursor: grab; }
+.card-rota-draggable:active { cursor: grabbing; opacity: 0.7; }
+
+.np-pin {
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 9999px; border: 2.5px solid #ffffff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4); color: #ffffff;
+    font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 10px;
+}
+
+.np-pin-wrapper { position: relative; display: flex; align-items: center; justify-content: center; }
+.np-pin-order-badge {
+    position: absolute; top: -6px; right: -7px; min-width: 16px; height: 16px;
+    padding: 0 3px; border-radius: 9999px; background-color: #ffffff; color: #0a0a0a;
+    border: 2px solid #0a0a0a; font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.35);
+}
+
+.card-dragging { opacity: 0.45; border-style: dashed !important; border-color: #dc2626 !important; transform: scale(0.98); }
+.drop-indicator-top { box-shadow: 0 -4px 0 0 #dc2626 !important; margin-top: 8px !important; position: relative; }
+.drop-indicator-top::before {
+    content: "➔ Inserir aqui"; position: absolute; top: -15px; left: 6px;
+    background: #dc2626; color: #ffffff; font-size: 9px; font-weight: 800;
+    padding: 1px 6px; border-radius: 4px; text-transform: uppercase; z-index: 20;
+}
+
+/* Modo Mapa Expandido (Tela Cheia) */
+.mapa-fullscreen {
+    position: fixed !important;
+    inset: 14px !important;
+    z-index: 60 !important;
+    height: calc(100vh - 28px) !important;
+    width: calc(100vw - 28px) !important;
+    box-shadow: 0 0 0 9999px rgba(10, 10, 10, 0.75) !important;
+}
+
+@media print {
+    @page { size: A4 portrait; margin: 8mm; }
+    body { background: #ffffff !important; margin: 0 !important; padding: 0 !important; }
+    main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+    .no-print { display: none !important; }
+    #view-etiquetas { display: block !important; }
+    #print-area {
+        display: grid !important; grid-template-columns: repeat(2, 1fr) !important;
+        gap: 4mm !important; width: 100% !important; max-width: 100% !important;
+    }
+    .etiqueta {
+        width: 94mm !important; height: 66mm !important; border: 2px solid #000000 !important;
+        border-radius: 0 !important; padding: 3.5mm !important; box-sizing: border-box !important;
+        page-break-inside: avoid !important; break-inside: avoid !important;
+        display: flex !important; flex-direction: column !important;
+        justify-content: space-between !important; background-color: #ffffff !important;
+        box-shadow: none !important; margin: 0 !important;
+    }
+    .print-bg-black { background-color: #000000 !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .print-bg-red { background-color: #dc2626 !important; color: #ffffff !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .obs-input::placeholder { color: transparent !important; opacity: 0 !important; }
+    .obs-input { border: none !important; border-bottom: 1px solid #525252 !important; background: transparent !important; padding: 0 !important; }
+}
