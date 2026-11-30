@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pista & Lucro">
+  <meta name="theme-color" content="#0D1117">
+  <link rel="manifest" href="manifest.json">
+  <title>Pista & Lucro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="badge-live">CICLO MENSAL</span>
+      <h1>Pista &amp; Lucro</h1>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <div class="month-pill">
+        <button onclick="mudarMes(-1)">‹</button>
+        <span id="mes-atual-label">Nov/2026</span>
+        <button onclick="mudarMes(1)">›</button>
+      </div>
+      <button class="btn-primary-sm" onclick="abrirModalTurno()">+ Turno</button>
+    </div>
+  </header>
+
+  <main id="app-content">
+    <!-- ABA 1: PAINEL MENSAL -->
+    <section id="tab-painel" class="tab-view active">
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <small>Bruto no Mês</small>
+          <strong id="kpi-bruto">R$ 0,00</strong>
+        </div>
+        <div class="card kpi">
+          <small>Gastos no Mês</small>
+          <strong id="kpi-gastos" class="txt-red">R$ 0,00</strong>
+        </div>
+        <div class="card kpi full">
+          <div class="row-between">
+            <div>
+              <small>Salário Limpo no Mês</small>
+              <strong id="kpi-liquido" class="txt-green big-num">R$ 0,00</strong>
+            </div>
+            <div class="right-info">
+              <small id="kpi-rkm">R$ 0,00/km</small>
+              <small id="kpi-rh">R$ 0,00/h</small>
+              <small id="kpi-dias-rodados" class="txt-muted">0 dias</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- META MENSAL + RITMO DIÁRIO -->
+      <div class="card">
+        <div class="row-between">
+          <h3>Meta Mensal (Salário Limpo)</h3>
+          <button class="btn-ghost" onclick="editarMetaMensal()">Configurar</button>
+        </div>
+        <div class="row-between mt-8">
+          <span id="meta-atual-txt">R$ 0,00</span>
+          <span id="meta-alvo-txt" class="txt-muted">de R$ 4.000,00</span>
+        </div>
+        <div class="progress-bg"><div id="meta-bar" class="progress-fill"></div></div>
+        <small id="meta-falta-txt" class="txt-muted block mt-6">Faltam R$ 4.000,00 no mês.</small>
+      </div>
+
+      <!-- GRÁFICO COMPARATIVO DO MÊS -->
+      <div class="card">
+        <h3>Raio-X do Mês</h3>
+        <div class="chart-bars">
+          <div class="bar-group">
+            <div class="bar-track"><div id="bar-bruto" class="bar-col bg-blue" style="height:10%"></div></div>
+            <small>Bruto</small>
+          </div>
+          <div class="bar-group">
+            <div class="bar-track"><div id="bar-gasto" class="bar-col bg-red" style="height:10%"></div></div>
+            <small>Gastos</small>
+          </div>
+          <div class="bar-group">
+            <div class="bar-track"><div id="bar-potes" class="bar-col bg-amber" style="height:10%"></div></div>
+            <small>Cofrinhos</small>
+          </div>
+          <div class="bar-group">
+            <div class="bar-track"><div id="bar-livre" class="bar-col bg-green" style="height:10%"></div></div>
+            <small>Salário</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- CALCULADORA REVERSA DO DIA -->
+      <div class="card">
+        <h3>Calculadora de Meta do Dia</h3>
+        <small class="txt-muted">Quanto quer tirar limpo (Salário) hoje?</small>
+        <div class="calc-row mt-8">
+          <input type="number" id="calc-desejado" placeholder="Ex: 160" oninput="calcularReverso()">
+          <div class="calc-result">
+            <small>Faça bruto na Uber:</small>
+            <strong id="calc-resultado" class="txt-green">R$ 0,00</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: COFRINHOS MENSAIS -->
+    <section id="tab-cofrinhos" class="tab-view">
+      <div class="row-between mb-12">
+        <div>
+          <h2>Cofrinhos do Mês</h2>
+          <small class="txt-muted">Defina % ou R$ fixo por turno</small>
+        </div>
+        <button class="btn-primary-sm" onclick="abrirModal('modal-meta')">+ Novo Pote</button>
+      </div>
+      <div id="lista-cofrinhos"></div>
+    </section>
+
+    <!-- ABA 3: GASOLINA & CARRO -->
+    <section id="tab-carro" class="tab-view">
+      <div class="row-between mb-12">
+        <h2>Gasolina &amp; Oficina</h2>
+        <button class="btn-primary-sm" onclick="abrirModalAbastecer()">+ Abastecer</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <small>Média Consumo</small>
+          <strong id="kpi-kml" class="txt-green">-- km/l</strong>
+        </div>
+        <div class="card kpi">
+          <small>Custo Gasolina/KM</small>
+          <strong id="kpi-custo-km" class="txt-amber">R$ 0,00/km</strong>
+        </div>
+      </div>
+
+      <!-- ALERTA OFICINA URGENTE -->
+      <div class="card border-amber">
+        <div class="row-between">
+          <h3>Alertas Críticos do Carro</h3>
+          <span class="tag-amber">Urgente</span>
+        </div>
+        <div class="manut-item mt-8">
+          <div>
+            <strong>Sistema de Freio</strong>
+            <small class="block txt-muted">Revisar pastilhas e discos</small>
+          </div>
+          <button class="btn-ghost" onclick="alternarStatusManut('freio')" id="btn-freio">Pendente</button>
+        </div>
+        <div class="manut-item">
+          <div>
+            <strong>Correia Dentada</strong>
+            <small class="block txt-muted">Troca preventiva</small>
+          </div>
+          <button class="btn-ghost" onclick="alternarStatusManut('correia')" id="btn-correia">Pendente</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Abastecimentos do Mês</h3>
+        <div id="lista-abastecimentos" class="mt-8"></div>
+      </div>
+    </section>
+
+    <!-- ABA 4: DIAS & EXTRATO -->
+    <section id="tab-extrato" class="tab-view">
+      <div class="row-between mb-12">
+        <h2>Dias &amp; Extrato</h2>
+        <button class="btn-ghost" onclick="abrirModalDespesa()">+ Despesa Extra</button>
+      </div>
+
+      <div class="card">
+        <div class="row-between">
+          <h3>Turnos do Mês</h3>
+          <button class="btn-danger-sm" onclick="limparTurnosMes()">Limpar Mês</button>
+        </div>
+        <small class="txt-muted block mt-6">Edite ou apague qualquer dia (recalcula o mês).</small>
+        <div id="lista-dias" class="mt-8"></div>
+      </div>
+
+      <div class="card">
+        <h3>Melhores Dias da Semana (Ganho/Hora)</h3>
+        <div id="ranking-dias" class="mt-8"></div>
+      </div>
+
+      <div class="card">
+        <h3>Despesas Extras &amp; Baixas</h3>
+        <div id="lista-extrato" class="mt-8"></div>
+      </div>
+
+      <div class="card">
+        <h3>Planilha &amp; Backup (iPhone ⇄ PC)</h3>
+        <div class="btn-stack mt-8">
+          <button class="btn-outline" onclick="exportarCSV()">Baixar Planilha Excel (.CSV)</button>
+          <button class="btn-outline" onclick="copiarBackup()">Copiar Código de Backup</button>
+          <button class="btn-outline" onclick="restaurarBackup()">Colar / Restaurar Backup</button>
+          <button class="btn-danger-outline" onclick="resetarSistemaGeral()">Zerar Aplicativo Completo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR FIXA (IPHONE 12) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="mudarAba('painel', this)">
+      <span>📊</span><small>Mês</small>
+    </button>
+    <button class="nav-item" onclick="mudarAba('cofrinhos', this)">
+      <span>🐷</span><small>Cofrinhos</small>
+    </button>
+    <button class="nav-item" onclick="mudarAba('carro', this)">
+      <span>⛽</span><small>Gasolina</small>
+    </button>
+    <button class="nav-item" onclick="mudarAba('extrato', this)">
+      <span>📅</span><small>Dias</small>
+    </button>
+  </nav>
+
+  <!-- MODAL FECHAR / EDITAR TURNO -->
+  <div id="modal-turno" class="modal">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3 id="modal-turno-titulo">Fechar Turno</h3>
+        <button class="btn-close" onclick="fecharModal('modal-turno')">✕</button>
+      </div>
+      <input type="hidden" id="turno-edit-id">
+      <div class="row-2">
+        <div>
+          <label>Data do Turno</label>
+          <input type="date" id="turno-data">
+        </div>
+        <div>
+          <label>Ganho Bruto App (R$)</label>
+          <input type="number" step="0.01" id="turno-bruto" placeholder="Ex: 328.21" oninput="atualizarPreviewDivisao()">
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>KM Inicial (Painel)</label>
+          <input type="number" step="0.1" id="turno-kmi" placeholder="Ex: 54120">
+        </div>
+        <div>
+          <label>KM Final (Painel)</label>
+          <input type="number" step="0.1" id="turno-kmf" placeholder="Ex: 54295">
+        </div>
+      </div>
+      <div class="row-2">
+        <div>
+          <label>Horas Online (Ex: 7.5)</label>
+          <input type="number" step="0.1" id="turno-horas" placeholder="Ex: 7.0">
+        </div>
+        <div>
+          <label>Lanche / Extra Hoje (R$)</label>
+          <input type="number" step="0.01" id="turno-lanche" placeholder="0.00" oninput="atualizarPreviewDivisao()">
+        </div>
+      </div>
+      <div id="preview-divisao" class="preview-box"></div>
+      <button class="btn-primary-full mt-12" onclick="salvarTurno()">Salvar Turno</button>
+    </div>
+  </div>
+
+  <!-- MODAL ABASTECER -->
+  <div id="modal-abastecer" class="modal">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3>Registrar Abastecimento</h3>
+        <button class="btn-close" onclick="fecharModal('modal-abastecer')">✕</button>
+      </div>
+      <label>Data do Abastecimento</label>
+      <input type="date" id="abast-data">
+      <div class="row-2">
+        <div>
+          <label>Valor Pago (R$)</label>
+          <input type="number" step="0.01" id="abast-valor" placeholder="Ex: 150.00" oninput="previewLitros()">
+        </div>
+        <div>
+          <label>Preço do Litro (R$)</label>
+          <input type="number" step="0.01" id="abast-preco" placeholder="Ex: 5.89" oninput="previewLitros()">
+        </div>
+      </div>
+      <small id="abast-litros-preview" class="txt-green block mb-8">Litros estimados: 0,00 L</small>
+      <label>KM Atual no Painel (p/ média km/l)</label>
+      <input type="number" step="0.1" id="abast-km" placeholder="Ex: 54295">
+      <label>Forma de Pagamento</label>
+      <select id="abast-pgto">
+        <option value="fatura">Cartão de Crédito (Somar na Fatura)</option>
+        <option value="caixa">Dinheiro / Saldo do Caixa</option>
+      </select>
+      <button class="btn-primary-full mt-12" onclick="salvarAbastecimento()">Salvar Abastecimento</button>
+    </div>
+  </div>
+
+  <!-- MODAL NOVA META / COFRINHO -->
+  <div id="modal-meta" class="modal">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3>Criar Novo Cofrinho Mensal</h3>
+        <button class="btn-close" onclick="fecharModal('modal-meta')">✕</button>
+      </div>
+      <label>Nome do Objetivo (Ex: Bola, IPVA, Freio)</label>
+      <input type="text" id="meta-nome" placeholder="Ex: Bola de Futebol">
+      <label>Valor Alvo no Mês (R$ - Opcional)</label>
+      <input type="number" step="0.01" id="meta-valor" placeholder="Ex: 250.00">
+      <label>Como guardar por turno?</label>
+      <select id="meta-modo">
+        <option value="pct">Porcentagem (%) do dia</option>
+        <option value="fixo">Valor Fixo (R$) por dia</option>
+      </select>
+      <label>Valor (% ou R$ por turno)</label>
+      <input type="number" step="0.01" id="meta-regra-val" placeholder="Ex: 10">
+      <button class="btn-primary-full mt-12" onclick="criarCofrinho()">Adicionar Cofrinho</button>
+    </div>
+  </div>
+
+  <!-- MODAL DESPESA EXTRA -->
+  <div id="modal-despesa" class="modal">
+    <div class="modal-box">
+      <div class="row-between mb-12">
+        <h3>Lançar Despesa Extra</h3>
+        <button class="btn-close" onclick="fecharModal('modal-despesa')">✕</button>
+      </div>
+      <label>Data da Despesa</label>
+      <input type="date" id="desp-data">
+      <label>Descrição (Ex: Água, Lavagem, Óleo)</label>
+      <input type="text" id="desp-desc" placeholder="Ex: Lavagem simples">
+      <label>Valor (R$)</label>
+      <input type="number" step="0.01" id="desp-valor" placeholder="Ex: 35.00">
+      <button class="btn-primary-full mt-12" onclick="salvarDespesaExtra()">Registrar Despesa</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
