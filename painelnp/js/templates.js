@@ -1,95 +1,14 @@
 ﻿window.NP = window.NP || {};
-
 NP.templates = (function () {
-    const MODELOS = {
-        rota_hoje: `Fala, {nome}! Tudo certo? 🏴‍☠️🇾🇪
-
-Boas notícias: o seu pedido *({pedido})* tá saindo pra jogo hoje! 🏍️🔥
-
-Confere os detalhes da entrega:
-👕 *Item:* {item}
-🚚 *Modalidade:* {entrega}
-📍 *Endereço:* {endereco}
-
-Deixa alguém de sobreaviso no endereço pra receber o manto! Qualquer imprevisto, dá um salve por aqui. Vamo simbora! 🐍🏟️`,
-
-        arruda_confirmacao: `Fala, {nome}! Tudo certo? 🏴‍☠️🇾🇪
-
-Seu pedido *({pedido})* foi anotado com sucesso por aqui! ✅🏟️
-
-Confere os detalhes do manto:
-👕 *Item:* {item}
-🚚 *Entrega:* {entrega}
-📍 *Endereço:* {endereco}
-
-A produção tá a todo vapor e os envios/entregas começam a partir do dia *26 de novembro* 🔥📦. Assim que o teu manto sair pra jogo, a gente te avisa por aqui!
-
-Qualquer dúvida ou ajuste nos dados, é só dar um salve. Vamo simbora! 🐍✨`,
-
-        pos_venda: `Fala, {nome}! Tudo tranquilo? 🏴‍☠️🇾🇪
-
-Passando aqui pra fazer um pós-venda rápido e confirmar se o seu pedido *({pedido})* chegou tudo certinho por aí. 📦
-
-Pra gente continuar melhorando por aqui, queria te pedir duas notas rápidas, de 0 a 10:
-👕 *Nota pro Produto:* (A camisa atendeu as expectativas?)
-💬 *Nota pro Atendimento:* (Como foi a entrega e o nosso atendimento?)
-
-Pode mandar a real e responder aqui mesmo!
-Tamo junto. Saudações tricolores! 🐍🔥`,
-
-        rastreio_correios: `Fala, {nome}! Tudo certo? 🏴‍☠️🇾🇪
-
-Boas notícias: o seu pedido *({pedido})* já foi postado nos Correios e o manto tá a caminho! 📦🔥
-
-Segue o código de rastreio pra você acompanhar a viagem:
-🔎 *Código:* {rastreio}
-🔗 *Rastreio direto:* https://rastreamento.correios.com.br/app/index.php
-
-Você pode acompanhar cada passo direto pelo site ou app dos Correios. Qualquer dúvida no caminho, é só chamar por aqui. Tamo junto! 🐍✅`,
-
-        aviso_oversize: `Fala, {nome}! Tudo tranquilo? 🏴‍☠️🇾🇪
-
-Cara, muita gente passou por isso. Como a modelagem da Navio Pirata é oversize, ela realmente acaba vestindo maior que o padrão.
-
-O problema é que a saída foi tanta que nosso estoque zerou completamente, então tô sem nenhuma peça menor aqui pra conseguir fazer a troca agora.
-
-Mas fica tranquilo: a gente já tá organizando um novo lote pro próximo mês. Assim que chegar, a gente desenrola essa troca pra você, fechado?
-
-Segura o manto aí por enquanto e qualquer dúvida é só falar. Tamo junto! 🐍`
-    };
-
-    function formatarPrimeiroNome(nomeCompleto) {
-        if (!nomeCompleto || nomeCompleto === "Não Identificado") return "Torcedor";
-        const primeiro = nomeCompleto.trim().split(/\s+/)[0];
-        return primeiro.charAt(0).toUpperCase() + primeiro.slice(1).toLowerCase();
-    }
-
-    function compilarMensagem(template, cli, rastreio = "") {
-        const codRastreio = (rastreio || cli.rastreio || "").trim() || "[CÓDIGO DE RASTREIO]";
-        return template
-            .replace(/{nome}/g, formatarPrimeiroNome(cli.nome))
-            .replace(/{pedido}/g, cli.id)
-            .replace(/{item}/g, cli.item)
-            .replace(/{tamanho}/g, cli.item)
-            .replace(/{qtd}/g, cli.qtd)
-            .replace(/{entrega}/g, cli.entrega)
-            .replace(/{endereco}/g, cli.endereco)
-            .replace(/{status}/g, cli.status)
-            .replace(/{rastreio}/g, codRastreio);
-    }
-
-    function gerarLinkWhatsApp(numeroBruto, mensagem) {
-        let digitos = String(numeroBruto || "").replace(/\D/g, "");
-        if (digitos.length === 10 || digitos.length === 11) {
-            digitos = "55" + digitos;
-        }
-        return `https://web.whatsapp.com/send?phone=${digitos}&text=${encodeURIComponent(mensagem)}`;
-    }
-
-    return {
-        MODELOS,
-        formatarPrimeiroNome,
-        compilarMensagem,
-        gerarLinkWhatsApp
-    };
+  const MODELOS = {
+    rota_hoje: "Fala, {nome}! Tudo certo?\n\nBoas noticias: o seu pedido *({pedido})* ta saindo pra jogo hoje!\n\nConfere os detalhes da entrega:\n*Item:* {item}\n*Modalidade:* {entrega}\n*Endereco:* {endereco}\n\nAcompanhe o Motoqueiro ao vivo no mapa:\n{link_rastreio}\n\nDeixa alguem de sobreaviso no endereco pra receber o manto! Vamo simbora!",
+    rastreio_correios: "Fala, {nome}! Tudo certo?\n\nBoas noticias: o seu pedido *({pedido})* ja foi postado nos Correios e o manto ta a caminho!\n\nSegue o codigo de rastreio:\n*Codigo:* {rastreio}\n*Rastreio direto:* https://rastreamento.correios.com.br/app/index.php\n\nQualquer duvida no caminho, e so chamar por aqui. Tamo junto!",
+    arruda_confirmacao: "Fala, {nome}! Tudo certo?\n\nSeu pedido *({pedido})* foi anotado com sucesso por aqui!\n\nConfere os detalhes do manto:\n*Item:* {item}\n*Entrega:* {entrega}\n*Endereco:* {endereco}\n\nAssim que o teu manto sair pra jogo, a gente te avisa por aqui! Qualquer ajuste nos dados, e so dar um salve.",
+    pos_venda: "Fala, {nome}! Tudo tranquilo?\n\nPassando aqui pra confirmar se o seu pedido *({pedido})* chegou tudo certinho por ai.\n\nQueria te pedir duas notas rapidas de 0 a 10:\n*Nota pro Produto:* (A camisa atendeu as expectativas?)\n*Nota pro Atendimento:* (Como foi a entrega e o atendimento?)\n\nPode mandar a real aqui mesmo! Tamo junto.",
+    aviso_oversize: "Fala, {nome}! Tudo tranquilo?\n\nComo a modelagem da NP Store e oversize, ela realmente veste mais ampla que o padrao.\n\nNossa saida foi tanta que o estoque zerou no momento, mas ja estamos organizando o proximo lote. Assim que chegar, a gente desenrola sua troca por aqui!"
+  };
+  function formatarPrimeiroNome(nomeCompleto) { if (!nomeCompleto || nomeCompleto === "Nao Identificado") return "Torcedor"; const p = nomeCompleto.trim().split(/\s+/)[0]; return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(); }
+  function compilarMensagem(template, cli, rastreio = "") { const codRastreio = (rastreio || cli.rastreio || "").trim() || "[CODIGO DE RASTREIO]"; return template.replace(/{nome}/g, formatarPrimeiroNome(cli.nome)).replace(/{pedido}/g, cli.id).replace(/{item}/g, cli.item).replace(/{tamanho}/g, cli.item).replace(/{qtd}/g, cli.qtd).replace(/{entrega}/g, cli.entrega).replace(/{endereco}/g, cli.endereco).replace(/{status}/g, cli.status).replace(/{rastreio}/g, codRastreio).replace(/{link_rastreio}/g, location.href.substring(0, location.href.lastIndexOf("/") + 1) + "rastreio.html?pedido=" + encodeURIComponent(cli.id)); }
+  function gerarLinkWhatsApp(numeroBruto, mensagem) { let dig = String(numeroBruto || "").replace(/\D/g, ""); if (dig.length === 10 || dig.length === 11) dig = "55" + dig; return "https://api.whatsapp.com/send?phone=" + dig + "&text=" + encodeURIComponent(mensagem); }
+  return { MODELOS, formatarPrimeiroNome, compilarMensagem, gerarLinkWhatsApp };
 })();
