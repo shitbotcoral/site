@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PAINEL QG | NP Store</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0A0C'/%3E%3Crect x='4' y='4' width='56' height='56' rx='13' fill='none' stroke='%23E11D3A' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='900' font-size='26' fill='%23FFFFFF'%3ENP%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/styles.css?v=8.0">
+  <script src="../shitlabs.config.js"></script>
+  <script src="../shitlabs-theme.js"></script>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-8">
+  <div id="toast-container" class="no-print fixed top-3 right-3 z-[9999] max-w-xs"></div>
+  <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#0A0A0C] text-white border-b-2 border-[#E11D3A] flex items-center justify-center font-display font-black text-base tracking-tighter shrink-0 overflow-hidden">
+          <span class="font-display font-black text-sm tracking-tighter text-white">NP</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-display font-black text-sm sm:text-lg uppercase tracking-tight text-[#0A0A0C] truncate leading-none">PAINEL QG &bull; NP STORE</h1>
+          <div class="flex items-center gap-1.5 text-[10.5px] font-semibold text-neutral-500 truncate mt-1">
+            <span id="statusSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+            <span id="textoUltimaSync" class="truncate">Sincronizado ao vivo</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="NP.app.sincronizarPlanilha(true)" title="Sincronizar" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-black/15 bg-white hover:border-[#0A0A0C] text-xs font-extrabold text-[#0A0A0C] cursor-pointer inline-flex items-center gap-1.5 transition-all active:scale-95">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          <span class="hidden sm:inline">Sincronizar</span>
+        </button>
+        <button onclick="NP.app.abrirModalConfig()" title="Configurar API" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-black/15 bg-white hover:border-[#0A0A0C] text-xs font-extrabold text-[#0A0A0C] cursor-pointer inline-flex items-center gap-1.5 transition-all active:scale-95">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="hidden sm:inline">API</span>
+        </button>
+        <button onclick="if(window.NP && NP.pinGate) NP.pinGate.lock(); else location.reload();" title="Trancar Painel" class="px-2.5 sm:px-3 py-1.5 rounded-full border border-black/15 bg-white hover:bg-[#0A0A0C] hover:text-white text-xs font-extrabold text-[#0A0A0C] cursor-pointer inline-flex items-center gap-1.5 transition-all active:scale-95">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span class="hidden sm:inline">Trancar</span>
+        </button>
+      </div>
+    </div>
+    <nav class="max-w-7xl mx-auto px-3.5 sm:px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar border-t border-black/5 bg-white">
+      <button id="tab-btn-pedidos" onclick="NP.app.mudarAba('pedidos')" class="tab-btn active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
+        Planilha (<span id="badge-pedidos">0</span>)
+      </button>
+      <button id="tab-btn-rotas" onclick="NP.app.mudarAba('rotas')" class="tab-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        Rotas (<span id="badge-rotas">0</span>)
+      </button>
+      <button id="tab-btn-estoque" onclick="NP.app.mudarAba('estoque')" class="tab-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Estoque (<span id="badge-estoque">0</span>)
+      </button>
+      <button id="tab-btn-disparador" onclick="NP.app.mudarAba('disparador')" class="tab-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Disparador (<span id="badge-disparador">0</span>)
+      </button>
+      <button id="tab-btn-etiquetas" onclick="NP.app.mudarAba('etiquetas')" class="tab-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        Etiquetas (<span id="badge-etiquetas">0</span>)
+      </button>
+      <button id="tab-btn-loja" onclick="NP.app.mudarAba('loja'); if(NP.lojaAdmin){ NP.lojaAdmin.renderizar(); NP.lojaAdmin.carregarDadosLoja(true); }" class="tab-btn tab-btn-loja">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Loja / Site
+      </button>
+    </nav>
+  </header>
+
+  <main id="view-pedidos" class="tab-view max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-3.5 sm:py-5 space-y-3">
+    <section class="flex md:grid md:grid-cols-4 gap-2 overflow-x-auto no-scrollbar pb-0.5">
+      <div class="kpi-card"><span class="block text-[10.5px] font-bold text-neutral-500">Pedidos Ativos</span><strong id="kpiVisiveis" class="font-display font-black text-xl sm:text-2xl text-[#0A0A0C] mt-0.5 block">0</strong></div>
+      <div class="kpi-card"><span class="block text-[10.5px] font-bold text-neutral-500">Total de Pecas</span><strong id="kpiCamisas" class="font-display font-black text-xl sm:text-2xl text-[#0A0A0C] mt-0.5 block">0</strong></div>
+      <div class="kpi-card is-highlight"><span class="block text-[10.5px] font-bold text-neutral-500">Motoqueiro</span><strong id="kpiMotoqueiro" class="font-display font-black text-xl sm:text-2xl text-[#E11D3A] mt-0.5 block">0</strong></div>
+      <div class="kpi-card"><span class="block text-[10.5px] font-bold text-neutral-500">Correios / Ret.</span><strong id="kpiOutros" class="font-display font-black text-xl sm:text-2xl text-[#0A0A0C] mt-0.5 block">0</strong></div>
+    </section>
+
+    <section class="bg-white border border-black/10 rounded-2xl p-3 sm:p-3.5 space-y-2.5">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="filtroBusca" type="text" oninput="NP.app.renderizarPedidos()" placeholder="Buscar pedido (SC-042), cliente, celular, camisa ou bairro..." class="w-full bg-[#F7F7F9] border border-black/10 focus:border-[#0A0A0C] rounded-full pl-8 pr-8 py-2 text-xs font-semibold outline-none transition-colors">
+          <button id="btnLimparBusca" type="button" onclick="NP.app.limparBusca()" title="Limpar" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-neutral-200 hover:bg-[#0A0A0C] hover:text-white text-neutral-700 text-[10px] font-black items-center justify-center cursor-pointer">&#10005;</button>
+        </div>
+        <span class="px-2.5 py-2 rounded-full bg-[#F7F7F9] border border-black/10 text-[11px] font-extrabold text-neutral-700 whitespace-nowrap"><span id="countSelecionados">0</span> sel.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="NP.app.setFiltroEntrega('TODOS', this)" class="filter-pill active">Todos</button>
+          <button onclick="NP.app.setFiltroEntrega('MOTOQUEIRO FANTASMA', this)" class="filter-pill">Motoqueiro</button>
+          <button onclick="NP.app.setFiltroEntrega('APP', this)" class="filter-pill">APP</button>
+          <button onclick="NP.app.setFiltroEntrega('RETIRADA', this)" class="filter-pill">Retirada</button>
+          <button onclick="NP.app.setFiltroEntrega('CORREIOS', this)" class="filter-pill">Correios</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="sort-id-asc" onclick="NP.app.alterarOrdenacao('id-asc')" class="sort-btn active px-2.5 py-1 rounded-full border border-[#0A0A0C] bg-[#0A0A0C] text-white text-[10px] font-extrabold uppercase cursor-pointer">N&ordm; &uarr;</button>
+          <button id="sort-id-desc" onclick="NP.app.alterarOrdenacao('id-desc')" class="sort-btn px-2.5 py-1 rounded-full border border-black/15 bg-white text-neutral-700 text-[10px] font-extrabold uppercase cursor-pointer">N&ordm; &darr;</button>
+          <button id="sort-nome-asc" onclick="NP.app.alterarOrdenacao('nome-asc')" class="sort-btn px-2.5 py-1 rounded-full border border-black/15 bg-white text-neutral-700 text-[10px] font-extrabold uppercase cursor-pointer">A-Z</button>
+        </div>
+      </div>
+      <div id="containerFiltrosStatus" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
+    </section>
+
+    <section class="hidden md:block bg-white border border-black/10 rounded-2xl overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#F7F7F9] border-b border-black/10 text-[11px] font-extrabold uppercase text-neutral-500">
+              <th class="p-3 text-center w-10"><input id="checkTodosPedidos" type="checkbox" onchange="NP.app.toggleSelecionarTodosPedidos(this)" class="w-4 h-4 accent-[#E11D3A] cursor-pointer"></th>
+              <th class="p-3">Pedido</th>
+              <th class="p-3">Cliente</th>
+              <th class="p-3">Item / Tamanho</th>
+              <th class="p-3">Envio</th>
+              <th id="thStatusColuna" class="p-3">Status</th>
+              <th class="p-3 text-center">Acoes</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyPedidos" class="divide-y divide-black/5"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mobileCardsPedidos" class="flex flex-col gap-2.5 md:hidden"></section>
+  </main>
+
+  <div id="bulkActionDock" class="no-print hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-24px)] max-w-2xl bg-[#0A0A0C] text-white border border-white/15 rounded-full px-4 py-2.5 shadow-2xl flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <span id="dockCountSel" class="px-2.5 py-0.5 rounded-full bg-[#E11D3A] font-mono font-black text-xs">0</span>
+      <select id="dockSelectStatusLote" onchange="if(this.value){ NP.app.alterarStatusLote(this.value); this.value=''; }" class="bg-neutral-800 border border-white/20 text-white rounded-full px-3 py-1.5 text-[11px] font-extrabold outline-none cursor-pointer"><option value="">Mudar Status...</option></select>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <button onclick="NP.app.enviarSelecionadosPara('disparador')" class="px-3 py-1.5 rounded-full bg-white text-[#0A0A0C] text-[11px] font-extrabold cursor-pointer inline-flex items-center gap-1">Disparador</button>
+      <button onclick="NP.app.enviarSelecionadosPara('etiquetas')" class="px-3 py-1.5 rounded-full bg-[#E11D3A] text-white text-[11px] font-extrabold cursor-pointer inline-flex items-center gap-1">Etiquetas A4</button>
+    </div>
+  </div>
+
+  <section id="view-rotas" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4 space-y-3.5">
+    <div class="bg-white border border-black/10 rounded-2xl p-3.5 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display font-black text-base sm:text-lg uppercase">Roteirizacao &bull; Motoqueiro Fantasma</h2>
+          <p id="statusGeocode" class="text-xs font-bold text-neutral-500">Pronto para roteirizar</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btnIntegrarRotas" onclick="NP.rotas.toggleIntegrarRotas()" class="bg-white hover:bg-neutral-100 text-[#0A0A0C] border-2 border-[#0A0A0C] px-3 py-1.5 rounded-full text-[11px] font-extrabold uppercase cursor-pointer inline-flex items-center gap-1.5">Integrar: OFF</button>
+          <button onclick="NP.rotas.sugerirRotasAutomaticas()" class="px-3.5 py-2 rounded-full bg-[#E11D3A] hover:bg-red-700 text-white text-xs font-extrabold uppercase cursor-pointer inline-flex items-center gap-1.5">Sugerir (Ate 8)</button>
+          <button onclick="NP.rotas.criarNovaRota()" class="px-3.5 py-2 rounded-full bg-[#0A0A0C] text-white text-xs font-extrabold uppercase cursor-pointer">+ Rota</button>
+          <button onclick="NP.rotas.limparTodasRotas()" class="px-3.5 py-2 rounded-full border border-black/15 bg-white hover:border-[#0A0A0C] text-xs font-extrabold text-neutral-700 uppercase cursor-pointer">Limpar</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-black/5">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold whitespace-nowrap text-neutral-700">Partida:</span>
+          <input id="inputPontoPartida" type="text" placeholder="Ex: Arruda, Recife - PE" class="flex-1 bg-[#F7F7F9] border border-black/10 rounded-full px-3.5 py-1.5 text-xs font-semibold outline-none">
+          <button id="btnTravarPartida" onclick="NP.rotas.toggleTravarPartida()" class="bg-[#0A0A0C] hover:bg-[#E11D3A] text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase whitespace-nowrap cursor-pointer">Travar</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold whitespace-nowrap text-neutral-700">Destino:</span>
+          <input id="inputPontoDestino" type="text" placeholder="Ex: Candeias, Jaboatao (opcional)" class="flex-1 bg-[#F7F7F9] border border-black/10 rounded-full px-3.5 py-1.5 text-xs font-semibold outline-none">
+          <button id="btnTravarDestino" onclick="NP.rotas.toggleTravarDestino()" class="bg-[#0A0A0C] hover:bg-[#E11D3A] text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase whitespace-nowrap cursor-pointer">Travar</button>
+        </div>
+      </div>
+      <div class="flex lg:hidden items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-black/5">
+        <button onclick="NP.rotas.mudarSubAbaMobile('mapa', this)" class="rota-mob-tab filter-pill active">Mapa</button>
+        <button onclick="NP.rotas.mudarSubAbaMobile('rotas', this)" class="rota-mob-tab filter-pill">Rotas</button>
+        <button onclick="NP.rotas.mudarSubAbaMobile('pronto', this)" class="rota-mob-tab filter-pill">Pronto (<span id="badgePoolMob">0</span>)</button>
+        <button onclick="NP.rotas.mudarSubAbaMobile('aguardando', this)" class="rota-mob-tab filter-pill">Aguardando (<span id="badgeAguardMob">0</span>)</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-3 space-y-4">
+        <div id="rotaSecaoPronto" class="rota-mob-sec bg-white border border-black/10 rounded-2xl p-3.5 space-y-2.5" ondragover="NP.rotas.allowDrop(event)" ondragleave="NP.rotas.leaveDrop(event)" ondrop="NP.rotas.dropNoPool(event)">
+          <div class="flex items-center justify-between border-b border-black/5 pb-2">
+            <h4 class="font-display font-black text-xs uppercase">Pronto p/ Envio</h4>
+            <span id="badgePoolRotas" class="px-2 py-0.5 rounded-full bg-[#0A0A0C] text-white font-mono text-[10px] font-extrabold">0</span>
+          </div>
+          <div id="listaPoolPronto" class="space-y-2 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+        <div id="rotaSecaoAguardando" class="rota-mob-sec hidden lg:block bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-emerald-200/70 pb-2">
+            <h4 class="font-display font-black text-xs uppercase text-emerald-950">Aguardando Conf.</h4>
+            <span id="badgeAguardandoConf" class="px-2 py-0.5 rounded-full bg-emerald-700 text-white font-mono text-[10px] font-extrabold">0</span>
+          </div>
+          <div id="listaAguardandoConfirmacao" class="space-y-2 max-h-[320px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+      <div id="rotaSecaoRotas" class="rota-mob-sec hidden lg:block lg:col-span-4 space-y-4"><div id="containerRotas" class="space-y-4"></div></div>
+      <div id="rotaSecaoMapa" class="rota-mob-sec lg:col-span-5 bg-white border border-black/10 rounded-2xl overflow-hidden shadow-xs">
+        <div class="px-4 py-2.5 border-b border-black/10 flex flex-wrap items-center justify-between gap-2 bg-[#F7F7F9]">
+          <h3 id="tituloMapaFoco" class="font-display font-black text-sm uppercase">Mapa Geral &bull; Recife</h3>
+          <div class="flex items-center gap-1.5">
+            <button id="btnFocoTodas" onclick="NP.rotas.focarRotaNoMapa('TODAS')" class="bg-[#0A0A0C] text-white px-3 py-1.5 rounded-full text-[11px] font-extrabold uppercase cursor-pointer">Ver Todas</button>
+            <button onclick="NP.rotas.geocodificarPendentes()" class="bg-white border border-black/15 hover:border-[#0A0A0C] text-[#0A0A0C] px-3 py-1.5 rounded-full text-[11px] font-extrabold uppercase cursor-pointer">Pinos</button><button id="btnTelaCheiaMapa" onclick="NP.rotas.toggleTelaCheiaMapa()" class="bg-[#E11D3A] text-white px-3 py-1.5 rounded-full text-[11px] font-extrabold uppercase cursor-pointer">Tela Cheia</button>
+          </div>
+        </div>
+        <div id="mapaRecife" class="w-full h-[290px] sm:h-[460px] z-10"></div>
+        <div id="legendaMapa" class="px-4 py-2 bg-[#F7F7F9] border-t border-black/10 flex flex-wrap items-center gap-3 text-[11px] font-extrabold"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-estoque" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4 space-y-4">
+    <div class="bg-white border border-black/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-display font-black text-base sm:text-lg uppercase">Estoque &amp; Ranking de Saida</h2>
+        <p class="text-xs font-bold text-neutral-500">Saldos em tempo real sincronizados com a planilha</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnModo-produtos" onclick="NP.estoque.mudarModo('produtos')" class="bg-[#0A0A0C] text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase cursor-pointer">Grades por Camisa</button>
+        <button id="btnModo-grades" onclick="NP.estoque.mudarModo('grades')" class="bg-white hover:bg-neutral-100 text-[#0A0A0C] border border-black/15 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase cursor-pointer">Mais Vendidos</button>
+        <button onclick="NP.app.sincronizarPlanilha(true)" class="px-3.5 py-1.5 rounded-full bg-[#E11D3A] text-white text-xs font-extrabold uppercase cursor-pointer">Atualizar</button>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-3">
+      <div class="kpi-card"><span class="block text-[10.5px] font-bold text-neutral-500">Saldo Disponivel</span><strong id="kpiEstoqueSaldo" class="font-display font-black text-2xl text-[#0A0A0C] mt-0.5 block">0</strong></div>
+      <div class="kpi-card is-highlight"><span class="block text-[10.5px] font-bold text-neutral-500">Total Vendidos</span><strong id="kpiEstoqueVendidos" class="font-display font-black text-2xl text-[#E11D3A] mt-0.5 block">0</strong></div>
+    </div>
+    <div id="conteudoEstoqueDinamico"></div>
+  </section>
+
+  <section id="view-disparador" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 bg-white border border-black/10 rounded-2xl p-4 space-y-3 h-fit">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-display font-black text-base uppercase">Mensagem WhatsApp</h2>
+          <select onchange="NP.app.aplicarTemplatePronto(this.value)" class="bg-[#F7F7F9] border border-black/10 rounded-full px-3 py-1.5 text-xs font-extrabold outline-none">
+            <option value="rota_hoje">Saindo pra Rota Hoje</option>
+            <option value="rastreio_correios">Codigo de Rastreio</option>
+            <option value="arruda_confirmacao">Confirmacao Pedido</option>
+            <option value="pos_venda">Pos-Venda</option>
+            <option value="aviso_oversize">Aviso Modelagem Oversize</option>
+          </select>
+        </div>
+        <textarea id="templateMensagem" rows="7" oninput="NP.app.renderizarFilaDisparador()" class="w-full bg-[#F7F7F9] border border-black/10 focus:border-[#0A0A0C] rounded-xl p-3 text-xs font-medium leading-relaxed outline-none"></textarea>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="NP.app.inserirTag('{nome}')" class="filter-pill font-mono">{nome}</button>
+          <button onclick="NP.app.inserirTag('{pedido}')" class="filter-pill font-mono">{pedido}</button>
+          <button onclick="NP.app.inserirTag('{item}')" class="filter-pill font-mono">{item}</button>
+          <button onclick="NP.app.inserirTag('{entrega}')" class="filter-pill font-mono">{entrega}</button>
+          <button onclick="NP.app.inserirTag('{rastreio}')" class="filter-pill font-mono text-[#E11D3A]">{rastreio}</button>
+          <button onclick="NP.app.inserirTag('{endereco}')" class="filter-pill font-mono">{endereco}</button>
+        </div>
+      </div>
+      <div class="lg:col-span-7 space-y-3">
+        <div class="bg-white border border-black/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div><h3 class="font-display font-black text-base uppercase">Fila de Envio</h3><span id="contadorFilaDisparo" class="text-xs font-bold text-neutral-500">0 na fila</span></div>
+          <div class="flex items-center gap-2">
+            <button id="btnDisparoMassa" onclick="NP.app.dispararSequencial()" class="px-4 py-2 rounded-full bg-[#E11D3A] text-white text-xs font-extrabold uppercase cursor-pointer">Disparar Proximo Marcado</button>
+            <button onclick="NP.app.limparFila('disparador')" class="px-3 py-2 rounded-full border border-black/15 text-xs font-extrabold text-neutral-600 cursor-pointer">Limpar</button>
+          </div>
+        </div>
+        <div class="hidden md:block bg-white border border-black/10 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="bg-[#F7F7F9] border-b border-black/10 text-[10px] font-extrabold uppercase text-neutral-500"><th class="p-3 text-center w-9"><input id="selectAllDisparo" type="checkbox" onchange="NP.app.toggleSelecionarTodosDisparo(this)" class="w-4 h-4 accent-[#E11D3A]"></th><th class="p-3">Pedido</th><th class="p-3">Cliente</th><th class="p-3">Item / Rastreio</th><th class="p-3 text-center">Disparo</th></tr></thead>
+              <tbody id="tbodyDisparador" class="divide-y divide-black/5"></tbody>
+            </table>
+          </div>
+        </div>
+        <div id="mobileCardsDisparador" class="flex flex-col gap-2.5 md:hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-etiquetas" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4 space-y-4">
+    <div class="no-print bg-white border border-black/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div><h2 class="font-display font-black text-base sm:text-lg uppercase">Etiquetas de Entrega (Folha A4)</h2><p class="text-xs text-neutral-500">Grade 2 colunas para impressao rapida ou envio.</p></div>
+      <div class="flex items-center gap-2">
+        <button onclick="window.print()" class="px-4 py-2 rounded-full bg-[#0A0A0C] text-white text-xs font-extrabold uppercase cursor-pointer">Imprimir Folha A4</button>
+        <button onclick="NP.app.limparFila('etiquetas')" class="px-3.5 py-2 rounded-full border border-black/15 text-xs font-extrabold text-neutral-600 cursor-pointer">Limpar Fila</button>
+      </div>
+    </div>
+    <div id="resumoSeparacaoEstoque" class="no-print bg-white border border-black/10 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2"></div>
+    <div id="print-area" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+  </section>
+
+  <section id="view-loja" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4"><div id="lojaAdminRoot"></div></section>
+
+  <div id="modalDadosCliente" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="modal-box bg-white border border-black/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-black/10 pb-3">
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#E11D3A]"></span><h3 class="font-display font-black text-sm uppercase tracking-wide">Etiqueta &amp; Dados do Pedido</h3></div>
+        <button onclick="NP.app.fecharModalDados()" class="w-8 h-8 rounded-full bg-[#F3F3F5] hover:bg-[#0A0A0C] hover:text-white font-bold cursor-pointer">&#10005;</button>
+      </div>
+      <div id="conteudoEtiquetaModal"></div>
+      <div id="acoesEtiquetaModal" class="grid grid-cols-2 gap-2 pt-1"></div>
+    </div>
+  </div>
+
+  <div id="modalConfirmarEntrega" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white border border-black/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between"><h3 class="font-display font-black text-base uppercase text-emerald-700">Confirmar Entrega</h3><button onclick="NP.rotas.fecharModalEntrega()" class="w-8 h-8 rounded-full bg-[#F3F3F5] font-bold cursor-pointer">&#10005;</button></div>
+      <div id="detalhesModalEntrega" class="bg-[#F7F7F9] border border-black/10 rounded-xl p-3 text-xs space-y-1"></div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btnZapModalEntrega" type="button" class="py-2.5 rounded-full bg-[#0A0A0C] text-white text-xs font-extrabold uppercase cursor-pointer">Perguntar no Zap</button>
+        <button id="btnConfirmarEntregaSim" type="button" class="py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold uppercase cursor-pointer">Marcar Entregue</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalAjustarPino" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white border border-black/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between"><h3 class="font-display font-black text-base uppercase">Ajustar Pino no Mapa</h3><button onclick="NP.rotas.fecharModalPino()" class="w-8 h-8 rounded-full bg-[#F3F3F5] font-bold cursor-pointer">&#10005;</button></div>
+      <p id="infoPedidoPino" class="text-xs bg-[#F7F7F9] border border-black/10 rounded-xl p-2.5"></p>
+      <div class="space-y-2"><label class="block text-[10px] font-extrabold uppercase text-neutral-500">Buscar por Rua + Bairro (PE)</label><div class="flex gap-2"><input id="inputBuscaPinoEndereco" type="text" placeholder="Ex: Rua Sant'Anna, Santana, Recife" class="flex-1 bg-[#F7F7F9] border border-black/15 rounded-full px-3.5 py-2 text-xs font-semibold outline-none"><button onclick="NP.rotas.executarBuscaPino('endereco')" class="px-4 py-2 rounded-full bg-[#0A0A0C] text-white text-xs font-extrabold uppercase cursor-pointer">Buscar</button></div></div>
+      <div class="space-y-2"><label class="block text-[10px] font-extrabold uppercase text-neutral-500">Ou buscar pelo CEP</label><div class="flex gap-2"><input id="inputBuscaPinoCep" type="text" placeholder="52060-460" maxlength="9" class="flex-1 bg-[#F7F7F9] border border-black/15 rounded-full px-3.5 py-2 text-xs font-mono font-bold outline-none"><button onclick="NP.rotas.executarBuscaPino('cep')" class="px-4 py-2 rounded-full bg-[#E11D3A] text-white text-xs font-extrabold uppercase cursor-pointer">CEP</button></div></div>
+    </div>
+  </div>
+
+  <div id="modalConfig" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white border border-black/15 rounded-3xl max-w-md w-full p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between"><h3 class="font-display font-black text-base uppercase">Conexao Google Sheets</h3><button onclick="NP.app.fecharModalConfig()" class="w-8 h-8 rounded-full bg-[#F3F3F5] font-bold cursor-pointer">&#10005;</button></div>
+      <div><label class="block text-[11px] font-extrabold uppercase text-neutral-500 mb-1">URL do Apps Script (/exec)</label><input id="inputApiUrl" type="url" class="w-full bg-[#F7F7F9] border border-black/15 rounded-xl px-3 py-2 text-xs font-mono outline-none"></div>
+      <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input id="checkAutoSync" type="checkbox" checked class="w-4 h-4 accent-[#E11D3A]"><span>Sincronizar automaticamente a cada 30 segundos</span></label>
+      <button onclick="NP.app.salvarConfigApi()" class="w-full py-3 rounded-full bg-[#0A0A0C] text-white text-xs font-extrabold uppercase cursor-pointer">Salvar &amp; Sincronizar</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/parser.js?v=8.0"></script>
+  <script src="js/templates.js?v=8.0"></script>
+  <script src="js/etiquetas.js?v=8.0"></script>
+  <script src="js/estoque.js?v=8.0"></script>
+  <script src="js/pin_gate.js?v=8.0"></script>
+  <script src="js/rotas.js?v=8.0"></script>
+  <script src="js/app.js?v=8.0"></script>
+  <script src="js/loja_admin.js?v=8.0"></script>
+</body>
+</html>

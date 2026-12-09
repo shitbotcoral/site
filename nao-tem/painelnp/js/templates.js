@@ -1,0 +1,14 @@
+﻿window.NP = window.NP || {};
+NP.templates = (function () {
+  const MODELOS = {
+    rota_hoje: "Fala, {nome}! Tudo certo?\n\nBoas noticias: o seu pedido *({pedido})* ta saindo pra jogo hoje!\n\nConfere os detalhes da entrega:\n*Item:* {item}\n*Modalidade:* {entrega}\n*Endereco:* {endereco}\n\nAcompanhe o Motoqueiro ao vivo no mapa:\n{link_rastreio}\n\nDeixa alguem de sobreaviso no endereco pra receber o manto! Vamo simbora!",
+    rastreio_correios: "Fala, {nome}! Tudo certo?\n\nBoas noticias: o seu pedido *({pedido})* ja foi postado nos Correios e o manto ta a caminho!\n\nSegue o codigo de rastreio:\n*Codigo:* {rastreio}\n*Rastreio direto:* https://rastreamento.correios.com.br/app/index.php\n\nQualquer duvida no caminho, e so chamar por aqui. Tamo junto!",
+    arruda_confirmacao: "Fala, {nome}! Tudo certo?\n\nSeu pedido *({pedido})* foi anotado com sucesso por aqui!\n\nConfere os detalhes do manto:\n*Item:* {item}\n*Entrega:* {entrega}\n*Endereco:* {endereco}\n\nAssim que o teu manto sair pra jogo, a gente te avisa por aqui! Qualquer ajuste nos dados, e so dar um salve.",
+    pos_venda: "Fala, {nome}! Tudo tranquilo?\n\nPassando aqui pra confirmar se o seu pedido *({pedido})* chegou tudo certinho por ai.\n\nQueria te pedir duas notas rapidas de 0 a 10:\n*Nota pro Produto:* (A camisa atendeu as expectativas?)\n*Nota pro Atendimento:* (Como foi a entrega e o atendimento?)\n\nPode mandar a real aqui mesmo! Tamo junto.",
+    aviso_oversize: "Fala, {nome}! Tudo tranquilo?\n\nComo a modelagem da NP Store e oversize, ela realmente veste mais ampla que o padrao.\n\nNossa saida foi tanta que o estoque zerou no momento, mas ja estamos organizando o proximo lote. Assim que chegar, a gente desenrola sua troca por aqui!"
+  };
+  function formatarPrimeiroNome(nomeCompleto) { if (!nomeCompleto || nomeCompleto === "Nao Identificado") return "Torcedor"; const p = nomeCompleto.trim().split(/\s+/)[0]; return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(); }
+  function compilarMensagem(template, cli, rastreio = "") { const codRastreio = (rastreio || cli.rastreio || "").trim() || "[CODIGO DE RASTREIO]"; return template.replace(/{nome}/g, formatarPrimeiroNome(cli.nome)).replace(/{pedido}/g, cli.id).replace(/{item}/g, cli.item).replace(/{tamanho}/g, cli.item).replace(/{qtd}/g, cli.qtd).replace(/{entrega}/g, cli.entrega).replace(/{endereco}/g, cli.endereco).replace(/{status}/g, cli.status).replace(/{rastreio}/g, codRastreio).replace(/{link_rastreio}/g, location.href.substring(0, location.href.lastIndexOf("/") + 1) + "rastreio.html?pedido=" + encodeURIComponent(cli.id)); }
+  function gerarLinkWhatsApp(numeroBruto, mensagem) { let dig = String(numeroBruto || "").replace(/\D/g, ""); if (dig.length === 10 || dig.length === 11) dig = "55" + dig; return "https://api.whatsapp.com/send?phone=" + dig + "&text=" + encodeURIComponent(mensagem); }
+  return { MODELOS, formatarPrimeiroNome, compilarMensagem, gerarLinkWhatsApp };
+})();
