@@ -1492,3 +1492,37 @@ body.com-barra .avisos { bottom: 96px; }
 .garantias li { background: none; border: 0; border-radius: 0; padding: 22px 8px; }
 @media (min-width: 760px) { .garantias li + li { border-left: 1px solid var(--linha); padding-left: 24px; } }
 @media (max-width: 759px) { .garantias li + li { border-top: 1px solid var(--linha); } }
+
+/* ---------- v3: página do produto ---------- */
+.galeria-trilho figure { aspect-ratio: 4 / 5; }
+@media (min-width: 960px) {
+  .produto { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+  .galeria { grid-template-columns: 84px 1fr; }
+  .mini { width: 84px; }
+}
+.mini { transition: border-color .3s var(--suave), opacity .3s var(--suave); opacity: .7; }
+.mini[aria-current="true"] { transform: none; opacity: 1; }
+.preco-destaque::before { display: none; }
+[data-tema="escuro"] .preco-valor strong { text-shadow: none; }
+.produto-nome { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: .92; font-stretch: 118%; font-weight: 900; }
+.produto-info { gap: 20px; }
+.produto-info .btn-principal { min-height: 56px; }
+.sanfona details { border-radius: var(--r-m); }
+.tam-grade { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.tam { transition: background-color .3s var(--suave), color .3s var(--suave), border-color .3s var(--suave); }
+.tam:hover:not([aria-disabled="true"]), .tam[aria-pressed="true"] { transform: none; }
+@media (max-width: 380px) { .tam-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Regra NP: vermelho nunca encosta no preto (sempre filete branco) ---------- */
+@keyframes aviso-in { from { opacity: 0; transform: translateY(8px); } }
+.aviso { animation: aviso-in .5s var(--suave); }
+[data-tema="escuro"] .erro-resumo { border-color: var(--texto); }
+[data-tema="escuro"] .campo input[aria-invalid="true"] { border-color: var(--texto); box-shadow: 0 0 0 4px rgba(255, 255, 255, .12); }
+[data-tema="escuro"] .erro::before,
+[data-tema="escuro"] .frete-gratis-abaixo .ponto-fg,
+[data-tema="escuro"] .mp-step.ativo .mp-step-dot,
+[data-tema="escuro"] .mp-barra-fill { box-shadow: 0 0 0 1.5px #fff; }
+[data-tema="escuro"] .frete-resumo-box.gratis { border-left-color: var(--texto); }
+[data-tema="escuro"] .frete-resumo-tag,
+[data-tema="escuro"] .mp-loader-pct,
+[data-tema="escuro"] .mp-overlay-alerta { color: var(--texto); }
