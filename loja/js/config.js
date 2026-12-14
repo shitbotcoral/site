@@ -20,6 +20,9 @@ const LOJA = {
 
   frete: {
     taxaMotoqueiro: 10.00,
+    // Motoqueiro: taxaMotoqueiro (ou a da planilha) nessas cidades; nas outras da Grande Recife, taxaMotoqueiroLonge
+    cidadesMotoPerto: ["recife", "olinda", "jaboatao dos guararapes"],
+    taxaMotoqueiroLonge: 20.00,
     adicionalPorCamisaExtra: 5.20,
 
     cidadesRMR: [

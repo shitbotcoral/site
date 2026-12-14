@@ -153,7 +153,8 @@
       const valBaseMoto = cfg.taxaMotoqueiro !== undefined && Number(cfg.taxaMotoqueiro) > 0
         ? Number(cfg.taxaMotoqueiro)
         : (Number(F.taxaMotoqueiro) || 10);
-      const valMoto = gratisRMR ? 0 : r2(valBaseMoto);
+      const motoPerto = (F.cidadesMotoPerto || ["recife", "olinda", "jaboatao dos guararapes"]).includes(cid);
+      const valMoto = gratisRMR ? 0 : r2(motoPerto ? valBaseMoto : (Number(F.taxaMotoqueiroLonge) || 20));
       return {
         tipo: "motoqueiro",
         exigeCpf: false,

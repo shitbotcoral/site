@@ -21,12 +21,12 @@ const PRODUTOS = [
     ],
     resumo: {
       "pre-venda": "A camisa ainda vai ser produzida. Você garante a sua agora e recebe quando a produção ficar pronta.",
-      "pronta-entrega": "Pronta entrega. Motoqueiro Fantasma (R$ 10 na Grande Recife) ou Correios para todo o Brasil."
+      "pronta-entrega": "Pronta entrega. Motoqueiro Fantasma (a partir de R$ 10 na Grande Recife) ou Correios para todo o Brasil."
     },
     entregaPrevista: "16 de outubro",
     encerraEm: "",
     detalhes: [
-      "Entrega via Motoqueiro Fantasma (R$ 10 na Grande Recife) ou Correios para todo o Brasil",
+      "Entrega via Motoqueiro Fantasma (a partir de R$ 10 na Grande Recife) ou Correios para todo o Brasil",
       "A gente avisa cada etapa do pedido pelo WhatsApp"
     ],
     medidas: null
@@ -45,10 +45,10 @@ const PRODUTOS = [
       { arquivo: "1", alt: "Camisa Pipico, frente" },
       { arquivo: "2", alt: "Camisa Pipico, costas" }
     ],
-    resumo: "Pronta entrega. Motoqueiro Fantasma (R$ 10 na Grande Recife) ou Correios para todo o Brasil.",
+    resumo: "Pronta entrega. Motoqueiro Fantasma (a partir de R$ 10 na Grande Recife) ou Correios para todo o Brasil.",
     detalhes: [
       "Pronta entrega",
-      "Entrega via Motoqueiro Fantasma (R$ 10 na Grande Recife) ou Correios para todo o Brasil"
+      "Entrega via Motoqueiro Fantasma (a partir de R$ 10 na Grande Recife) ou Correios para todo o Brasil"
     ],
     medidas: null
   },
@@ -71,7 +71,7 @@ const PRODUTOS = [
     encerraEm: "2026-11-26T23:59:00-03:00",
     detalhes: [
       "Pré-venda: produção iniciada após o fechamento",
-      "Entrega via Motoqueiro Fantasma (R$ 10 na Grande Recife) ou Correios para todo o Brasil",
+      "Entrega via Motoqueiro Fantasma (a partir de R$ 10 na Grande Recife) ou Correios para todo o Brasil",
       "A gente avisa cada etapa do pedido pelo WhatsApp"
     ],
     medidas: null
