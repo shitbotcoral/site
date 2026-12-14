@@ -132,8 +132,8 @@ body::after {
   min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; display: inline-grid; place-items: center;
   background: var(--coral); color: #fff; font-weight: 800; font-size: .9rem; box-shadow: var(--anel-coral);
 }
-.sacola-qtd.pulo { animation: pulo .6s var(--mola); }
-@keyframes pulo { 0% { transform: scale(1); } 30% { transform: scale(1.5); } 100% { transform: scale(1); } }
+.sacola-qtd.pulo { animation: pulo .55s var(--suave); }
+@keyframes pulo { from { opacity: .35; transform: scale(.92); } to { opacity: 1; transform: none; } }
 @media (max-width: 560px) {
   .topo-link { display: none; }
   .sacola-rot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -339,7 +339,7 @@ body::after {
 .garantias strong { display: block; }
 .garantias span { color: var(--texto-2); font-size: .92rem; }
 
-.js-revela { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .8s var(--suave), transform .8s var(--suave); transition-delay: var(--atraso, 0ms); }
+.js-revela { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--suave), transform .8s var(--suave); transition-delay: var(--atraso, 0ms); }
 .js-revela.visivel { opacity: 1; transform: none; }
 
 /* ---------- Produto ---------- */
@@ -425,6 +425,9 @@ body::after {
 
 .contagem { display: flex; gap: 6px; }
 .contagem span { min-width: 54px; padding: 8px 6px; border-radius: 12px; background: var(--sup-2); text-align: center; font-variant-numeric: tabular-nums; font-weight: 800; line-height: 1.1; }
+.contagem b { display: block; font: inherit; }
+.contagem b.troca { animation: troca .45s var(--suave); }
+@keyframes troca { from { opacity: .25; } }
 .contagem small { display: block; font-size: .68rem; font-weight: 600; color: var(--texto-2); }
 
 .sanfona { display: grid; gap: 8px; }
@@ -481,9 +484,9 @@ body::after {
 .sacola-vazia { padding: 40px 6px; display: grid; gap: 16px; justify-items: start; color: var(--texto-2); }
 .lista-itens { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .item { display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 10px; border-radius: 20px; background: var(--sup-2); animation: entra-item .5s var(--suave) both; }
-@keyframes entra-item { from { opacity: 0; transform: translateX(30px); } }
+@keyframes entra-item { from { opacity: 0; transform: translateY(8px); } }
 .item.saindo { animation: sai .35s var(--suave) forwards; }
-@keyframes sai { to { opacity: 0; transform: translateX(60px) scale(.95); } }
+@keyframes sai { to { opacity: 0; transform: scale(.97); } }
 .item-foto { border-radius: 14px; overflow: hidden; background: var(--palco-item, var(--palco)); aspect-ratio: 1; }
 .item-foto img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
 .item-foto[data-t="claro"] { --palco-item: linear-gradient(180deg, #fff, #E2E2E8); }
@@ -536,7 +539,7 @@ body::after {
 .erro { display: flex; gap: 8px; align-items: start; font-weight: 650; font-size: .9rem; color: var(--texto); }
 .erro::before { content: "!"; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--coral); color: #fff; font-weight: 900; font-size: .75rem; margin-top: 1px; box-shadow: var(--anel-coral); }
 .erro-resumo { padding: 16px 18px; border-radius: var(--r-m); background: var(--sup-2); border: 1.5px solid var(--coral); animation: treme .45s var(--suave); }
-@keyframes treme { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+@keyframes treme { from { opacity: 0; transform: translateY(-4px); } }
 .erro-resumo h2 { font-size: 1.15rem; font-stretch: 100%; letter-spacing: 0; margin-bottom: 6px; }
 .erro-resumo ul { margin: 0; padding-left: 1.2em; }
 .erro-resumo a { font-weight: 650; }
@@ -697,7 +700,7 @@ body.com-barra .avisos { bottom: 96px; }
   animation: mini-entra .7s var(--suave) both; animation-delay: calc(var(--i) * 90ms + 250ms);
   transition: transform .35s var(--mola), border-color .25s;
 }
-@keyframes mini-entra { from { opacity: 0; transform: translateX(40px); } }
+@keyframes mini-entra { from { opacity: 0; transform: translateY(14px); } }
 .mini-card:hover { transform: translateY(-4px); border-color: var(--linha-forte); }
 .mini-link { display: block; text-decoration: none; }
 .mini-link:focus-visible { outline-offset: -3px; border-radius: 20px; }
@@ -1405,4 +1408,19 @@ body.com-barra .avisos { bottom: 96px; }
   border-style: solid;
   border-color: #22c55e;
   background: rgba(34, 197, 94, .08);
+}
+
+/* ---------- Carrossel "Mais produtos": card do meio em destaque ---------- */
+.mais-trilho.rola .mini-card { transform: scale(calc(.9 + var(--foco, 1) * .1)); opacity: calc(.5 + var(--foco, 1) * .5); transition: border-color .25s; will-change: transform, opacity; }
+.mais-trilho.rola .mini-card:hover { transform: scale(calc(.9 + var(--foco, 1) * .1)); }
+.mais-trilho.arrastando { scroll-snap-type: none; cursor: grabbing; }
+.mais-trilho.arrastando a { pointer-events: none; }
+@media (hover: hover) { .mais-trilho.rola { cursor: grab; } }
+@media (max-width: 760px) {
+  .mais-trilho { padding-inline: calc(50% - clamp(148px, 40vw, 230px) / 2); scroll-padding-inline: 0; }
+  .mini-card { scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contagem b.troca { animation: none; }
+  .mais-trilho.rola .mini-card { transform: none; opacity: 1; }
 }

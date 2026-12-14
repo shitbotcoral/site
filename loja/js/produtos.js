@@ -14,10 +14,7 @@ const PRODUTOS = [
     tamanhos: ["P", "M", "G", "GG", "XG", "XXG"],
     fotos: [
       { arquivo: "1", alt: "Camisa Navio Pirata do Arruda, frente" },
-      { arquivo: "2", alt: "Camisa Navio Pirata do Arruda, costas" },
-      { arquivo: "3", alt: "foto 1" },
-      { arquivo: "4", alt: "foto 2" },
-      { arquivo: "5", alt: "foto 3" }
+      { arquivo: "2", alt: "Camisa Navio Pirata do Arruda, costas" }
     ],
     resumo: {
       "pre-venda": "A camisa ainda vai ser produzida. Você garante a sua agora e recebe quando a produção ficar pronta.",
@@ -68,7 +65,7 @@ const PRODUTOS = [
     ],
     resumo: "A camisa ainda vai ser produzida. Você garante a sua agora e recebe quando a produção ficar pronta.",
     entregaPrevista: "26 de novembro",
-    encerraEm: "2026-11-26T23:59:00-03:00",
+    encerraEm: "2026-12-20T23:59:00-03:00",
     detalhes: [
       "Pré-venda: produção iniciada após o fechamento",
       "Entrega via Motoqueiro Fantasma (a partir de R$ 10 na Grande Recife) ou Correios para todo o Brasil",

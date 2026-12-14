@@ -332,7 +332,7 @@
     });
   }
 
-  const EXTS = ["png", "webp", "jpg", "jpeg"];
+  const EXTS = ["webp", "png", "jpg", "jpeg"];
   const FOTO_VAZIA = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460"><path d="M140 70l-70 40 25 60 30-14v234h150V156l30 14 25-60-70-40c-10 22-30 34-60 34s-50-12-60-34z" fill="none" stroke="#8a8b93" stroke-width="5" stroke-linejoin="round" stroke-dasharray="12 10"/></svg>');
   const caminhoFoto = (p, f) => `produtos/${p.id}/${typeof f === "string" ? f : f.arquivo}`;
@@ -497,10 +497,16 @@
     const els = $$(".js-revela", raiz);
     if (calmo() || !("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("visivel")); return; }
     if (observadorRevela) observadorRevela.disconnect();
-    observadorRevela = new IntersectionObserver(ents => ents.forEach(en => {
-      if (en.isIntersecting) { en.target.classList.add("visivel"); observadorRevela.unobserve(en.target); }
-    }), { rootMargin: "0px 0px -8% 0px" });
-    els.forEach((e, i) => { e.style.setProperty("--atraso", `${(i % 3) * 90}ms`); observadorRevela.observe(e); });
+    observadorRevela = new IntersectionObserver(ents => {
+      let k = 0;
+      ents.forEach(en => {
+        if (!en.isIntersecting) return;
+        en.target.style.setProperty("--atraso", `${Math.min(k++, 5) * 110}ms`);
+        en.target.classList.add("visivel");
+        observadorRevela.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(e => observadorRevela.observe(e));
   }
 
   let primeiraVez = true, rotaAtual = "", relogio = 0, radarMpTimer = null, loaderAnimTimer = null, geracaoSeq = 0;
@@ -729,7 +735,75 @@
       </section>`;
     $$(".card[data-id]", main).forEach(atualizarCard);
     atualizarCapa();
+    ligarCarrossel();
   }
+
+  /* Carrossel "Mais produtos": card do meio em destaque, arrastar com o mouse com inércia */
+  let carrosselCtl = null, carrosselRaf = 0;
+  function ligarCarrossel() {
+    if (carrosselCtl) carrosselCtl.abort();
+    const tr = $(".mais-trilho");
+    if (!tr) return;
+    carrosselCtl = new AbortController();
+    const sinal = carrosselCtl.signal;
+    const op = { signal: sinal, passive: true };
+    const cards = $$(".mini-card", tr);
+    const pinta = () => {
+      carrosselRaf = 0;
+      const sobra = tr.scrollWidth - tr.clientWidth > 4;
+      tr.classList.toggle("rola", sobra);
+      if (!sobra || calmo()) { cards.forEach(c => c.style.removeProperty("--foco")); return; }
+      const r = tr.getBoundingClientRect(), meio = r.left + r.width / 2;
+      cards.forEach(c => {
+        const b = c.getBoundingClientRect();
+        const dist = Math.min(Math.abs(b.left + b.width / 2 - meio) / b.width, 1);
+        c.style.setProperty("--foco", (1 - dist).toFixed(3));
+      });
+    };
+    const agenda = () => { if (!carrosselRaf) carrosselRaf = requestAnimationFrame(pinta); };
+    tr.addEventListener("scroll", agenda, op);
+    window.addEventListener("resize", agenda, op);
+
+    let ativo = false, moveu = false, x0 = 0, s0 = 0, ultX = 0, ultT = 0, vel = 0, inercia = 0;
+    const encaixa = () => {
+      const r = tr.getBoundingClientRect(), meio = r.left + r.width / 2;
+      let menor = Infinity;
+      cards.forEach(c => { const b = c.getBoundingClientRect(), d = b.left + b.width / 2 - meio; if (Math.abs(d) < Math.abs(menor)) menor = d; });
+      if (isFinite(menor)) tr.scrollTo({ left: tr.scrollLeft + menor, behavior: "smooth" });
+      setTimeout(() => tr.classList.toggle("arrastando", false), 450);
+    };
+    tr.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !tr.classList.contains("rola")) return;
+      cancelAnimationFrame(inercia);
+      ativo = true; moveu = false; x0 = ultX = e.clientX; s0 = tr.scrollLeft; ultT = performance.now(); vel = 0;
+      e.preventDefault();
+    }, { signal: sinal });
+    window.addEventListener("pointermove", e => {
+      if (!ativo) return;
+      const dx = e.clientX - x0;
+      if (!moveu && Math.abs(dx) > 5) { moveu = true; tr.classList.add("arrastando"); }
+      if (!moveu) return;
+      tr.scrollLeft = s0 - dx;
+      const t = performance.now();
+      vel = (e.clientX - ultX) / Math.max(t - ultT, 1);
+      ultX = e.clientX; ultT = t;
+    }, op);
+    window.addEventListener("pointerup", () => {
+      if (!ativo) return;
+      ativo = false;
+      if (!moveu) return;
+      let v = -vel * 16;
+      const solta = () => {
+        v *= 0.92;
+        tr.scrollLeft += v;
+        if (Math.abs(v) > 0.6) inercia = requestAnimationFrame(solta); else encaixa();
+      };
+      inercia = requestAnimationFrame(solta);
+    }, op);
+    tr.addEventListener("click", e => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, { signal: sinal, capture: true });
+    pinta();
+  }
+
 
   function miniCardHTML(p, i) {
     const breve = p.status === "em-breve";
@@ -936,7 +1010,17 @@
         const ms = dataFim - Date.now();
         if (ms <= 0) { fim.textContent = T.colecao.preVendaEncerrada; clearInterval(relogio); atualizarProduto(); return; }
         const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
-        fim.innerHTML = `<span class="contagem"><span>${d}<small>dias</small></span><span>${String(h).padStart(2, "0")}<small>horas</small></span><span>${String(m).padStart(2, "0")}<small>min</small></span><span>${String(s).padStart(2, "0")}<small>seg</small></span></span>`;
+        const vals = [String(d), String(h).padStart(2, "0"), String(m).padStart(2, "0"), String(s).padStart(2, "0")];
+        let caixa = fim.querySelector(".contagem");
+        if (!caixa) {
+          fim.innerHTML = `<span class="contagem">${["dias", "horas", "min", "seg"].map(u => `<span><b></b><small>${u}</small></span>`).join("")}</span>`;
+          caixa = fim.querySelector(".contagem");
+        }
+        $$("b", caixa).forEach((b, i) => {
+          if (b.textContent === vals[i]) return;
+          b.textContent = vals[i];
+          b.classList.toggle("troca", false); void b.offsetWidth; b.classList.add("troca");
+        });
       };
       tic();
       relogio = setInterval(tic, 1000);
