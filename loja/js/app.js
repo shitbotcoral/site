@@ -162,8 +162,8 @@
         gratis: gratisRMR,
         titulo: T.entrega.motoqueiroTitulo,
         desc: gratisRMR
-          ? "Motoqueiro Fantasma com frete grátis na Região Metropolitana do Recife 🏍️"
-          : `Entrega local pela Região Metropolitana do Recife 🏍️ — ${T.entrega.motoqueiroTexto}`,
+          ? "Motoqueiro Fantasma com frete grátis na Região Metropolitana do Recife"
+          : `Entrega local pela Região Metropolitana do Recife — ${T.entrega.motoqueiroTexto}`,
         planilha: gratisRMR ? "MOTOQUEIRO FANTASMA (GRÁTIS)" : `MOTOQUEIRO FANTASMA (${dinheiro(valMoto)})`
       };
     }
@@ -181,14 +181,14 @@
       valor: val,
       gratis: false,
       titulo: t(T.entrega.correiosTitulo, { regiao, uf: est }),
-      desc: `Envio pelos Correios 📦 — ${t(T.entrega.correiosTexto, { prazo: tab.prazo })}`,
+      desc: `Envio pelos Correios — ${t(T.entrega.correiosTexto, { prazo: tab.prazo })}`,
       planilha: `CORREIOS (${dinheiro(val)})`
     };
   }
 
   function tagFreteGratisProduto(p) {
     if (!p || !p.freteGratisRMR) return "";
-    return `<span class="frete-gratis-abaixo"><i class="ponto-fg" aria-hidden="true"></i>Motoqueiro Fantasma • Frete grátis RMR 🏍️</span>`;
+    return `<span class="frete-gratis-abaixo"><i class="ponto-fg" aria-hidden="true"></i>Motoqueiro Fantasma • Frete grátis RMR</span>`;
   }
 
   function encerradoPorData(p) {
@@ -752,12 +752,12 @@
       carrosselRaf = 0;
       const sobra = tr.scrollWidth - tr.clientWidth > 4;
       tr.classList.toggle("rola", sobra);
-      if (!sobra || calmo()) { cards.forEach(c => c.style.removeProperty("--foco")); return; }
+      if (!sobra || calmo()) { cards.forEach(c => c.style.removeProperty("--destaque")); return; }
       const r = tr.getBoundingClientRect(), meio = r.left + r.width / 2;
       cards.forEach(c => {
         const b = c.getBoundingClientRect();
         const dist = Math.min(Math.abs(b.left + b.width / 2 - meio) / b.width, 1);
-        c.style.setProperty("--foco", (1 - dist).toFixed(3));
+        c.style.setProperty("--destaque", (1 - dist).toFixed(3));
       });
     };
     const agenda = () => { if (!carrosselRaf) carrosselRaf = requestAnimationFrame(pinta); };
@@ -985,8 +985,8 @@
           <div class="sanfona">
             ${p.detalhes && p.detalhes.length ? `<details open><summary>${esc(P.detalhes)}</summary><div class="conteudo"><ul>${p.detalhes.map(d => `<li>${esc(d)}</li>`).join("")}</ul></div></details>` : ""}
             <details><summary>${esc(P.entregaPagamento)}</summary><div class="conteudo"><ul>
-              <li>${esc(T.entrega.motoqueiroTitulo)}: ${p.freteGratisRMR ? "frete grátis na Região Metropolitana do Recife para esta camisa 🏍️" : "Motoqueiro Fantasma na Grande Recife 🏍️"}</li>
-              <li>Correios para todo o Brasil 📦 — frete calculado automaticamente pelo CEP na entrega</li>
+              <li>${esc(T.entrega.motoqueiroTitulo)}: ${p.freteGratisRMR ? "frete grátis na Região Metropolitana do Recife para esta camisa" : "Motoqueiro Fantasma na Grande Recife"}</li>
+              <li>Correios para todo o Brasil — frete calculado automaticamente pelo CEP na entrega</li>
               <li>PIX automático ou cartão via Mercado Pago 💳</li>
             </ul></div></details>
           </div>
@@ -1181,7 +1181,7 @@
     const el = $("#resumo");
     if (!el) return;
     const K = T.checkout, naPag = rota().etapa === "pagamento";
-    const freteLbl = st.entrega ? (st.entrega.gratis ? "Grátis 🏍️" : dinheiro(freteValor())) : "";
+    const freteLbl = st.entrega ? (st.entrega.gratis ? "Grátis" : dinheiro(freteValor())) : "";
     el.innerHTML = `<div class="resumo-cab"><h2>${esc(K.resumo)}</h2><button type="button" class="link-btn" data-acao="abrir-sacola">${esc(K.editar)}</button></div>
       <ul class="resumo-lista">${st.sacola.map((i, k) => linhaItemHTML(i, k, true)).join("")}</ul>
       <div class="resumo-tot">
@@ -1215,7 +1215,7 @@
 
     box.innerHTML = `<form class="form" id="form-entrega">
       <h2>${esc(K.entregaTitulo)}</h2>
-      <p class="nota">${gratisItem ? "Motoqueiro Fantasma com frete grátis na Região Metropolitana do Recife para os itens selecionados 🏍️" : "Informe seu endereço para calcular o frete antes de ir para o pagamento 📍"}</p>
+      <p class="nota">${gratisItem ? "Motoqueiro Fantasma com frete grátis na Região Metropolitana do Recife para os itens selecionados" : "Informe seu endereço para calcular o frete antes de ir para o pagamento 📍"}</p>
       <div class="linha-2"><div class="campo"><label>CEP</label><input id="cep" value="${esc(c.cep || "")}"></div><div class="campo"><label>Rua *</label><input id="rua" required value="${esc(c.rua || "")}"></div></div>
       <div class="linha-2"><div class="campo"><label>Número *</label><input id="numero" required value="${esc(c.numero || "")}"></div><div class="campo"><label>Complemento</label><input id="comp" value="${esc(c.comp || "")}"></div></div>
       <div class="linha-2"><div class="campo"><label>Bairro *</label><input id="bairro" required value="${esc(c.bairro || "")}"></div><div class="campo"><label>Cidade *</label><input id="cidade" required value="${esc(c.cidade || "Recife")}"></div></div>
@@ -1237,7 +1237,7 @@
         $("#frete-status-box").innerHTML = `
           <div class="frete-resumo-box gratis">
             <div class="frete-resumo-topo">
-              <span class="frete-resumo-tag">Motoqueiro Fantasma • Frete grátis 🏍️</span>
+              <span class="frete-resumo-tag">Motoqueiro Fantasma • Frete grátis</span>
               <strong>Grátis (R$ 0,00)</strong>
             </div>
             <span class="opcao-titulo">${esc(fr.titulo)}</span>

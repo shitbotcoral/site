@@ -6,18 +6,18 @@
    ========================================================================== */
 
 :root {
-  --f: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --r-g: 28px;
-  --r-m: 18px;
-  --r-p: 12px;
+  --f: var(--np-f);
+  --r-g: var(--np-r-g);
+  --r-m: var(--np-r-m);
+  --r-p: var(--np-r-p);
   --gutter: clamp(16px, 4vw, 40px);
   --max: 1280px;
-  --mola: cubic-bezier(.34, 1.56, .64, 1);
-  --suave: cubic-bezier(.22, 1, .36, 1);
-  --branco: #FFFFFF;
+  --mola: var(--np-mola);
+  --suave: var(--np-suave);
+  --branco: var(--np-branco);
   --preto: #08080B;
-  --verde: #22C55E;
-  --whats: #128C4B;
+  --verde: var(--np-verde);
+  --whats: var(--np-whats);
 }
 
 /* Tema escuro (padrão) */
@@ -31,7 +31,7 @@
   --linha-forte: rgba(255, 255, 255, .28);
   --texto: #F5F5F7;
   --texto-2: #A6A7B0;
-  --coral: #E11D3A;
+  --coral: var(--np-coral);
   --coral-brilho: rgba(225, 29, 58, .45);
   --anel-coral: 0 0 0 1.5px rgba(255, 255, 255, .9);
   --foco: #FFFFFF;
@@ -52,7 +52,7 @@
   --linha-forte: rgba(10, 10, 14, .3);
   --texto: #0B0B0F;
   --texto-2: #5A5B63;
-  --coral: #D0112B;
+  --coral: var(--np-coral-claro);
   --coral-brilho: rgba(208, 17, 43, .28);
   --anel-coral: 0 0 0 0 transparent;
   --foco: #0B0B0F;
@@ -1411,8 +1411,8 @@ body.com-barra .avisos { bottom: 96px; }
 }
 
 /* ---------- Carrossel "Mais produtos": card do meio em destaque ---------- */
-.mais-trilho.rola .mini-card { transform: scale(calc(.9 + var(--foco, 1) * .1)); opacity: calc(.5 + var(--foco, 1) * .5); transition: border-color .25s; will-change: transform, opacity; }
-.mais-trilho.rola .mini-card:hover { transform: scale(calc(.9 + var(--foco, 1) * .1)); }
+.mais-trilho.rola .mini-card { transform: scale(calc(.9 + var(--destaque, 1) * .1)); opacity: calc(.5 + var(--destaque, 1) * .5); transition: border-color .25s; will-change: transform, opacity; }
+.mais-trilho.rola .mini-card:hover { transform: scale(calc(.9 + var(--destaque, 1) * .1)); }
 .mais-trilho.arrastando { scroll-snap-type: none; cursor: grabbing; }
 .mais-trilho.arrastando a { pointer-events: none; }
 @media (hover: hover) { .mais-trilho.rola { cursor: grab; } }
