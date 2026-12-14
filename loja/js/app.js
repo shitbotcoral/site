@@ -701,15 +701,7 @@
           <a class="capa-rolar" href="#colecao" data-acao="ir-colecao"><i aria-hidden="true"></i>${esc(C.rolar)}</a>
         </div>
       </section>
-      ${outros.length ? `
-      <section class="mais" aria-labelledby="titulo-mais">
-        <div class="mais-cab">
-          <h2 id="titulo-mais">${esc(C.maisProdutos)}</h2>
-          <a href="#colecao" data-acao="ir-colecao">${esc(C.verTudo)}</a>
-        </div>
-        <ul class="mais-trilho">${outros.map(miniCardHTML).join("")}</ul>
-      </section>` : ""}
-      <div class="fita" aria-hidden="true"><div class="fita-trilho">${fitaHTML.repeat(4)}</div></div>` : ""}
+      ` : ""}
 
       <section class="secao" id="colecao" aria-labelledby="titulo-colecao" tabindex="-1">
         <div class="secao-cab">
@@ -724,7 +716,7 @@
         </div>
         <ul class="grade" id="grade">
           ${ordem.filter(p => !comFiltro || filtro === "todos" || p.tipo === filtro || p.status === "em-breve")
-            .map(p => cardHTML(p, p === destaque)).join("")}
+            .map(p => cardHTML(p, false)).join("")}
         </ul>
       </section>
 
@@ -810,7 +802,7 @@
     const promo = infoPromo(p);
     const corpo = `
       <div class="mini-palco" data-t="${esc(p.tema || "escuro")}">
-        ${p.fotos && p.fotos.length ? imgTag(p, 0, 'loading="lazy"', true) : `<svg class="silhueta" viewBox="0 0 200 220" aria-hidden="true"><path d="M70 20 35 40l12 30 15-7v117h76V63l15 7 12-30-35-20c-5 11-15 17-30 17S75 31 70 20Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-dasharray="9 8"/></svg>`}
+        ${p.fotos && p.fotos.length ? imgTag(p, 0, 'loading="lazy"', true) : `<svg class="silhueta" viewBox="0 0 200 220" aria-hidden="true"><path d="M74 18C80 30 90 36 100 36S120 30 126 18L160 32C168 35 174 41 177 49L190 86 160 98 152 82V197A7 7 0 0 1 145 204H55A7 7 0 0 1 48 197V82L40 98 10 86 23 49C26 41 32 35 40 32Z" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M83 22C88 29 94 32 100 32S112 29 117 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M15 72 43 83M185 72 157 83" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M48 186H152" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/></svg>`}
         <span class="selo mini-selo ${promo.ativa ? "promo" : (!breve && p.tipo === "pre-venda" ? "claro" : "")}">
           ${esc(promo.ativa ? promo.seloTexto : (breve ? T.colecao.emBreve : p.tipo === "pre-venda" ? T.produto.seloPreVenda : T.produto.seloProntaEntrega))}
         </span>
@@ -842,7 +834,7 @@
     if (p.status === "em-breve") {
       return `<li class="card card-breve js-revela"><div class="card-dentro">
         <div class="card-palco">
-          <svg class="silhueta" viewBox="0 0 200 220" aria-hidden="true"><path d="M70 20 35 40l12 30 15-7v117h76V63l15 7 12-30-35-20c-5 11-15 17-30 17S75 31 70 20Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-dasharray="9 8"/></svg>
+          <svg class="silhueta" viewBox="0 0 200 220" aria-hidden="true"><path d="M74 18C80 30 90 36 100 36S120 30 126 18L160 32C168 35 174 41 177 49L190 86 160 98 152 82V197A7 7 0 0 1 145 204H55A7 7 0 0 1 48 197V82L40 98 10 86 23 49C26 41 32 35 40 32Z" fill="currentColor" fill-opacity=".07" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M83 22C88 29 94 32 100 32S112 29 117 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/><path d="M15 72 43 83M185 72 157 83" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".45"/><path d="M48 186H152" fill="none" stroke="currentColor" stroke-width="3" opacity=".3"/></svg>
           <div class="card-selos"><span class="selo"><span class="ponto" aria-hidden="true"></span>${esc(K.emBreve)}</span></div>
         </div>
         <div class="card-info"><div><p class="card-cat">${esc(p.categoria || "")}</p><p class="card-nome">${esc(p.nome)}</p></div></div>

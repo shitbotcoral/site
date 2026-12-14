@@ -328,7 +328,7 @@ body::after {
 .card-breve { border: 0; background: conic-gradient(from var(--giro, 0deg), rgba(255,255,255,.9), transparent 25%, transparent 60%, rgba(255,255,255,.5)); padding: 1.5px; animation: borda 5s linear infinite; }
 .card-breve .card-dentro { border-radius: calc(var(--r-g) - 1.5px); background: var(--sup); height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .card-breve .card-palco { display: grid; place-items: center; }
-.card-breve .silhueta { width: 46%; color: var(--texto-2); filter: blur(.5px); animation: flutua 6s ease-in-out infinite; }
+.card-breve .silhueta { width: 52%; color: var(--texto); opacity: .55; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .45)); animation: flutua 7s ease-in-out infinite; }
 @property --giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 @keyframes borda { to { --giro: 360deg; } }
 
@@ -1424,3 +1424,71 @@ body.com-barra .avisos { bottom: 96px; }
   .contagem b.troca { animation: none; }
   .mais-trilho.rola .mini-card { transform: none; opacity: 1; }
 }
+
+/* ==========================================================================
+   v3 — layout de loja profissional (capa dividida, grade uniforme, sem fita)
+   ========================================================================== */
+.capa {
+  min-height: min(100svh, 920px); align-items: center;
+  grid-template-columns: minmax(0, 1fr); padding: 104px var(--gutter) clamp(40px, 6vw, 72px);
+}
+.capa-letreiro, .capa-rolar { display: none; }
+.capa-luz { inset: 0; background: radial-gradient(46% 52% at 68% 46%, rgba(255, 255, 255, .16), transparent 70%); filter: none; }
+.capa-info { display: block; max-width: var(--max); }
+.capa-foto {
+  position: absolute; left: auto; right: max(var(--gutter), calc((100vw - var(--max)) / 2)); top: 50%;
+  width: min(46vw, 600px); transform: translateY(-46%) translate3d(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px), 0);
+}
+.capa-foto img { filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .6)); animation: flutua 7s ease-in-out infinite; }
+@keyframes flutua { 50% { transform: translateY(-10px); } }
+.capa-cartao {
+  max-width: 520px; padding: 0; gap: 18px; background: none; border: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.capa-cartao h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); line-height: .9; letter-spacing: -.035em; font-stretch: 118%; font-weight: 900; }
+.capa-preco strong { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+.capa-acoes { gap: 12px; margin-top: 6px; }
+.capa-acoes .btn { min-height: 54px; padding-inline: 26px; }
+@media (max-width: 860px) {
+  .capa { min-height: 0; display: block; padding: 76px var(--gutter) 8px; }
+  .capa .capa-foto { position: relative; left: auto; right: auto; top: auto; margin: 0 auto 10px; width: min(82vw, 420px); height: auto; max-height: none; aspect-ratio: 4 / 5; transform: translate3d(calc(var(--mx, 0) * 6px), 0, 0); }
+  .capa .capa-info { margin-top: 0; }
+  .capa .capa-cartao { display: grid; grid-template-columns: 1fr; max-width: none; padding: 0; gap: 12px; border-radius: 0; }
+  .capa .capa-cartao > .selo { grid-column: auto; }
+  .capa .capa-cartao h1 { grid-column: auto; font-size: clamp(2.2rem, 11vw, 3.2rem); font-stretch: 118%; }
+  .capa .capa-preco { grid-column: auto; font-size: .9rem; gap: 4px 10px; }
+  .capa .capa-preco strong { font-size: 1.6rem; }
+  .capa .capa-acoes { grid-column: auto; grid-row: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .capa .capa-acoes .btn-vidro { display: inline-flex; }
+  .capa .capa-acoes .btn { min-height: 52px; padding-inline: 12px; justify-content: center; white-space: nowrap; }
+  .capa-luz { background: radial-gradient(70% 40% at 50% 30%, rgba(255, 255, 255, .16), transparent 70%); }
+}
+
+/* Coleção: grade uniforme, 2 colunas no celular, 4 no PC */
+.grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 20px); }
+@media (min-width: 1020px) {
+  .grade { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: row; }
+  .grade > .card, .grade > .card.grande, .grade > .card.grande ~ .card, .grade > .card.grande ~ .card ~ .card ~ .card { grid-column: auto; grid-row: auto; }
+}
+.card { border-radius: 22px; }
+.card-palco, .card.grande .card-palco { aspect-ratio: 4 / 5; min-height: 0; flex: none; }
+.card-palco img { padding: 8% 8% 10%; }
+.card-selos { top: 10px; left: 10px; right: 10px; }
+.card-info { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px 4px; }
+.card-cat { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.card-nome, .card.grande .card-nome { font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.card-preco { padding: 0; background: none; font-size: 1.05rem; font-weight: 800; }
+.card-nota { margin-top: 0; padding: 0 14px 14px; font-size: .82rem; }
+.card { transition: transform .5s var(--suave), border-color .3s, box-shadow .5s var(--suave); }
+@media (hover: hover) { .card:hover { box-shadow: 0 24px 50px rgba(0, 0, 0, .35); } }
+@media (max-width: 520px) {
+  .card-info { padding: 10px 12px 2px; }
+  .card-nota { padding: 0 12px 12px; }
+  .card .selo { font-size: .68rem; padding: 4px 8px; }
+}
+
+/* Garantias: faixa limpa, sem caixas */
+.garantias { gap: 0; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+.garantias li { background: none; border: 0; border-radius: 0; padding: 22px 8px; }
+@media (min-width: 760px) { .garantias li + li { border-left: 1px solid var(--linha); padding-left: 24px; } }
+@media (max-width: 759px) { .garantias li + li { border-top: 1px solid var(--linha); } }
