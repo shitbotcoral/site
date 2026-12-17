@@ -46,7 +46,7 @@
         if (data.moto && data.moto.lat && data.moto.lng && !/ENTREGUE|CANCELADO/i.test(ped.status)) {
           mw.classList.remove("hidden");
           document.getElementById("motoAtualizado").innerText = "Atualizado: " + (data.moto.atualizadoEm || "Agora");
-          if (!map) { map = L.map("mapaCliente").setView([data.moto.lat, data.moto.lng], 15); L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19 }).addTo(map); }
+          if (!map) { map = L.map("mapaCliente").setView([data.moto.lat, data.moto.lng], 15); L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", { subdomains: "abcd", maxZoom: 19, attribution: "&copy; OpenStreetMap &copy; CARTO" }).addTo(map); }
           const ic = L.divIcon({ className: "", html: `<div style="background:#E11D3A;color:#fff;border:3px solid #fff;border-radius:999px;padding:4px 10px;font-weight:900;font-size:11px;box-shadow:0 4px 12px rgba(0,0,0,.4);">MOTO NP</div>`, iconSize: [76, 28], iconAnchor: [38, 14] });
           if (!markerMoto) markerMoto = L.marker([data.moto.lat, data.moto.lng], { icon: ic }).addTo(map); else markerMoto.setLatLng([data.moto.lat, data.moto.lng]);
           map.setView([data.moto.lat, data.moto.lng], 15);
