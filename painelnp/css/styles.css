@@ -214,3 +214,53 @@ body .tab-view p.text-xs.font-bold.text-neutral-500 { font-weight: 500; }
   body h2.uppercase, body h3.uppercase { font-size: 16px; }
   .tab-view { padding-top: 12px !important; }
 }
+
+/* ---------- aba Correios (copiar dados pro Superfrete) ---------- */
+.np-cor { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+.np-cor-lista, .np-cor-detalhe { background: #FFFFFF; border: 1px solid var(--p-linha); border-radius: 20px; box-shadow: var(--p-sombra); }
+.np-cor-lista { padding: 12px; position: sticky; top: 130px; max-height: calc(100vh - 150px); display: flex; flex-direction: column; gap: 10px; }
+.np-cor-filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+.np-cor-cards { display: grid; gap: 6px; overflow-y: auto; }
+.np-cor-item { text-align: left; display: grid; gap: 2px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--p-linha); background: #FFFFFF; cursor: pointer; }
+.np-cor-item:hover { border-color: var(--np-preto); }
+.np-cor-item.is-sel { border-color: var(--np-coral); box-shadow: 0 0 0 1px var(--np-coral); }
+.np-cor-id { font: 800 12px/1 var(--np-mono); color: var(--np-coral-claro); }
+.np-cor-nome { font-weight: 800; font-size: 14px; color: var(--np-preto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-cor-sub { font-size: 11px; color: #8A8B93; font-weight: 500; }
+.np-cor-detalhe { padding: 16px; display: grid; gap: 14px; }
+.np-cor-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.np-cor-voltar { display: none; }
+.np-cor-nav { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #8A8B93; font-weight: 600; margin-left: auto; }
+.np-cor-nav button, .np-cor-voltar { border: 1px solid var(--p-linha); background: #FFFFFF; border-radius: 999px; padding: 8px 14px; font: 700 12px/1 var(--np-f); color: var(--np-preto); cursor: pointer; }
+.np-cor-nav button:disabled { opacity: .35; cursor: default; }
+.np-cor-cab h3 { margin: 6px 0 2px; font-size: 20px; font-weight: 800; font-stretch: 108%; letter-spacing: -.015em; color: var(--np-preto); }
+.np-cor-cab p { margin: 0; font-size: 12px; color: #8A8B93; }
+.np-cor-aviso { margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFF6E5; color: #8A5A00; font-size: 12px; font-weight: 600; }
+.np-cor-linhas { display: grid; gap: 8px; }
+.np-cor-linha { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 14px; border: 1px solid var(--p-linha); border-radius: 16px; background: #FFFFFF; transition: background-color .25s var(--np-suave), border-color .25s var(--np-suave); }
+.np-cor-linha.is-ok { background: #F2FBF6; border-color: #BFE8CF; }
+.np-cor-info { display: grid; gap: 3px; min-width: 0; }
+.np-cor-rot { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8A8B93; }
+.np-cor-val { font-size: 16px; font-weight: 700; color: var(--np-preto); word-break: break-word; }
+.np-cor-val.is-vazio { color: #B4B5BC; font-weight: 500; font-size: 14px; }
+.np-cor-copiar { flex: none; display: inline-flex; align-items: center; gap: 6px; min-width: 104px; justify-content: center; height: 42px; border: 0; border-radius: 999px; background: var(--np-preto); color: #FFFFFF; font: 700 13px/1 var(--np-f); cursor: pointer; }
+.np-cor-copiar:disabled { background: var(--p-chip); color: #B4B5BC; cursor: default; }
+.np-cor-linha.is-ok .np-cor-copiar { background: #FFFFFF; color: #047857; border: 1px solid #BFE8CF; }
+.np-cor-postar { height: 50px; border: 0; border-radius: 999px; background: var(--np-coral); color: #FFFFFF; font: 800 14px/1 var(--np-f); cursor: pointer; }
+.np-cor-postar:disabled { background: var(--p-chip); color: #8A8B93; cursor: default; }
+.np-cor-vazio { padding: 28px 12px; text-align: center; font-size: 12.5px; color: #8A8B93; font-weight: 600; }
+.np-realce { outline: 2.5px solid var(--np-coral); outline-offset: 2px; transition: outline-color .4s; }
+@media (max-width: 900px) {
+  .np-cor { grid-template-columns: minmax(0, 1fr); }
+  .np-cor-lista { position: static; max-height: none; }
+  body.cor-detalhe .np-cor-lista { display: none; }
+  body:not(.cor-detalhe) #correiosRoot .np-cor-detalhe { display: none; }
+  .np-cor-voltar { display: inline-flex; }
+  .np-cor-detalhe { padding: 14px; }
+}
+@media (max-width: 767px) {
+  body > header nav { grid-template-columns: repeat(7, 1fr); }
+  .tab-btn { font-size: 9.5px; }
+  .np-cor-linha { padding: 10px 8px 10px 12px; }
+  .np-cor-copiar { min-width: 96px; }
+}
