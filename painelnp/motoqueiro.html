@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -13,114 +13,209 @@
     body { background: #F3F3F5; color: #0A0A0C; font-family: system-ui, -apple-system, sans-serif; padding-bottom: env(safe-area-inset-bottom, 24px); }
     .btn-big { min-height: 50px; font-weight: 900; letter-spacing: 0.03em; transition: transform 0.12s ease; }
     .btn-big:active { transform: scale(0.96); }
+    .btn-big[disabled] { opacity: .5; }
+    .dim { opacity: .55; }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
-  <header class="sticky top-0 z-30 bg-[#0A0A0C] text-white px-4 py-3 border-b-4 border-[#E11D3A] flex items-center justify-between">
+  <header class="sticky top-0 z-30 bg-[#0A0A0C] text-white px-4 py-3 border-b-4 border-white flex items-center justify-between" style="box-shadow:0 4px 0 #E11D3A">
     <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-[#E11D3A] flex items-center justify-center font-black text-sm">NP</div>
+      <div class="w-9 h-9 rounded-xl bg-[#E11D3A] border-2 border-white flex items-center justify-center font-black text-sm">NP</div>
       <div><h1 class="font-black text-sm uppercase tracking-tight leading-none">Motoqueiro Fantasma</h1><div class="flex items-center gap-1.5 text-[11px] text-neutral-300 mt-1"><span id="gpsDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span><span id="gpsTxt">GPS aguardando...</span></div></div>
     </div>
     <button id="btnAtualizar" onclick="carregarRota()" class="hidden px-3 py-2 rounded-full bg-white/15 text-xs font-extrabold uppercase">Atualizar</button>
   </header>
+  <div id="avisoNet" class="hidden bg-amber-400 text-black text-xs font-black text-center py-1.5 uppercase">Sem internet. Mostrando a ultima lista.</div>
+
   <main id="loginBox" class="flex-1 flex items-center justify-center p-5">
     <div class="w-full max-w-sm bg-white border border-black/10 border-t-4 border-t-[#E11D3A] rounded-3xl p-6 shadow-xl text-center space-y-4">
       <span class="inline-block px-3 py-1 rounded-full bg-red-50 text-[#E11D3A] text-xs font-black uppercase">Acesso Entregador</span>
-      <h2 class="text-xl font-black uppercase">Digite a Senha (1234)</h2>
-      <input id="pinInp" type="password" inputmode="numeric" maxlength="6" placeholder="1234" class="w-full bg-[#F7F7F9] border-2 border-black/15 focus:border-[#0A0A0C] rounded-2xl p-4 text-3xl font-black text-center tracking-[0.3em] outline-none">
+      <h2 class="text-xl font-black uppercase">Digite a senha</h2>
+      <input id="pinInp" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full bg-[#F7F7F9] border-2 border-black/15 focus:border-[#0A0A0C] rounded-2xl p-4 text-3xl font-black text-center tracking-[0.3em] outline-none">
       <p id="erroLogin" class="text-xs font-bold text-[#E11D3A] min-h-[16px]"></p>
-      <button onclick="entrar()" class="btn-big w-full rounded-2xl bg-[#0A0A0C] text-white text-base uppercase">Entrar na Rota</button>
+      <button onclick="entrar()" class="btn-big w-full rounded-2xl bg-[#0A0A0C] text-white text-base uppercase">Entrar</button>
     </div>
   </main>
+
   <main id="appBox" class="hidden max-w-lg w-full mx-auto p-3.5 space-y-3.5">
-    <div class="bg-white border border-black/10 rounded-2xl px-4 py-3">
+    <div class="bg-white border border-black/10 rounded-2xl p-3 space-y-3">
       <div class="flex items-center justify-between">
-        <div><span class="text-[10px] font-extrabold uppercase text-neutral-400 block">Sequencia Unificada</span><strong class="font-black text-base uppercase">Roteiro do Dia</strong></div>
+        <strong class="font-black text-base uppercase">Roteiro do Dia</strong>
         <span id="badgeRestantes" class="px-3 py-1.5 rounded-full bg-[#E11D3A] text-white font-mono font-black text-xs">0 entregas</span>
       </div>
-      
+      <a id="btnRotaCompleta" target="_blank" rel="noopener" class="btn-big hidden w-full rounded-2xl bg-[#E11D3A] text-white text-sm uppercase flex items-center justify-center text-center px-2"></a>
     </div>
     <div id="listaEntregas" class="space-y-3"></div>
   </main>
+
+  <div id="modal" class="hidden fixed inset-0 z-50 bg-black/60 items-end sm:items-center justify-center p-3">
+    <div id="modalBox" class="w-full max-w-sm bg-white rounded-3xl p-5 space-y-4 shadow-2xl"></div>
+  </div>
+  <div id="toast" class="fixed left-3 right-3 bottom-4 z-[60] hidden"></div>
+
   <script>
     const API_URL = localStorage.getItem("np_painel_sheets_api_url_v2") || "https://script.google.com/macros/s/AKfycbzkmdPNVlX-ECt0VqDl8ieFTg6SAcX7rTpTPOpYO6tOjbiaPtZPs1Gr9cT5KfRth-KJ/exec";
+    const DESTAQUE = 8;
     let pinAtual = sessionStorage.getItem("np_moto_pin") || "";
-    let gpsWatchId = null, ultimoEnvioGps = 0;
+    let gpsWatchId = null, ultimoEnvioGps = 0, lista = [], ocupado = false, wakeLock = null;
+
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const $ = id => document.getElementById(id);
+    const soDigitos = s => String(s || "").replace(/\D/g, "");
+
+    function enderecoCurto(end) {
+      const limpo = String(end || "").replace(/\b\d{5}-?\d{3}\b/g, "").replace(/\s+/g, " ").replace(/[,\s-]+$/, "").trim();
+      const partes = limpo.split(",").map(s => s.trim()).filter(Boolean);
+      const curto = partes.slice(0, 2).join(", ");
+      return curto.length > 60 ? curto.slice(0, 57) + "..." : curto;
+    }
+    function destinoMaps(c) { return c.lat && c.lng ? c.lat + "," + c.lng : c.endereco; }
+    function toast(msg, erro) {
+      const t = $("toast");
+      t.innerHTML = `<div class="${erro ? "bg-[#E11D3A]" : "bg-[#0A0A0C]"} text-white text-sm font-black text-center rounded-2xl px-4 py-3 shadow-xl">${esc(msg)}</div>`;
+      t.classList.remove("hidden");
+      clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+    function abrirModal(html) { $("modalBox").innerHTML = html; $("modal").classList.remove("hidden"); $("modal").classList.add("flex"); }
+    function fecharModal() { $("modal").classList.add("hidden"); $("modal").classList.remove("flex"); }
+    $("modal").addEventListener("click", e => { if (e.target.id === "modal") fecharModal(); });
+
+    async function manterTelaAcesa() {
+      try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => { wakeLock = null; }); } } catch (e) {}
+    }
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && pinAtual && !$("appBox").classList.contains("hidden")) { manterTelaAcesa(); carregarRota(); } });
+
     function iniciarGps() {
-      if (!("geolocation" in navigator)) { document.getElementById("gpsTxt").innerText = "Sem GPS no aparelho"; return; }
+      if (!("geolocation" in navigator)) { $("gpsTxt").innerText = "Sem GPS no aparelho"; return; }
       if (gpsWatchId !== null) return;
       gpsWatchId = navigator.geolocation.watchPosition(pos => {
-        document.getElementById("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block";
-        document.getElementById("gpsTxt").innerText = "GPS Ao Vivo Ativo";
+        $("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping inline-block";
+        $("gpsTxt").innerText = "GPS ao vivo";
         const agora = Date.now();
         if (agora - ultimoEnvioGps > 12000 && pinAtual) {
           ultimoEnvioGps = agora;
-          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "atualizarGpsMotoqueiro", pin: pinAtual, lat: pos.coords.latitude, lng: pos.coords.longitude }) }).catch(()=>{});
+          fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "atualizarGpsMotoqueiro", pin: pinAtual, lat: pos.coords.latitude, lng: pos.coords.longitude }) }).catch(() => {});
         }
-      }, () => { document.getElementById("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block"; document.getElementById("gpsTxt").innerText = "Ative a Localizacao (GPS)"; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+      }, () => { $("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block"; $("gpsTxt").innerText = "Ative a localizacao (GPS)"; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
     }
+
     async function entrar() {
-      const p = document.getElementById("pinInp").value.trim();
+      const p = $("pinInp").value.trim();
       if (!p) return;
       pinAtual = p;
-      const ok = await carregarRota();
+      const ok = await carregarRota(true);
       if (ok) {
         sessionStorage.setItem("np_moto_pin", p);
-        document.getElementById("loginBox").classList.add("hidden");
-        document.getElementById("appBox").classList.remove("hidden");
-        document.getElementById("btnAtualizar").classList.remove("hidden");
-        iniciarGps();
-      }
+        $("loginBox").classList.add("hidden");
+        $("appBox").classList.remove("hidden");
+        $("btnAtualizar").classList.remove("hidden");
+        iniciarGps(); manterTelaAcesa();
+      } else { pinAtual = ""; sessionStorage.removeItem("np_moto_pin"); }
     }
-    async function carregarRota() {
+
+    async function carregarRota(login) {
       try {
         const resp = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "obterRotasMotoqueiro", pin: pinAtual }) });
         const data = await resp.json();
-        if (data.status !== "sucesso") { document.getElementById("erroLogin").innerText = data.detalhe || "Senha incorreta"; return false; }
-        renderizarEntregas(data.pedidos || []);
+        if (data.status !== "sucesso") { if (login) $("erroLogin").innerText = data.detalhe || "Senha incorreta"; return false; }
+        $("avisoNet").classList.add("hidden");
+        lista = data.pedidos || [];
+        renderizar();
         return true;
-      } catch (e) { document.getElementById("erroLogin").innerText = "Sem internet no momento."; return false; }
+      } catch (e) {
+        if (login) $("erroLogin").innerText = "Sem internet no momento.";
+        else $("avisoNet").classList.remove("hidden");
+        return false;
+      }
     }
-    function renderizarEntregas(lista) {
-      document.getElementById("badgeRestantes").innerText = lista.length + (lista.length === 1 ? " entrega" : " entregas");
-      const box = document.getElementById("listaEntregas");
-      if (!lista || lista.length === 0) { box.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-black/10 space-y-2"><div class="text-2xl font-black text-emerald-600">TUDO ENTREGUE!</div><p class="text-xs text-neutral-500 font-bold">Nenhuma entrega pendente na fila. Toque em Atualizar se o QG enviou novas rotas.</p></div>`; return; }
-      box.innerHTML = lista.map((cli, idx) => {
+
+    function renderizar() {
+      $("badgeRestantes").innerText = lista.length + (lista.length === 1 ? " entrega" : " entregas");
+      const btn = $("btnRotaCompleta"), box = $("listaEntregas");
+      if (!lista.length) {
+        btn.classList.add("hidden");
+        box.innerHTML = `<div class="bg-white rounded-3xl p-8 text-center border border-black/10 space-y-2"><div class="text-2xl font-black text-emerald-600">TUDO ENTREGUE!</div><p class="text-xs text-neutral-500 font-bold">Nenhuma entrega na fila. Toque em Atualizar se chegaram novas.</p></div>`;
+        return;
+      }
+      const prox = lista.slice(0, DESTAQUE);
+      const pontos = prox.map(destinoMaps);
+      let url = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(pontos[pontos.length - 1]);
+      if (pontos.length > 1) url += "&waypoints=" + pontos.slice(0, -1).map(encodeURIComponent).join("%7C");
+      btn.href = url;
+      btn.innerText = "ROTA COMPLETA (proximas " + prox.length + ")";
+      btn.classList.remove("hidden");
+      let html = "";
+      lista.forEach((cli, idx) => {
+        if (idx === 0) html += `<div class="text-[11px] font-black uppercase text-[#E11D3A] px-1">Proximas ${prox.length}</div>`;
+        if (idx === DESTAQUE) html += `<div class="text-[11px] font-black uppercase text-neutral-500 px-1 pt-2">Depois dessas</div>`;
         const cor = cli.rotaCor || "#E11D3A";
-        const rNome = cli.rotaNome || "ROTA";
-        const dest = cli.lat && cli.lng ? `${cli.lat},${cli.lng}` : encodeURIComponent(cli.endereco);
-        const mapsUrl = `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${dest}`;
-        const zapUrl = `https://api.whatsapp.com/send?phone=55${String(cli.whatsapp||"").replace(/\D/g,"")}&text=${encodeURIComponent("Fala! 👻🏍️ É o motoqueiro fantasma da Shitbot, tô chegando com teu pedido " + cli.id + "! 📦")}`;
-        return `<article style="border-left: 8px solid ${cor};" class="bg-white border border-black/10 rounded-3xl p-4 space-y-3 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="px-2.5 py-1 rounded-full bg-[#0A0A0C] text-white font-black text-[11px] uppercase">${idx + 1}a &bull; ${cli.id}</span>
-              <span style="background:${cor};" class="px-2.5 py-1 rounded-full text-white font-black text-[10px] uppercase">${rNome}</span>
-            </div>
-            <a href="${zapUrl}" target="_blank" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold shrink-0">WhatsApp</a>
+        const dim = idx >= DESTAQUE ? "dim" : "";
+        const id = esc(cli.id);
+        html += `<article data-id="${id}" style="border-left:8px solid ${esc(cor)};" class="${dim} bg-white border border-black/10 rounded-3xl p-4 space-y-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 shrink-0 rounded-2xl bg-[#0A0A0C] text-white font-black text-xl flex items-center justify-center">${idx + 1}</div>
+            <div class="min-w-0"><h3 class="font-black text-lg leading-tight truncate">${esc(cli.nome)}</h3><p class="text-xs font-extrabold text-[#E11D3A]">Pedido ${id}</p></div>
           </div>
-          <div><h3 class="font-black text-lg text-[#0A0A0C] leading-tight">${cli.nome}</h3><p class="text-xs font-bold text-[#E11D3A] mt-0.5">${cli.item} (${cli.qtd}x)</p></div>
-          <div class="bg-[#F7F7F9] border border-black/10 rounded-2xl p-3 text-sm font-bold text-[#0A0A0C] leading-snug">${cli.endereco}</div>
-          <div class="grid grid-cols-1 gap-2 pt-1">
-            <a href="${mapsUrl}" target="_blank" class="btn-big w-full rounded-2xl bg-[#0A0A0C] text-white text-sm uppercase flex items-center justify-center gap-2">1. ABRIR NO MAPA (GPS)</a>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="acaoPedido('deixar_depois', '${cli.id}')" class="btn-big rounded-2xl bg-amber-100 text-amber-900 border border-amber-300 text-xs uppercase px-2">Deixar p/ Depois</button>
-              <button onclick="acaoPedido('finalizar', '${cli.id}')" class="btn-big rounded-2xl bg-emerald-600 text-white text-xs uppercase px-2">2. JA ENTREGUE</button>
-            </div>
+          <div class="bg-[#F7F7F9] border border-black/10 rounded-2xl px-3 py-2 text-sm font-bold leading-snug">${esc(enderecoCurto(cli.endereco))}</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button data-acao="zap" class="btn-big rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs uppercase px-2">Falar com cliente</button>
+            <button data-acao="maps" class="btn-big rounded-2xl bg-[#0A0A0C] text-white text-xs uppercase px-2">Abrir no Maps</button>
+            <button data-acao="dados" class="btn-big rounded-2xl bg-white text-[#0A0A0C] border-2 border-[#0A0A0C] text-xs uppercase px-2">Dados</button>
+            <button data-acao="depois" class="btn-big rounded-2xl bg-amber-100 text-amber-900 border border-amber-300 text-xs uppercase px-2">Deixar pra depois</button>
           </div>
+          <button data-acao="entregar" class="btn-big w-full rounded-2xl bg-emerald-600 text-white text-sm uppercase">Confirmar entrega</button>
         </article>`;
-      }).join("");
+      });
+      box.innerHTML = html;
     }
-    async function acaoPedido(tipo, pedId) {
-      const msgConf = tipo === "finalizar" ? "Confirmar que voce JA ENTREGOU o pedido " + pedId + "?" : "Jogar o pedido " + pedId + " para o FIM DA FILA?";
-      if (!confirm(msgConf)) return;
-      const resp = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "acaoEntregaMotoqueiro", pin: pinAtual, pedidoId: pedId, tipo }) });
-      const data = await resp.json();
-      if (data.status === "sucesso" && data.pedidos) renderizarEntregas(data.pedidos);
-      else alert(data.detalhe || "Erro ao atualizar.");
+
+    $("listaEntregas").addEventListener("click", e => {
+      const b = e.target.closest("button[data-acao]");
+      if (!b) return;
+      const id = b.closest("article").dataset.id;
+      const cli = lista.find(x => String(x.id) === id);
+      if (!cli) return;
+      const acao = b.dataset.acao;
+      if (acao === "zap") {
+        const tel = soDigitos(cli.whatsapp);
+        if (!tel) { toast("Cliente sem telefone", true); return; }
+        window.open("https://api.whatsapp.com/send?phone=55" + tel + "&text=" + encodeURIComponent("Fala! 👻🏍️ É o motoqueiro fantasma da Shitbot, tô chegando com teu pedido " + cli.id + "! 📦"), "_blank");
+      } else if (acao === "maps") {
+        window.open("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(destinoMaps(cli)), "_blank");
+      } else if (acao === "dados") {
+        abrirModal(`<div class="flex items-center justify-between border-b-2 border-[#0A0A0C] pb-2"><span class="font-black text-2xl">${esc(cli.id)}</span><span class="px-2.5 py-1 rounded-full bg-[#E11D3A] text-white text-[10px] font-black uppercase">Motoqueiro</span></div>
+          <div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Cliente</p><p class="font-black text-lg">${esc(cli.nome)}</p><p class="font-mono text-sm font-bold text-emerald-700">${esc(cli.whatsapp || "Sem telefone")}</p></div>
+          <div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Item</p><p class="font-bold text-sm">${esc(cli.item)} (${esc(cli.qtd)}x)</p></div>
+          <div class="border-l-4 border-[#E11D3A] pl-3"><p class="text-[10px] font-extrabold uppercase text-neutral-400">Endereco</p><p class="font-bold text-sm leading-snug">${esc(cli.endereco)}</p></div>
+          ${cli.obs ? `<div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Observacao</p><p class="font-bold text-sm">${esc(cli.obs)}</p></div>` : ""}
+          <button onclick="fecharModal()" class="btn-big w-full rounded-2xl bg-[#0A0A0C] text-white text-sm uppercase">Fechar</button>`);
+      } else if (acao === "depois") {
+        abrirModal(`<h3 class="font-black text-lg uppercase">Deixar pra depois?</h3><p class="text-sm font-bold text-neutral-600">O pedido ${esc(cli.id)} (${esc(cli.nome)}) vai pro fim da lista.</p>
+          <div class="grid grid-cols-2 gap-2"><button onclick="fecharModal()" class="btn-big rounded-2xl bg-neutral-200 text-[#0A0A0C] text-sm uppercase">Voltar</button><button onclick="enviarAcao('deixar_depois','${id.replace(/'/g, "")}')" class="btn-big rounded-2xl bg-amber-500 text-black text-sm uppercase">Sim, deixar</button></div>`);
+      } else if (acao === "entregar") {
+        abrirModal(`<h3 class="font-black text-lg uppercase">Confirmar entrega?</h3><p class="text-sm font-bold text-neutral-600">Pedido ${esc(cli.id)} entregue pra ${esc(cli.nome)}.</p>
+          <div class="grid grid-cols-2 gap-2"><button onclick="fecharModal()" class="btn-big rounded-2xl bg-neutral-200 text-[#0A0A0C] text-sm uppercase">Voltar</button><button onclick="enviarAcao('finalizar','${id.replace(/'/g, "")}')" class="btn-big rounded-2xl bg-emerald-600 text-white text-sm uppercase">Sim, entreguei</button></div>`);
+      }
+    });
+
+    async function enviarAcao(tipo, pedId) {
+      if (ocupado) return;
+      ocupado = true;
+      document.querySelectorAll("#modalBox button").forEach(b => b.disabled = true);
+      try {
+        const resp = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "acaoEntregaMotoqueiro", pin: pinAtual, pedidoId: pedId, tipo }) });
+        const data = await resp.json();
+        fecharModal();
+        if (data.status === "sucesso" && data.pedidos) { lista = data.pedidos; renderizar(); toast(tipo === "finalizar" ? "Entrega registrada!" : "Foi pro fim da lista"); }
+        else toast(data.detalhe || "Nao deu certo. Tenta de novo.", true);
+      } catch (e) { fecharModal(); toast("Sem internet. Nada foi alterado, tenta de novo.", true); }
+      ocupado = false;
     }
-    setInterval(() => { if (pinAtual && !document.getElementById("appBox").classList.contains("hidden")) carregarRota(); }, 10000);
-    if (pinAtual) { document.getElementById("pinInp").value = pinAtual; entrar(); }
+
+    setInterval(() => { if (pinAtual && !ocupado && $("modal").classList.contains("hidden") && !$("appBox").classList.contains("hidden")) carregarRota(); }, 10000);
+    $("pinInp").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+    if (pinAtual) { $("pinInp").value = pinAtual; entrar(); }
   </script>
 </body>
 </html>
