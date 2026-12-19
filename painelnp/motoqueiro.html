@@ -66,6 +66,7 @@
     const $ = id => document.getElementById(id);
     const soDigitos = s => String(s || "").replace(/\D/g, "");
 
+    function primeiroNome(n) { const p = String(n || "").trim().split(/\s+/)[0] || "cliente"; return p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(); }
     function enderecoCurto(end) {
       const limpo = String(end || "").replace(/\b\d{5}-?\d{3}\b/g, "").replace(/\s+/g, " ").replace(/[,\s-]+$/, "").trim();
       const partes = limpo.split(",").map(s => s.trim()).filter(Boolean);
@@ -185,7 +186,7 @@
       if (acao === "zap") {
         const tel = soDigitos(cli.whatsapp);
         if (!tel) { toast("Cliente sem telefone", true); return; }
-        window.open("https://api.whatsapp.com/send?phone=55" + tel + "&text=" + encodeURIComponent("Fala! 👻🏍️ É o motoqueiro fantasma da Shitbot, tô chegando com teu pedido " + cli.id + "! 📦"), "_blank");
+        window.open("https://api.whatsapp.com/send?phone=55" + tel + "&text=" + encodeURIComponent("Fala, " + primeiroNome(cli.nome) + "! 🐍🇾🇪\n\nO motoqueiro fantasma tá chegando com teu pedido 🏍️📦\n\nSe prepara!"), "_blank");
       } else if (acao === "maps") {
         window.open("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(destinoMaps(cli)), "_blank");
       } else if (acao === "dados") {
