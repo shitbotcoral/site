@@ -90,7 +90,7 @@
         const rNome = cli.rotaNome || "ROTA";
         const dest = cli.lat && cli.lng ? `${cli.lat},${cli.lng}` : encodeURIComponent(cli.endereco);
         const mapsUrl = `https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=${dest}`;
-        const zapUrl = `https://api.whatsapp.com/send?phone=55${String(cli.whatsapp||"").replace(/\D/g,"")}&text=${encodeURIComponent("Opa! Sou o Motoqueiro Fantasma da NP Store, estou chegando com seu pedido " + cli.id + "!")}`;
+        const zapUrl = `https://api.whatsapp.com/send?phone=55${String(cli.whatsapp||"").replace(/\D/g,"")}&text=${encodeURIComponent("Fala! 👻🏍️ É o motoqueiro fantasma da Shitbot, tô chegando com teu pedido " + cli.id + "! 📦")}`;
         return `<article style="border-left: 8px solid ${cor};" class="bg-white border border-black/10 rounded-3xl p-4 space-y-3 shadow-sm">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 flex-wrap">
