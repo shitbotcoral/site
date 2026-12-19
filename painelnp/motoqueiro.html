@@ -180,7 +180,7 @@
       if (acao === "zap") {
         const tel = soDigitos(cli.whatsapp);
         if (!tel) { toast("Cliente sem telefone", true); return; }
-        window.open("https://api.whatsapp.com/send?phone=55" + tel + "&text=" + encodeURIComponent("Opa! Sou o Motoqueiro Fantasma da NP Store, estou chegando com seu pedido " + cli.id + "!"), "_blank");
+        window.open("https://api.whatsapp.com/send?phone=55" + tel + "&text=" + encodeURIComponent("Fala! 👻🏍️ É o motoqueiro fantasma da Shitbot, tô chegando com teu pedido " + cli.id + "! 📦"), "_blank");
       } else if (acao === "maps") {
         window.open("https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(destinoMaps(cli)), "_blank");
       } else if (acao === "dados") {
