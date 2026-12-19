@@ -15,7 +15,7 @@
     .btn-big:active { transform: scale(0.96); }
     .btn-big[disabled] { opacity: .5; }
     .dim { opacity: .55; }
-    .sq { width: 42px; height: 42px; border-radius: 12px; display:flex; align-items:center; justify-content:center; transition: transform .12s ease; }
+    .sq { width: 40px; height: 40px; border-radius: 12px; display:flex; align-items:center; justify-content:center; transition: transform .12s ease; }
     .sq:active { transform: scale(.92); }
 
   </style>
@@ -154,19 +154,21 @@
         const cor = cli.rotaCor || "#E11D3A";
         const dim = idx >= DESTAQUE ? "dim" : "";
         const id = esc(cli.id);
-        html += `<article data-id="${id}" style="border-left:6px solid ${esc(cor)};" class="${dim} relative bg-white border border-black/10 rounded-2xl p-3 shadow-sm flex gap-3">
+        html += `<article data-id="${id}" style="border-left:6px solid ${esc(cor)};" class="${dim} relative bg-white border border-black/10 rounded-2xl p-3 shadow-sm">
           <span class="absolute top-1.5 left-2 text-[11px] font-black text-neutral-500 leading-none">${idx + 1}&ordm;</span>
-          <div class="flex-1 min-w-0 pt-4">
-            <h3 class="font-black text-2xl leading-none tracking-tight text-[#0A0A0C]">${id}</h3>
-            <p class="font-extrabold text-base leading-tight mt-1.5 truncate">${esc(cli.nome)}</p>
-            <p class="text-xs font-semibold text-neutral-500 leading-snug mt-1">${esc(enderecoCurto(cli.endereco))}</p>
-          </div>
-          <div class="flex flex-col gap-1.5 shrink-0">
+          <div class="flex-1 min-w-0 pt-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-black text-xl leading-none tracking-tight text-[#0A0A0C] shrink-0">${id}</h3>
+              <div class="flex gap-1.5 shrink-0">
             <button data-acao="zap" aria-label="Falar com cliente" class="sq bg-[#16A34A] text-white"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.2-3 .9.9-2.9-.2-.3A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.5 1 3 .8 3.5.7.6 0 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.5-.3-1.8-.9c-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.6.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.300.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></svg></button>
             <button data-acao="maps" aria-label="Abrir no Maps" class="sq bg-[#2563EB] text-white"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.800 7 12 7 12z"/><circle cx="12" cy="10" r="2.600" fill="currentColor"/></svg></button>
             <button data-acao="dados" aria-label="Dados" class="sq bg-[#0A0A0C] text-white"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></button>
             <button data-acao="depois" aria-label="Deixar pra depois" class="sq bg-[#E11D3A] text-white"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             <button data-acao="entregar" aria-label="Confirmar entrega" class="sq bg-white text-[#16A34A] border-2 border-[#16A34A]"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.500l5 5L20 6.500"/></svg></button>
+          </div>
+            </div>
+            <p class="font-extrabold text-base leading-tight mt-1.5 truncate">${esc(cli.nome)}</p>
+            <p class="text-xs font-semibold text-neutral-500 leading-snug mt-1">${esc(enderecoCurto(cli.endereco))}</p>
           </div>
         </article>`;
       });
