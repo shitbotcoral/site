@@ -28,7 +28,7 @@
     </div>
     <button id="btnAtualizar" onclick="carregarRota()" class="hidden px-3 py-2 rounded-full bg-white/15 text-xs font-extrabold uppercase">Atualizar</button>
   </header>
-  <div id="avisoNet" class="hidden bg-amber-400 text-black text-xs font-black text-center py-1.5 uppercase">Sem internet. Mostrando a ultima lista.</div>
+  <div id="avisoNet" class="hidden bg-amber-400 text-black text-xs font-black text-center py-1.5 uppercase">Sem internet. Mostrando a última lista.</div>
 
   <main id="loginBox" class="flex-1 flex items-center justify-center p-5">
     <div class="w-full max-w-sm bg-white border border-black/10 border-t-4 border-t-[#E11D3A] rounded-3xl p-6 shadow-xl text-center space-y-4">
@@ -100,7 +100,7 @@
           ultimoEnvioGps = agora;
           fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "atualizarGpsMotoqueiro", pin: pinAtual, lat: pos.coords.latitude, lng: pos.coords.longitude }) }).catch(() => {});
         }
-      }, () => { $("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block"; $("gpsTxt").innerText = "Ative a localizacao (GPS)"; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
+      }, () => { $("gpsDot").className = "w-2.5 h-2.5 rounded-full bg-red-500 inline-block"; $("gpsTxt").innerText = "Ative a localização (GPS)"; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 });
     }
 
     async function entrar() {
@@ -146,11 +146,11 @@
       let url = "https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=" + encodeURIComponent(pontos[pontos.length - 1]);
       if (pontos.length > 1) url += "&waypoints=" + pontos.slice(0, -1).map(encodeURIComponent).join("%7C");
       btn.href = url;
-      btn.innerText = "ROTA COMPLETA (proximas " + prox.length + ")";
+      btn.innerText = "ROTA COMPLETA (próximas " + prox.length + ")";
       btn.classList.remove("hidden");
       let html = "";
       lista.forEach((cli, idx) => {
-        if (idx === 0) html += `<div class="text-[11px] font-black uppercase text-[#E11D3A] px-1">Proximas ${prox.length}</div>`;
+        if (idx === 0) html += `<div class="text-[11px] font-black uppercase text-[#E11D3A] px-1">Próximas ${prox.length}</div>`;
         if (idx === DESTAQUE) html += `<div class="text-[11px] font-black uppercase text-neutral-500 px-1 pt-2">Depois dessas</div>`;
         const cor = cli.rotaCor || "#E11D3A";
         const dim = idx >= DESTAQUE ? "dim" : "";
@@ -193,8 +193,8 @@
         abrirModal(`<div class="flex items-center justify-between border-b-2 border-[#0A0A0C] pb-2"><span class="font-black text-2xl">${esc(cli.id)}</span><span class="px-2.5 py-1 rounded-full bg-[#E11D3A] text-white text-[10px] font-black uppercase">Motoqueiro</span></div>
           <div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Cliente</p><p class="font-black text-lg">${esc(cli.nome)}</p><p class="font-mono text-sm font-bold text-emerald-700">${esc(cli.whatsapp || "Sem telefone")}</p></div>
           <div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Item</p><p class="font-bold text-sm">${esc(cli.item)} (${esc(cli.qtd)}x)</p></div>
-          <div class="border-l-4 border-[#E11D3A] pl-3"><p class="text-[10px] font-extrabold uppercase text-neutral-400">Endereco</p><p class="font-bold text-sm leading-snug">${esc(cli.endereco)}</p></div>
-          ${cli.obs ? `<div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Observacao</p><p class="font-bold text-sm">${esc(cli.obs)}</p></div>` : ""}
+          <div class="border-l-4 border-[#E11D3A] pl-3"><p class="text-[10px] font-extrabold uppercase text-neutral-400">Endereço</p><p class="font-bold text-sm leading-snug">${esc(cli.endereco)}</p></div>
+          ${cli.obs ? `<div><p class="text-[10px] font-extrabold uppercase text-neutral-400">Observação</p><p class="font-bold text-sm">${esc(cli.obs)}</p></div>` : ""}
           <button onclick="fecharModal()" class="btn-big w-full rounded-2xl bg-[#0A0A0C] text-white text-sm uppercase">Fechar</button>`);
       } else if (acao === "depois") {
         abrirModal(`<h3 class="font-black text-lg uppercase">Deixar pra depois?</h3><p class="text-sm font-bold text-neutral-600">O pedido ${esc(cli.id)} (${esc(cli.nome)}) vai pro fim da lista.</p>
@@ -214,7 +214,7 @@
         const data = await resp.json();
         fecharModal();
         if (data.status === "sucesso" && data.pedidos) { lista = data.pedidos; renderizar(); toast(tipo === "finalizar" ? "Entrega registrada!" : "Foi pro fim da lista"); }
-        else toast(data.detalhe || "Nao deu certo. Tenta de novo.", true);
+        else toast(data.detalhe || "Não deu certo. Tenta de novo.", true);
       } catch (e) { fecharModal(); toast("Sem internet. Nada foi alterado, tenta de novo.", true); }
       ocupado = false;
     }
