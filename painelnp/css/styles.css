@@ -264,3 +264,41 @@ body .tab-view p.text-xs.font-bold.text-neutral-500 { font-weight: 500; }
   .np-cor-linha { padding: 10px 8px 10px 12px; }
   .np-cor-copiar { min-width: 96px; }
 }
+
+/* ---------- Mapa v11 ---------- */
+.np-mapa-estilos { display: flex; gap: 2px; padding: 3px; background: #FFFFFF; border-radius: 999px; box-shadow: 0 6px 18px rgba(10,10,12,.18); }
+.np-mapa-estilos button { border: 0; background: transparent; border-radius: 999px; padding: 8px 12px; font: 700 11.5px/1 var(--np-f); color: var(--np-claro-texto-2); cursor: pointer; }
+.np-mapa-estilos button:hover { color: var(--np-preto); }
+.np-mapa-estilos button.is-on { background: var(--np-preto); color: #FFFFFF; }
+.leaflet-bar a.np-mapa-enquadrar { display: flex; align-items: center; justify-content: center; }
+.np-rota-head button { white-space: nowrap; }
+.np-rota-head > div:last-child { flex-wrap: wrap; }
+.np-rota-km { font: 700 11px/1 var(--np-f); color: var(--np-claro-texto-2); white-space: nowrap; }
+.np-pin-wrapper.is-longe .np-pin { outline: 3px dashed #F59E0B; outline-offset: 2px; }
+.np-pin-solto { cursor: grab; }
+.np-pin-solto .np-pin { outline: 3px solid var(--np-preto); outline-offset: 3px; }
+.leaflet-popup-content-wrapper { border-radius: 18px; box-shadow: 0 18px 44px -12px rgba(10,10,12,.35); }
+.leaflet-popup-content { margin: 14px; }
+.leaflet-popup-content .np-pop p { margin: 0; }
+.np-pop { display: grid; gap: 7px; font-family: var(--np-f); color: var(--np-preto); }
+.np-pop-l1 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-right: 14px; font-size: 11.5px; color: var(--np-claro-texto-2); }
+.np-pop-l1 strong { font: 800 13px/1 var(--np-mono); color: var(--np-coral-claro); }
+.np-pop-nome { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+.np-pop-end { font-size: 12px; line-height: 1.4; color: var(--np-claro-texto-2); }
+.np-pop-obs { font-size: 12px; font-weight: 700; background: var(--p-chip); border-radius: 10px; padding: 7px 9px; }
+.np-pop-longe { font-size: 12px; font-weight: 700; color: #8A5A00; background: #FFF6E5; border-radius: 10px; padding: 7px 9px; }
+.np-pop select { width: 100%; border: 1px solid var(--p-linha); border-radius: 12px; padding: 9px 10px; background: #FFFFFF; font: 700 12px/1 var(--np-f); color: var(--np-preto); }
+.np-pop-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.np-pop-bts button { border: 0; border-radius: 12px; padding: 11px 8px; background: var(--np-preto); color: #FFFFFF; font: 700 12px/1 var(--np-f); cursor: pointer; }
+.np-pop-bts button + button { background: var(--p-chip); color: var(--np-preto); }
+/* janelas aparecem por cima do mapa em tela cheia */
+body.mapa-cheio { overflow: hidden; }
+body.mapa-cheio #modalDadosCliente, body.mapa-cheio #modalAjustarPino, body.mapa-cheio #modalConfirmarEntrega { z-index: 10000 !important; }
+.np-confirma { position: fixed; inset: 0; z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(10,10,12,.45); }
+.np-confirma > div { width: 100%; max-width: 380px; background: #FFFFFF; border-radius: 24px; padding: 22px; box-shadow: 0 30px 80px -20px rgba(10,10,12,.4); }
+.np-confirma h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -.015em; }
+.np-confirma p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.45; color: var(--np-claro-texto-2); }
+.np-confirma-bts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.np-confirma button { border: 0; border-radius: 999px; padding: 14px; font: 800 13px/1 var(--np-f); cursor: pointer; background: var(--p-chip); color: var(--np-preto); }
+.np-confirma button[data-r="1"] { background: var(--np-coral); color: #FFFFFF; }
+@media (max-width: 767px) { .np-mapa-estilos button { padding: 10px 11px; } }
