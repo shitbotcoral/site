@@ -1,0 +1,58 @@
+/* ranking online */
+.painel.largo.rk { width: min(980px, 96vw); max-height: 96vh; overflow: hidden; transform: none; display: flex; flex-direction: column; gap: 8px; }
+.rk > * { flex: none; }
+.rk .rk-corpo { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 18px; }
+.rk-conta { min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 0 6px 4px 2px; }
+.rk-conta h3 { margin: 0 0 8px; }
+.rk-conta form, .rk-conta { display: flex; flex-direction: column; gap: 8px; }
+.rk-conta label { display: flex; flex-direction: column; gap: 3px; margin: 0; font: 700 13px 'Barlow Condensed', Archivo, sans-serif; letter-spacing: .5px; }
+.rk-conta input, .rk-conta select { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 9px; border: 2px solid var(--tinta); border-radius: 0; background: #fff; color: var(--tinta); font: 700 16px Archivo, sans-serif; user-select: text; -webkit-user-select: text; }
+.rk-conta input:focus-visible, .rk-conta select:focus-visible { outline: 3px dashed var(--tinta); outline-offset: 2px; }
+.rk-conta .botao { width: 100%; margin: 0; font-size: 17px; }
+.rk-erro { min-height: 17px; margin: 0; font: 700 13px/1.3 Archivo, sans-serif; color: #a31515; overflow-wrap: anywhere; }
+.rk-nota { margin: 0; font: 500 12px/1.3 Archivo, sans-serif; }
+.rk-ou { text-align: center; } .rk-nota b { overflow-wrap: anywhere; }
+.rk-links { display: flex; flex-wrap: wrap; gap: 6px; } .rk-links .chip { flex: 1 1 auto; font-size: 12px; }
+.rk-eu { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rk-eu img { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.rk-eu b { font: 400 22px/1.1 Anton, Impact, sans-serif; overflow-wrap: anywhere; min-width: 0; }
+.rk-lado { min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.rk-lista { flex: 1 1 auto; height: 52vh; min-height: 0; overflow-y: auto; scrollbar-width: thin; border: 2px solid var(--tinta); background: rgba(255,255,255,.5); }
+.rk-lista table { width: 100%; border-collapse: collapse; font: 700 14px 'Barlow Condensed', Archivo, sans-serif; font-variant-numeric: tabular-nums; }
+.rk-lista th { position: sticky; top: 0; z-index: 1; background: var(--tinta); color: #f1f1ee; font: 400 12px Anton, Impact, sans-serif; letter-spacing: 1px; padding: 5px 8px; text-align: right; }
+.rk-lista td { padding: 4px 8px; text-align: right; border-bottom: 1px solid rgba(0,0,0,.2); white-space: nowrap; }
+.rk-lista th:nth-child(2), .rk-lista td:nth-child(2) { text-align: left; width: 100%; max-width: 0; }
+.rk-lista td:first-child, .rk-lista td:nth-child(3) b { font: 400 16px Anton, Impact, sans-serif; }
+.rk-nome { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rk-nome img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+.rk-nome span { min-width: 0; } .rk-nome b, .rk-nome small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-nome b { font: 400 15px/1.2 Anton, Impact, sans-serif; letter-spacing: .4px; } .rk-nome small { font-size: 12px; line-height: 1.1; opacity: .75; }
+.rk-lista tr.eu td { background: var(--tinta); color: #fff; }
+.rk-vazio { margin: 0; padding: 22px 16px; text-align: center; font: 700 14px/1.4 Archivo, sans-serif; }
+.p-ranking { margin: 4px 0 8px; font: 700 13px/1.35 Archivo, sans-serif; text-align: center; overflow-wrap: anywhere; }
+.p-ranking:empty { display: none; }
+.p-ranking b { display: block; font: 400 19px/1.3 Anton, Impact, sans-serif; letter-spacing: 1px; }
+@media (max-height: 520px) {
+  .painel.largo.rk { padding: 8px 14px; gap: 5px; } .rk h2 { font-size: 20px; margin: 0; }
+  .rk .rk-corpo { grid-template-columns: 210px minmax(0, 1fr); gap: 12px; } .rk-conta form, .rk-conta { gap: 5px; } .rk-conta h3 { margin: 0; font-size: 14px; }
+  .rk-conta input, .rk-conta select { padding: 4px 7px; } .rk-lista { height: 44vh; } .rk .botao, .rk .botao.voltar { font-size: 15px; padding: 4px 12px; min-height: 0; }
+}
+@media (max-height: 520px) { /* fim de partida no celular: texto e pontos na coluna dos botoes, senao os botoes saem da tela */
+  #pausa .caixa #pTexto, #pausa .caixa #pRanking { grid-column: 1; margin: 0; font-size: 12px; line-height: 1.25; } #pausa .caixa #pRanking b { font-size: 16px; }
+  #pausa .caixa .pausa-h { align-self: start; }
+}
+@media (min-height: 521px) and (max-height: 820px) { #pausa .caixa { max-height: 98vh; overflow: auto; gap: 6px; padding: 16px 24px; } #pausa .caixa h2 { font-size: 38px; } }
+
+/* jogar online em destaque */
+#vInicio .bm.bm-online { --fill: var(--sel-fill); --txt: var(--sel-txt); }
+#vInicio .bm.bm-online b, #vInicio .bm.bm-online small { color: var(--sel-txt); opacity: 1; }
+#vInicio .bm.bm-online:hover { --fill: #3a3a3a; }
+.rk .rk-jogar.botao { flex: none; width: 100%; margin: 0; --fill: var(--sel-fill); --txt: var(--sel-txt); font-size: 20px; }
+.rk .rk-jogar.botao:disabled { --fill: var(--kit-escuro); --txt: #2a2a2c; cursor: default; }
+.rk-regra { text-align: center; }
+@media (max-height: 520px) { .rk .rk-jogar.botao { font-size: 15px; padding: 5px 12px; min-height: 0; } .rk-regra { display: none; } .rk-lado { gap: 5px; } .rk-lista { height: 36vh; } }
+
+/* area online no meio da tela (faltava o #vRanking na lista das telas centralizadas) */
+#menu #vRanking { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 12px; box-sizing: border-box; }
+#menu #vRanking.escondido { display: none; }
+#menu #vRanking .painel.largo.rk { max-height: 100%; }

@@ -1,0 +1,886 @@
+/* ============================================================
+   FICHA — visual "papel cinza rasgado + fita adesiva" (referência do Gabriel)
+   Carrega DEPOIS do style.css. Base cinza/preto/branco fixa;
+   a cor da torcida (--cor) entra só em destaque: seleção, barras, números.
+   Pra desligar tudo: tira a linha <link rel="stylesheet" href="ficha.css"> do index.html.
+   ============================================================ */
+:root {
+  --papel: #dcdcd8;          /* cinza papel */
+  --papel2: #f1f1ee;         /* branco sujo (botões) */
+  --tinta: #121212;
+  --fita: rgba(205, 203, 192, .82);
+  --vidro: #dcdcd8; --linha: #121212;
+  --corte: 12px;             /* tamanho do canto cortado */
+  --rasgo: polygon(0 3%, 4% 0, 9% 2%, 15% 0, 22% 2%, 30% 0, 38% 2%, 46% 0, 54% 2%, 62% 0, 71% 2%, 80% 0, 88% 2%, 95% 0, 100% 2%,
+                   100% 97%, 96% 100%, 89% 98%, 81% 100%, 72% 98%, 63% 100%, 54% 98%, 45% 100%, 36% 98%, 27% 100%, 18% 98%, 9% 100%, 0 98%);
+}
+
+/* papel amassado: ruído + dobras */
+.cartaz, .placa-torcida, .grupo, .placar-rivais div, .cmd-grade, .sel-ficha, .radial {
+  --amasso: linear-gradient(100deg, transparent 0 31%, rgba(0,0,0,.07) 31.4%, transparent 32.4% 66%, rgba(255,255,255,.35) 66.3%, transparent 67.2%);
+}
+.cartaz { background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta);
+  clip-path: var(--rasgo); filter: none; box-shadow: none; padding-top: 22px; padding-bottom: 22px; }
+.cartaz::after { display: none; }
+/* clip-path corta sombra: a sombra vai num filter do pai */
+
+/* fita adesiva nos cantos */
+.fita { background: var(--fita); width: 84px; height: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.25); clip-path: polygon(0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 3% 100%, 100% 100%, 96% 80%, 100% 60%, 96% 40%, 100% 20%, 97% 0); }
+.fita.f1 { left: -22px; top: 6px; transform: rotate(-38deg); }
+.fita.f2 { right: -22px; top: 6px; transform: rotate(38deg); left: auto; }
+.fita.f3 { left: -22px; bottom: 6px; top: auto; transform: rotate(38deg); }
+.fita.f4 { right: -22px; bottom: 6px; top: auto; left: auto; transform: rotate(-38deg); }
+
+/* títulos */
+.painel h2, .cartaz h2 { font-family: Anton, Impact, sans-serif; letter-spacing: 1px; text-align: center; border-bottom: 3px solid var(--tinta); }
+.painel h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 2px; color: var(--tinta); }
+
+/* ---------- BOTÕES: branco sujo, borda preta, canto superior direito cortado ---------- */
+.bm, .modo, .botao, .botao-grande, .chip, .cmd, .aba, .mini, .classe, .seta, .chip-rival {
+  background: var(--amasso, none), var(--papel2) var(--ruido); color: var(--tinta);
+  border: 2px solid var(--tinta); border-radius: 0; box-shadow: none; text-shadow: none;
+  clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  position: relative;
+}
+/* dobra do canto cortado */
+.bm::after, .modo::after, .botao::after, .botao-grande::after, .aba::after, .cmd::after {
+  content: ''; position: absolute; top: -1px; right: -1px; width: var(--corte); height: var(--corte); pointer-events: none;
+  background: linear-gradient(225deg, transparent 49%, var(--tinta) 49% 56%, #bdbdb8 56%);
+}
+.bm:hover, .modo:hover, .botao:hover, .botao-grande:hover, .chip:hover, .cmd:hover, .aba:hover, .mini:hover, .classe:hover {
+  background: #fff; transform: translate(-1px, -2px); box-shadow: none; color: var(--tinta);
+  outline: 3px solid var(--tinta); outline-offset: -5px; }
+.bm:active, .botao:active, .botao-grande:active, .modo:active { transform: translate(1px, 1px); }
+
+/* selecionado / ativo: continua branco com borda grossa; a COR DA TORCIDA aparece na tarja */
+.chip.ativo, .modo.ativo, .cmd.ativo, .aba.aberta, .classe.ativo, .classe.sel {
+  background: #fff; color: var(--tinta); border-width: 4px; box-shadow: inset 0 0 0 2px #fff; }
+.cmd.acao, .cmd.acao.ativo { background: var(--papel2); color: var(--tinta); }
+.cmd.acao { border-style: double; border-width: 4px; }
+.cmd kbd { background: var(--tinta); color: #fff; }
+
+/* menu principal */
+.botoes-menu { gap: 8px; }
+.bm { border-left: 2px solid var(--tinta); padding: 8px 16px 6px; transform: none !important; }
+.bm:nth-child(odd) { transform: rotate(-.4deg) !important; } .bm:nth-child(even) { transform: rotate(.3deg) !important; }
+.bm b { font-size: 26px; } .bm small { font-size: 11px; opacity: .8; }
+.bm:hover { transform: translate(4px, -1px) !important; }
+.bm.trava { opacity: .5; border-left-color: var(--tinta); }
+
+/* modos / ajustes */
+.modo b { font-size: 21px; } .modo small { opacity: .8; }
+.botao { color: var(--tinta); font-size: 18px; }
+.botao.voltar { width: 100%; font-size: 22px; }
+.botao-grande { font-size: 28px; }
+.botao-grande:hover { outline-offset: -6px; }
+/* o botão principal (TRAVAR, JOGAR...) ganha a cor da torcida na tarja de baixo */
+.botao-grande { box-shadow: inset 0 -7px 0 var(--cor); }
+
+/* escolha da torcida: ficha cinza, nome em tarja preta */
+.sel-ficha { background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta); border-left: 0; border: 2px solid var(--tinta);
+  clip-path: var(--rasgo); padding: 20px 20px 18px; }
+.sel-ficha h4 { color: var(--tinta); border-bottom: 2px solid var(--tinta); padding-bottom: 3px; }
+.sel-ficha dt { opacity: .7; } .sel-ficha dd.cores i { border-color: var(--tinta); }
+.sel-topo { background: var(--tinta); }
+.sel-topo small { color: var(--papel2); }
+.seta { background: var(--papel2); color: var(--tinta); }
+
+/* ---------- HUD: plaquinhas de papel cinza ---------- */
+.placa-torcida, .dock .sel-info, .grupo, .placar-rivais div, .fase, .buffs div, .cmd-grade {
+  background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta); backdrop-filter: none; border-radius: 0;
+  border: 2px solid var(--tinta); border-left: 6px solid var(--cor); box-shadow: 3px 3px 0 rgba(0,0,0,.55); }
+.placa-torcida { transform: rotate(-.6deg); padding: 6px 14px 6px 8px; }
+.placa-torcida b { opacity: 1; font-size: 15px; letter-spacing: .5px; }
+.placa-torcida span { color: var(--tinta); -webkit-text-stroke: 0; font-size: 34px; }
+.placa-torcida small { opacity: .8; font-size: 10px; }
+.moral { background: rgba(0,0,0,.2); } .moral i { background: var(--cor); }
+.dock .sel-info b, .dock .sel-info b em { color: var(--tinta); }
+.dock .sel-info b span { color: var(--tinta); font-size: 17px; }
+.dock .sel-info small { opacity: .75; }
+.grupo.sel { box-shadow: 3px 3px 0 rgba(0,0,0,.55); outline: 3px solid var(--tinta); outline-offset: -3px; }
+.grupo kbd { background: var(--tinta); color: #fff; }
+.grupo b i { color: var(--tinta); -webkit-text-stroke: 0; }
+.fase, .buffs div { color: var(--tinta); }
+.placar-rivais div.rel-rival { box-shadow: inset 0 -4px 0 #c0392b, 3px 3px 0 rgba(0,0,0,.55); }
+.placar-rivais div.rel-aliada { box-shadow: inset 0 -4px 0 #2f9e5a, 3px 3px 0 rgba(0,0,0,.55); }
+.dock .aba, .mini { font-family: Anton, Impact, sans-serif; font-size: 12px; letter-spacing: 1px; color: var(--tinta); backdrop-filter: none; }
+.mini b { color: var(--tinta); }
+.dock .pop, .radial { background: var(--amasso), var(--papel) var(--ruido); border: 2px solid var(--tinta); border-radius: 0; color: var(--tinta); }
+.radial button, .radial button:hover { color: var(--tinta); background: transparent; }
+.radial button:hover { background: #fff; }
+.radial button.ativo { background: #fff; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+.radial button kbd { color: var(--tinta); }
+.cmd-grade .cat { color: var(--tinta); border-color: var(--tinta); }
+
+/* ---------- ORDENS: folha dobrada em 3 colunas (POSTURA / AÇÕES / FORMAÇÃO) ---------- */
+.cmd-grade { clip-path: var(--rasgo); padding: 18px 16px; border-left-width: 2px; border-left-color: var(--tinta); box-shadow: none;
+  background-image: linear-gradient(90deg, transparent 33%, rgba(0,0,0,.12) 33.3%, transparent 34%, transparent 66%, rgba(0,0,0,.12) 66.3%, transparent 67%), var(--amasso); }
+.cmd { clip-path: none; background: transparent; border-color: transparent; font-size: 14px; letter-spacing: .5px; }
+.cmd::after { display: none; }
+.cmd:hover { background: rgba(255,255,255,.7); outline: 0; transform: none; border-color: var(--tinta); }
+.cmd.ativo { background: #fff; border: 3px solid var(--tinta); border-radius: 12px; box-shadow: inset 0 0 0 2px #fff; }
+
+/* tabelas / campanha: mantém, só ajusta o destaque */
+.tabelas tr.eu td { background: var(--cor); }
+
+/* título do menu: placa cinza, letras pretas (cor da torcida só na sombra) */
+.titulo, #vInicio .titulo { background: var(--amasso), var(--papel) var(--ruido); color: var(--tinta); }
+.titulo h1 { color: var(--tinta); text-shadow: 3px 3px 0 var(--cor); }
+.titulo h1 em { -webkit-text-stroke: 2px var(--tinta); }
+.titulo small { color: var(--tinta); opacity: .8; }
+
+/* acertos depois do teste */
+.titulo, #vInicio .titulo { clip-path: none; padding-top: 22px; }
+.titulo::before { content: ''; position: absolute; inset: 0; background: inherit; clip-path: var(--rasgo); z-index: -1; }
+.titulo { z-index: 0; }
+.titulo small { display: block; margin-bottom: 6px; }
+.picho { color: #f1f1ee; text-shadow: 2px 2px 0 #000; }
+.placa-torcida { max-width: 360px; }
+.placa-torcida small { white-space: normal; }
+.cmd-grade .cat, .dock .pop .cat, .cmd-grade h4, .dock .pop h4 { color: var(--tinta) !important; }
+.dock .pop { box-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+.coluna h4, .dock .pop .coluna h4 { color: var(--tinta) !important; }
+
+/* ---------- logo: bandeira (arte final aprovada) ---------- */
+.logo-img { margin: 0; line-height: 0; }
+.logo-img img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 12px rgba(0,0,0,.6)); }
+@keyframes flamula { 0%,100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg) skewX(-1deg); } }
+/* menu: sem placa de papel atrás, a bandeira é a placa */
+#vInicio .titulo.cartaz { background: none; padding: 0; transform: none; filter: none; }
+#vInicio .titulo::before, #vInicio .titulo .fita { display: none; }
+#vInicio .titulo small { display: none; }
+#vInicio .titulo .logo-img { width: clamp(170px, 19vw, 250px); }
+#vInicio .titulo .picho { right: -120px; bottom: 30px; }
+/* tela de abertura */
+.abre-logo .logo-img { width: clamp(260px, 36vw, 480px); margin: 8px auto 0; }
+
+/* ============ REVISÃO (16/12 tarde) ============ */
+/* carrossel de clubes: selecionado com contorno de verdade */
+.trilho .clube.ativo { outline: 3px solid #fff !important; outline-offset: 2px; background: rgba(255,255,255,.14); clip-path: none; box-shadow: none; }
+.trilho .clube.ativo span { color: #fff; }
+.trilho .clube.rival.ativo { outline-style: dashed !important; }
+/* 2) HUD sem vidro translúcido: chips de classe viram papel */
+.dock .classe { background: var(--amasso), var(--papel2) var(--ruido); color: var(--tinta); border: 2px solid var(--tinta); border-radius: 0; backdrop-filter: none;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+.dock .classe i { color: var(--tinta); }
+.dock .classe:hover { background: #fff; }
+.dock .classe.parcial { border-color: var(--tinta); box-shadow: inset 0 -4px 0 #9a9a96; }
+.dock .classe.ativa { background: #fff; color: var(--tinta); border-width: 3px; box-shadow: inset 0 0 0 2px #fff; }
+.dock .classe.ativa i { color: var(--tinta); }
+.dock .classe.vazia { opacity: 1; background: #bdbdb8; color: #5b5b58; border-color: #5b5b58; }
+.dock .classe.vazia i { color: #5b5b58; }
+/* painéis escuros/translúcidos restantes -> papel */
+.ajuda, #padMenu, .legenda-pad, .sel-confronto { background: var(--amasso), var(--papel) var(--ruido) !important; color: var(--tinta) !important; border: 2px solid var(--tinta); border-radius: 0 !important; backdrop-filter: none; box-shadow: 4px 4px 0 rgba(0,0,0,.55); }
+.ajuda kbd, #padMenu kbd { background: var(--tinta); color: #fff; }
+.sel-confronto { border-top: 4px solid var(--cor); }
+.sel-confronto * { color: inherit; }
+.seta { background: var(--papel2); color: var(--tinta); border: 2px solid var(--tinta); }
+.sel-ficha { background: var(--amasso), var(--papel) var(--ruido) !important; }
+
+/* ============ KIT (16/12): botões chanfrados, camadas por pseudo-elemento ============
+   Fundo preto = moldura; ::before = miolo; ::after = anel interno (aparece no foco/selecionado). */
+
+.bm, .modo, .botao, .botao-grande, .chip, .aba, .mini, .classe, .seta {
+  --ch: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+  --fill: var(--kit-claro); --txt: var(--tinta);
+  position: relative; isolation: isolate; border: 0 !important; border-radius: 0 !important;
+  background: var(--acc) !important; color: var(--txt) !important; box-shadow: none !important; outline: 0 !important;
+  clip-path: var(--ch) !important; transition: transform .08s;
+}
+.bm::before, .modo::before, .botao::before, .botao-grande::before, .chip::before, .aba::before, .mini::before, .classe::before, .seta::before {
+  content: ''; position: absolute; inset: var(--b); z-index: -1; pointer-events: none; display: block;
+  background: var(--fill) var(--ruido); clip-path: polygon(calc(var(--c) - 1.2px) 0, 100% 0, 100% calc(100% - var(--c) + 1.2px), calc(100% - var(--c) + 1.2px) 100%, 0 100%, 0 calc(var(--c) - 1.2px));
+}
+/* anel interno: só no foco, no selecionado e no "ativo" */
+.bm::after, .modo::after, .botao::after, .botao-grande::after, .chip::after, .aba::after, .mini::after, .classe::after, .seta::after {
+  content: ''; position: absolute; inset: 6px; z-index: 0; pointer-events: none; display: block; opacity: 0; background: var(--sel-txt); top: 6px; right: 6px; width: auto; height: auto;
+  clip-path: polygon(evenodd, calc(var(--c) - 5px) 0, 100% 0, 100% calc(100% - var(--c) + 5px), calc(100% - var(--c) + 5px) 100%, 0 100%, 0 calc(var(--c) - 5px), calc(var(--c) - 3.5px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(100% - var(--c) + 3.5px), calc(100% - var(--c) + 3.5px) calc(100% - 2px), 2px calc(100% - 2px), 2px calc(var(--c) - 3.5px));
+  background-image: none;
+}
+/* estados */
+.bm:hover, .modo:hover, .botao:hover, .botao-grande:hover, .chip:hover, .aba:hover, .mini:hover, .classe:hover, .seta:hover { --fill: #fff; transform: translate(-1px,-1px); }
+.bm:active, .modo:active, .botao:active, .botao-grande:active, .chip:active, .aba:active, .mini:active, .classe:active { --fill: var(--kit-escuro); --txt: #111; transform: translate(1px,1px); }
+.bm:focus, .bm:focus-visible, .modo:focus, .botao:focus, .botao-grande:focus, .chip:focus, .aba:focus, .mini:focus, .classe:focus, .seta:focus,
+.chip.ativo, .modo.ativo, .aba.aberta, .classe.ativa, .bm.ativo { --fill: var(--sel-fill); --txt: var(--sel-txt); transform: none; }
+.bm:focus::after, .modo:focus::after, .botao:focus::after, .botao-grande:focus::after, .chip:focus::after, .aba:focus::after, .mini:focus::after, .classe:focus::after, .seta:focus::after,
+.chip.ativo::after, .modo.ativo::after, .aba.aberta::after, .classe.ativa::after { opacity: 1; }
+.bm:focus b, .bm:focus small, .modo:focus b, .modo:focus small { color: #fff; opacity: 1; }
+/* secundários: cinza médio */
+.botao, .chip, .mini, .aba, .classe, .seta { --fill: var(--kit-medio); }
+.mini, .aba, .classe { --c: 8px; --b: 2px; }
+.botao:hover, .chip:hover, .mini:hover, .aba:hover, .classe:hover, .seta:hover { --fill: #fff; }
+/* desabilitado */
+.dock .classe.vazia, .bm.trava, .modo.trava, .clube.travado { --fill: var(--kit-escuro); --txt: #2a2a2c; opacity: 1; filter: none; }
+.dock .classe.vazia i { color: #2a2a2c; }
+/* barra de moral: 10 cortes */
+.moral { -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(10% - 2px), transparent calc(10% - 2px) 10%); }
+
+/* ============ TEMA: monocromático por padrão; cor da torcida depois que ela é escolhida ============ */
+:root {
+  --cor: #2b2b2d; --cor2: #131313; --cor-txt: #fff;
+  --c: 12px; --b: 3px;
+  --acc: #131313; --sel-fill: #131313; --sel-txt: #fff;
+  --kit-claro: #d3d3d0; --kit-medio: #a4a5a8; --kit-escuro: #6d6e72;
+}
+html.com-torcida {
+  /* regra: só o PRETO da identidade vira a cor primária da torcida (e só se ela não tem preto). Nada de mistura. */
+  --cor: var(--tema); --cor-txt: var(--tema-txt);
+  --acc: var(--tema); --sel-fill: var(--tema); --sel-txt: var(--tema-txt);
+}
+/* placas do HUD e painéis: contorno vira a cor da torcida */
+html.com-torcida .placa-torcida, html.com-torcida .dock .sel-info, html.com-torcida .grupo, html.com-torcida .placar-rivais div, html.com-torcida .fase, html.com-torcida .buffs div, html.com-torcida .cmd-grade { border-color: var(--cor); }
+html.com-torcida .moral i { background: var(--cor); }
+
+/* ---- sem vermelho/amarelo/verde de interface: tudo cinza, preto e branco ---- */
+.placa-torcida .moral { background: #9c9d9f; border-radius: 0; height: 12px; }
+.placa-torcida .moral i, .placa-torcida .moral i.media, .placa-torcida .moral i.baixa { background: #131313; }
+.placa-torcida .moral i.deb { background: #131313; }
+.placa-torcida .moral small { color: #fff; mix-blend-mode: difference; text-shadow: none; }
+.delta, .delta.menos { color: #131313; -webkit-text-stroke: 0; }
+.buffs div { border-left-color: var(--cor); }
+.banner { --p1: #131313; }
+.feed div { border-left-color: #131313; }
+.rivais span.rel-rival i, .tor-topo i.rel-rival, .sel-confronto .rel-rival { background: #131313; color: #fff; }
+.rivais span.rel-aliada i, .tor-topo i.rel-aliada, .sel-confronto .rel-aliada { background: #8f9093; color: #fff; }
+.placar-rivais div.rel-rival { box-shadow: inset 0 -4px 0 #131313, 3px 3px 0 rgba(0,0,0,.55); }
+.placar-rivais div.rel-aliada { box-shadow: inset 0 -4px 0 #9a9a9c, 3px 3px 0 rgba(0,0,0,.55); }
+.trilho .clube.rival::before { background: #fff; color: #131313; }
+.sel-confronto { border-top-color: #131313; }
+.sel-topo small, .abre-logo small, .sel-topo b, .legenda b { color: #f1f1ee !important; }
+.sel-topo small { background: transparent; }
+.legenda span, .sel-topo i { background: #e6e6e3 !important; color: #111 !important; }
+.sel-topo > small:first-child { background: #e6e6e3 !important; color: #111 !important; padding: 2px 12px; }
+.abre-logo .barra { background: #e6e6e3; }
+.abre-logo h1 { text-shadow: 6px 6px 0 #4a4a4d; }
+.dock .sel-info { border-left-color: var(--cor); }
+.dock .sel-info b span, .dock .classe i { color: #131313; }
+.radial .formas button.ativo { outline-color: #fff; }
+.grupo.sel { outline-color: var(--tinta); box-shadow: 3px 3px 0 rgba(0,0,0,.55); }
+.caixa-sel { border-color: #f1f1ee; background: rgba(255,255,255,.12); box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+.top3 > b { color: #131313; }
+.tabelas.uma tr.z-liberta td.pos, .prox .minha-pos.z-liberta, .zonas .z-liberta::before { background: #131313; color: #fff; }
+.tabelas.uma tr.z-rebaixa td.pos, .prox .minha-pos.z-rebaixa, .zonas .z-rebaixa::before { background: #8f9093; color: #fff; }
+.tabelas.uma tr.z-rebaixa td { background: rgba(0,0,0,.06); }
+.prox .minha-pos.z-titulo { background: #e6e6e3; color: #111; }
+.seta-pos.sobe, .seta-pos.desce { color: #131313; }
+.cmd kbd { color: #fff; }
+.tabelas tr.eu td { background: var(--cor); color: var(--cor-txt); }
+
+/* ====================================================================
+   HUD v3 (16/12) — reorganizado pelo kit: margem única, tudo alinhado, nada translúcido
+   Só PC/controle (html:not(.movel)); celular mantém o layout dele.
+   ==================================================================== */
+.col-esq, .quadro-radar { display: contents; }
+.atalhos-roda { display: none; }
+html:not(.movel) { --M: 16px; --ch14: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); --ch12: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+
+/* coluna esquerda: placa + bondes + buffs, mesma largura */
+html:not(.movel) .col-esq { position: absolute; left: var(--M); top: var(--M); width: 320px; display: flex; flex-direction: column; gap: 10px; pointer-events: none; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.45)); }
+html:not(.movel) .col-esq > * { position: static !important; pointer-events: auto; }
+html:not(.movel) .placa-torcida, html:not(.movel) .dock .sel-info {
+  position: relative; isolation: isolate; border: 0 !important; border-radius: 0 !important; background: var(--acc) !important; box-shadow: none !important;
+  backdrop-filter: none !important; clip-path: var(--ch14); transform: none !important; color: var(--tinta) !important; max-width: none;
+}
+html:not(.movel) .placa-torcida::before, html:not(.movel) .dock .sel-info::before {
+  content: ''; position: absolute; inset: 3px; z-index: -1; background: var(--papel2) var(--ruido);
+  clip-path: polygon(12.8px 0, 100% 0, 100% calc(100% - 12.8px), calc(100% - 12.8px) 100%, 0 100%, 0 12.8px);
+}
+html:not(.movel) .placa-torcida { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; padding: 14px 16px 14px 14px; }
+.pt-esc { width: 76px; height: 76px; border-radius: 50%; background: #fff; border: 3px solid var(--acc); display: grid; place-items: center; overflow: hidden; }
+.placa-torcida .pt-esc img { width: 44px; height: 54px; object-fit: contain; }
+.pt-info { min-width: 0; }
+.placa-torcida #hNome { font: 400 18px Anton, Impact, sans-serif; letter-spacing: 1px; color: var(--tinta); opacity: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt-num { display: flex; align-items: baseline; gap: 8px; line-height: .95; margin: 2px 0 6px; }
+.placa-torcida #hConta { font: 400 48px Anton, Impact, sans-serif; color: var(--tinta); -webkit-text-stroke: 0; line-height: .95; }
+.placa-torcida #hClasses { display: none; }
+.pt-moral small { display: block; font: 400 12px Anton, Impact, sans-serif; letter-spacing: 2px; color: var(--tinta); text-shadow: none; mix-blend-mode: normal; padding: 0; line-height: 1; margin-bottom: 4px; }
+.placa-torcida .pt-moral .moral { height: 16px; min-width: 0; width: 100%; background: #9c9d9f; border-radius: 0; margin: 0; }
+.placa-torcida .pt-moral .moral i, .placa-torcida .pt-moral .moral i.media, .placa-torcida .pt-moral .moral i.baixa, .placa-torcida .pt-moral .moral i.deb { background: var(--acc); }
+html:not(.movel) .grupos { display: flex; flex-direction: column; gap: 6px; }
+html:not(.movel) .grupo { width: 100%; min-width: 0; }
+html:not(.movel) .buffs { display: flex; flex-direction: column; gap: 6px; }
+html:not(.movel) .buffs div { background: var(--tinta); color: #f1f1ee; border-radius: 0; border-left: 6px solid var(--papel2); font-size: 13px; padding: 4px 10px; }
+
+/* topo: rivais ao centro, radar emoldurado à direita */
+html:not(.movel) .placar-rivais { top: var(--M); gap: 10px; }
+html:not(.movel) .placar-rivais div { background: var(--papel2) var(--ruido); color: var(--tinta); border: 3px solid var(--acc); border-radius: 0; font-size: 17px; padding: 3px 10px 3px 6px; }
+html:not(.movel) .placar-rivais img { width: 20px; height: 25px; }
+html:not(.movel) .quadro-radar { display: block; position: absolute; right: var(--M); top: var(--M); padding: 4px; background: var(--acc); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
+html:not(.movel) .quadro-radar #radar { position: static; display: block; width: 168px; height: 168px; border: 0; border-radius: 0; box-shadow: none; transform: none; opacity: 1; background: #0b0b0c; }
+html:not(.movel) .fase { top: var(--M); right: calc(var(--M) + 176px + 14px); background: var(--tinta); color: #f1f1ee; border-radius: 0; box-shadow: none; }
+html:not(.movel) .fase span { color: #f1f1ee; }
+
+/* base: câmera/atalhos à esquerda · Q/E/R ao centro · seleção e classes à direita (mesma margem) */
+html:not(.movel) .cantinho { left: var(--M); bottom: var(--M); gap: 8px; }
+html:not(.movel) .cantinho .mini { --c: 10px; padding: 11px 16px; font-size: 14px; letter-spacing: 1px; }
+html:not(.movel) .dock { right: var(--M); bottom: var(--M); gap: 8px; }
+html:not(.movel) .dock .sel-info { padding: 10px 18px 10px 12px; gap: 10px; min-width: 0; }
+html:not(.movel) .dock .sel-info img { width: 30px; height: 38px; }
+html:not(.movel) .dock .sel-info b { font-size: 17px; }
+html:not(.movel) .dock .sel-info b span { font-size: 24px; }
+html:not(.movel) .dock .sel-info small { font-size: 11px; opacity: .8; color: var(--tinta); }
+html:not(.movel) .dock .classes { gap: 6px; }
+html:not(.movel) .dock .classe { --c: 9px; padding: 10px 12px; font-size: 12px; }
+html:not(.movel) .dock .classe i { font-size: 17px; }
+html[data-entrada=mouse]:not(.movel) #ordensBtn { display: none; }
+html[data-entrada=mouse]:not(.movel) #atalhosRoda { display: flex; position: absolute; left: 50%; bottom: var(--M); transform: translateX(-50%); gap: 12px; z-index: 5; }
+.atalhos-roda button {
+  --fill: var(--papel2); position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; padding: 9px 22px 9px 9px; border: 0; border-radius: 0; background: var(--acc); color: var(--tinta);
+  clip-path: var(--ch12); font: 400 17px Anton, Impact, sans-serif; letter-spacing: 1.5px; cursor: pointer; transition: transform .08s;
+}
+.atalhos-roda button::before { content: ''; position: absolute; inset: 3px; z-index: -1; background: var(--fill) var(--ruido); clip-path: polygon(10.8px 0, 100% 0, 100% calc(100% - 10.8px), calc(100% - 10.8px) 100%, 0 100%, 0 10.8px); }
+.atalhos-roda kbd { display: grid; place-items: center; width: 36px; height: 36px; background: var(--acc); color: var(--sel-txt); font: 400 22px Anton, Impact, sans-serif; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.atalhos-roda button:hover { --fill: #fff; transform: translateY(-2px); }
+.atalhos-roda button.aberta { --fill: var(--acc); color: var(--sel-txt); }
+.atalhos-roda button.aberta kbd { background: var(--sel-txt); color: var(--acc); }
+html:not(.movel) .ajuda { left: var(--M); bottom: calc(var(--M) + 58px); }
+
+/* ====================================================================
+   RODA DE SELEÇÃO (estilo GTA V) — opaca, só cinza/preto/branco (cor da torcida só no lugar do preto)
+   ==================================================================== */
+.roda-disco { background: radial-gradient(circle closest-side, #17181a 0 50%, #131313 50% 52.5%, #2d2e32 52.5% 100%) !important; backdrop-filter: none !important; border: 6px solid var(--acc) !important; box-shadow: 0 0 0 4px #f1f1ee, 0 16px 60px rgba(0,0,0,.7) !important; }
+.roda .tile { opacity: 1 !important; background: #e3e3e0; border: 3px solid var(--acc); box-shadow: 0 3px 0 rgba(0,0,0,.6); }
+.roda .tile svg.pts circle { fill: #131313; }
+.roda .fatia.sel .tile { background: #fff; border-color: #fff; box-shadow: 0 0 0 4px var(--acc), 0 0 0 8px #fff, 0 0 26px 8px rgba(255,255,255,.35); }
+.roda .fatia.ativo .tile { box-shadow: 0 0 0 3px #fff, 0 3px 0 rgba(0,0,0,.6); }
+.roda .fatia.ativo::after { content: '✓'; display: grid; place-items: center; right: -6px; top: -6px; width: 22px; height: 22px; font: 900 14px Archivo, sans-serif; color: #131313; background: #fff; border: 2px solid #131313; border-radius: 50%; z-index: 3; }
+.roda .fatia.recarga { opacity: 1 !important; filter: grayscale(1) brightness(.55); }
+.roda .fatia em { color: #f1f1ee; font-size: 12px; text-shadow: none; }
+.roda-hub { color: #f1f1ee; }
+.roda-hub small { opacity: 1; font: 400 13px Anton, Impact, sans-serif; letter-spacing: 3px; color: #f1f1ee; }
+.roda-hub b { text-shadow: none; }
+.roda-hub .ra { background: #f1f1ee; color: #131313; border-radius: 0; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+.roda-hub .ra:hover { background: #fff; }
+
+/* ====================================================================
+   TELA DE CARREGAMENTO
+   ==================================================================== */
+.abre { background: #0b0b0c url(fundo_grafite.jpg) center / cover no-repeat; }
+.abre::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(0,0,0,.05), rgba(0,0,0,.7)); pointer-events: none; }
+.abre-logo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 30px; }
+.abre-logo .logo-img { width: clamp(280px, 40vw, 560px); margin: 0; filter: drop-shadow(0 10px 24px rgba(0,0,0,.6)); }
+.abre-carga { width: min(520px, 72vw); text-align: center; }
+.abre-carga small { display: block; font: 400 15px Anton, Impact, sans-serif; letter-spacing: 7px; color: #f1f1ee !important; margin-bottom: 10px; }
+.abre-barra { position: relative; height: 26px; padding: 4px; background: #f1f1ee; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.abre-barra::before { content: ''; position: absolute; inset: 4px; background: #131313; }
+.abre-barra i { position: absolute; left: 4px; top: 4px; bottom: 4px; width: 0; background: #f1f1ee; animation: cargaBarra 1s cubic-bezier(.3,.7,.2,1) .08s forwards;
+  -webkit-mask-image: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent calc(5% - 3px) 5%); mask-image: repeating-linear-gradient(90deg, #000 0 calc(5% - 3px), transparent calc(5% - 3px) 5%); mask-size: 508px 100%; -webkit-mask-size: 508px 100%; }
+@keyframes cargaBarra { to { width: calc(100% - 8px); } }
+.abre-versao { font: 400 13px Anton, Impact, sans-serif; letter-spacing: 5px; color: #121212; background: #dcdcd8; padding: 4px 16px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
+.roda .fatia.sel em { margin-top: 16px; }
+html:not(.movel) .dock .classe, .atalhos-roda button { min-height: 52px; }
+@media (max-width: 1500px) {
+  html:not(.movel) .dock .classe { padding: 8px 9px; font-size: 11px; }
+  .atalhos-roda button { padding-right: 14px; font-size: 15px; }
+  .atalhos-roda { gap: 8px !important; }
+  html:not(.movel) .cantinho .mini { padding: 10px 12px; font-size: 12px; }
+}
+.pt-num .delta { position: static; font-size: 22px; align-self: center; }
+@media (max-width: 1500px) {
+  html:not(.movel) .dock .classes { flex-wrap: wrap; justify-content: flex-end; max-width: 330px; }
+}
+.mini:focus:hover, .classe:focus:hover, .aba:focus:hover, .mini.aberta:hover, .classe.ativa:hover { --fill: var(--sel-fill); --txt: var(--sel-txt); }
+/* celular: placa compacta (layout do celular continua o da outra frente) */
+html.movel .placa-torcida { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; }
+html.movel .pt-esc { width: 40px; height: 40px; border-width: 2px; }
+html.movel .placa-torcida .pt-esc img { width: 22px; height: 28px; }
+html.movel .placa-torcida #hNome { font-size: 12px; }
+html.movel .placa-torcida #hConta { font-size: 26px; }
+html.movel .pt-num { margin: 0 0 2px; }
+html.movel .pt-moral small { display: none; }
+html.movel .placa-torcida .pt-moral .moral { height: 9px; min-width: 110px; }
+
+/* ====================================================================
+   KIT DA REFERÊNCIA (16/12, 2ª imagem) — barras em paralelogramo, ranhura de 10 cortes, slider com gema,
+   checkbox, crachás numerados, cursores, caixa de arrasto, texto de dano e spinner. Só cinza/preto/branco.
+   ==================================================================== */
+:root { --ui: 'Barlow Condensed', Archivo, 'Arial Narrow', sans-serif; --moldura: #8c8c8e; --trilha: #3a3a3d; --cheio: #ececea; }
+
+/* 01/02 barra: contorno preto > moldura cinza > trilha escura > preenchimento claro (cortes inclinados) */
+.moral, html:not(.movel) .placa-torcida .pt-moral .moral { position: relative; height: 22px; margin: 0; min-width: 0; width: 100%; border-radius: 0; overflow: visible;
+  background: #0d0d0d; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); -webkit-mask-image: none; mask-image: none; }
+.moral::before { content: ''; position: absolute; inset: 2.5px; background: var(--moldura); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.moral .trilha { position: absolute; inset: 6px 7px; background: var(--trilha); overflow: hidden; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+  -webkit-mask-image: repeating-linear-gradient(115deg, #000 0 calc(10% - 5px), transparent calc(10% - 5px) 10%); mask-image: repeating-linear-gradient(115deg, #000 0 calc(10% - 5px), transparent calc(10% - 5px) 10%); }
+.placa-torcida .moral i, .moral i, .placa-torcida .pt-moral .moral i.media, .placa-torcida .pt-moral .moral i.baixa, .placa-torcida .pt-moral .moral i.deb { position: absolute; left: 0; top: 0; bottom: 0; background: var(--cheio); transition: width .3s; }
+.moral i.baixa, .moral i.deb { animation: pisca .5s infinite alternate; }
+html.com-torcida .moral i, html.com-torcida .placa-torcida .pt-moral .moral i { background: var(--cheio); }
+.pt-moral small { font-family: var(--ui); font-weight: 800; font-size: 13px; letter-spacing: 2px; }
+
+/* barras dos bondes (01): mesma linguagem, menores */
+html:not(.movel) .grupo .bar { height: 8px; background: var(--trilha); clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); border: 0; }
+html:not(.movel) .grupo .bar i { background: var(--cheio); }
+
+/* 08 crachás numerados: quadrado com canto cortado (bondes) e redondo (rivais) */
+.grupo kbd { background: #f1f1ee !important; color: var(--tinta) !important; font-family: Anton, Impact, sans-serif; clip-path: polygon(7px 0, 100% 0, 100% 100%, 0 100%, 0 7px); box-shadow: inset 0 0 0 2px #111; border-radius: 0; }
+.placar-rivais div b { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; background: #131313; color: #fff; border-radius: 12px; font: 400 14px Anton, Impact, sans-serif; }
+html:not(.movel) .placar-rivais div { padding: 3px 6px 3px 4px; gap: 6px; }
+
+/* contagem por classe: só ícone + número, dentro da placa, sob a moral */
+html:not(.movel) .placa-torcida { grid-template-areas: "esc info" "cls cls"; }
+html:not(.movel) .placa-torcida .pt-esc { grid-area: esc; } html:not(.movel) .placa-torcida .pt-info { grid-area: info; }
+html:not(.movel) .placa-torcida #classes { grid-area: cls; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 2px; }
+.placa-torcida .classe { --c: 7px; --b: 2px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 5px 4px; min-height: 34px; min-width: 0; }
+.placa-torcida .classe svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+.placa-torcida .classe i { font: 400 17px Anton, Impact, sans-serif; color: inherit !important; min-width: 0; }
+.placa-torcida .classe.vazia { --fill: var(--kit-escuro); --txt: #2a2a2c; }
+.placa-torcida .classe.vazia svg { opacity: .55; }
+.placa-torcida .classe.ativa { --fill: var(--sel-fill); --txt: var(--sel-txt); }
+.placa-torcida .classe.parcial::before { background: var(--fill) var(--ruido); box-shadow: inset 0 -4px 0 #131313; }
+html.movel .placa-torcida #classes { display: none; }
+
+/* fonte da referência (condensada, bold) nos rótulos do HUD */
+.placa-torcida #hNome, .buffs div, .ajuda, .grupo b, .sel-info small, .atalhos-roda button, .cantinho .mini, .dock .aba, .roda .fatia em, .roda-hub small, .fase small, .abre-versao { font-family: var(--ui) !important; font-weight: 700; }
+.atalhos-roda button, .cantinho .mini { letter-spacing: 1.5px; }
+.atalhos-roda button span { font-size: 19px; }
+.roda .fatia em { font-size: 14px; letter-spacing: 1px; }
+.buffs div { font-size: 15px; letter-spacing: 1.5px; }
+
+/* 05 slider com gema · 07 checkbox */
+input[type=range] { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 16px; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 2px), #cfcfcd calc(20% - 2px) 20%) bottom / 100% 6px no-repeat, var(--trilha); border: 3px solid var(--moldura); outline: 2px solid #0d0d0d; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 30px; margin-top: -10px; background: linear-gradient(90deg, #8e8e90, #f4f4f2 45%, #a0a0a2); clip-path: polygon(30% 0, 70% 0, 100% 22%, 100% 78%, 70% 100%, 30% 100%, 0 78%, 0 22%); filter: drop-shadow(0 0 0 #000); border: 0; }
+input[type=range]::-moz-range-track { height: 10px; background: var(--trilha); border: 3px solid var(--moldura); outline: 2px solid #0d0d0d; }
+input[type=range]::-moz-range-progress { height: 10px; background: var(--cheio); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 28px; border: 0; border-radius: 0; background: #f4f4f2; clip-path: polygon(30% 0, 70% 0, 100% 22%, 100% 78%, 70% 100%, 30% 100%, 0 78%, 0 22%); }
+input[type=checkbox] { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; margin: 0; vertical-align: middle; cursor: pointer; background: #131313; clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px); position: relative; }
+input[type=checkbox]::before { content: ''; position: absolute; inset: 3px; background: var(--papel2); clip-path: polygon(5px 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%, 0 5px); }
+input[type=checkbox]:checked::after { content: ''; position: absolute; inset: 2px; background: #131313; clip-path: polygon(14% 52%, 28% 40%, 42% 58%, 78% 10%, 92% 22%, 44% 88%); }
+
+/* 11 caixa de arrasto: tracejada, escura, com colchetes nos cantos */
+.caixa-sel { border: 2px dashed #f1f1ee !important; background: rgba(24,24,26,.38) !important; box-shadow: 0 0 0 1px #111, inset 0 0 0 1px #111 !important;
+  --l: linear-gradient(#f1f1ee, #f1f1ee); background-image: var(--l), var(--l), var(--l), var(--l), var(--l), var(--l), var(--l), var(--l) !important;
+  background-size: 16px 4px, 4px 16px, 16px 4px, 4px 16px, 16px 4px, 4px 16px, 16px 4px, 4px 16px !important;
+  background-position: -2px -2px, -2px -2px, right -2px top -2px, right -2px top -2px, -2px bottom -2px, -2px bottom -2px, right -2px bottom -2px, right -2px bottom -2px !important;
+  background-repeat: no-repeat !important; background-color: rgba(24,24,26,.38) !important; }
+
+/* 12 texto de dano/ganho flutuante: branco, contorno preto grosso */
+.delta, .delta.menos { color: #f1f1ee !important; -webkit-text-stroke: 3px #111 !important; paint-order: stroke fill; font-family: Anton, Impact, sans-serif; letter-spacing: 1px; }
+
+/* 13 spinner de carregamento */
+.abre-spin { width: 54px; height: 54px; fill: #f1f1ee; animation: giraSpin 1s steps(12) infinite; display: block; margin: 0 auto 12px; }
+@keyframes giraSpin { to { transform: rotate(360deg); } }
+
+/* 01 barra de carregamento: paralelogramo com moldura cinza */
+.abre-barra { background: #0d0d0d; padding: 0; height: 26px; clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+.abre-barra::before { inset: 3px; background: var(--moldura); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.abre-barra::after { content: ''; position: absolute; inset: 7px 9px; background: var(--trilha); clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+.abre-barra i { z-index: 2; left: 9px; top: 7px; bottom: 7px; background: var(--cheio); clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
+@keyframes cargaBarra { to { width: calc(100% - 18px); } }
+
+/* 09 cursores: seta · mira de ataque (sobre rival) · alvo de movimento (botão direito) */
+:root {
+  --cur-seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 3v22l6-5.500 4 9 4-1.800-4-8.700h8.500z' fill='%23ececea' stroke='%23111' stroke-width='2.400' stroke-linejoin='round'/%3E%3Cpath d='M7 8.500v11l3.400-3.200' fill='none' stroke='%238c8c8e' stroke-width='1.800'/%3E%3C/svg%3E") 4 3, default;
+  --cur-ataque: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23111' stroke-width='6.500' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Cpath d='M20 3v8M20 29v8M3 20h8M29 20h8'/%3E%3C/g%3E%3Cg fill='none' stroke='%23f1f1ee' stroke-width='3' stroke-linecap='round'%3E%3Ccircle cx='20' cy='20' r='9'/%3E%3Cpath d='M20 3v8M20 29v8M3 20h8M29 20h8'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='3.600' fill='%23f1f1ee' stroke='%23111' stroke-width='1.600'/%3E%3C/svg%3E") 20 20, crosshair;
+  --cur-alvo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='%23f1f1ee' stroke='%23111' stroke-width='2.400' stroke-linejoin='round'%3E%3Ccircle cx='20' cy='20' r='9.500' fill='none' stroke-width='6'/%3E%3Ccircle cx='20' cy='20' r='9.500' fill='none' stroke='%23f1f1ee' stroke-width='3'/%3E%3Cpath d='M20 2l5 8h-10zM20 38l5-8h-10zM2 20l8-5v10zM38 20l-8-5v10z'/%3E%3Ccircle cx='20' cy='20' r='3.200'/%3E%3C/g%3E%3C/svg%3E") 20 20, move;
+}
+html:not(.movel) body { cursor: var(--cur-seta); }
+html:not(.movel) #tela { cursor: var(--cur-seta); }
+html:not(.movel) #tela[data-cur=ataque] { cursor: var(--cur-ataque); }
+html:not(.movel) #tela[data-cur=alvo] { cursor: var(--cur-alvo); }
+html:not(.movel) button, html:not(.movel) .clube, html:not(.movel) input[type=range], html:not(.movel) input[type=checkbox] { cursor: pointer; }
+.placa-torcida .classe i { order: 2; }
+.placa-torcida .classe svg { order: 1; }
+.placa-torcida .pt-moral .moral i, html.com-torcida .placa-torcida .pt-moral .moral i, .placa-torcida .pt-moral .moral i.media, .placa-torcida .pt-moral .moral i.baixa, .placa-torcida .pt-moral .moral i.deb { background: var(--cheio) !important; }
+
+/* ====== avisos na tela: cada tipo no seu lugar, sem sobrepor ======
+   topo-centro: placar de rivais (+ placar do jogo) · meio-alto: faixa grande (banner) · embaixo-centro: avisos (feed), acima das teclas Q/E/R */
+#feed, #banner { --pf: #131313 !important; --pt: #f1f1ee !important; --p1: #f1f1ee !important; --p2: #000 !important; --pt2: #f1f1ee !important; }
+#banner { --pf: #f1f1ee !important; --pt: #131313 !important; --p1: var(--acc) !important; --p2: #131313 !important; }
+.feed div { font-family: var(--ui); font-weight: 800; font-size: 18px; letter-spacing: 1.5px; border-left: 6px solid #f1f1ee; box-shadow: 3px 3px 0 rgba(0,0,0,.5); }
+html:not(.movel) .feed { top: auto !important; bottom: calc(var(--M) + 74px); flex-direction: column-reverse; z-index: 4; }
+html:not(.movel) .placar-jogo { top: 62px; background: #131313; border-bottom-color: #f1f1ee; }
+html:not(.movel) .placar-jogo i { color: #f1f1ee; }
+html:not(.movel) .banner { top: 17%; }
+
+.caixa-sel { background-origin: border-box !important; background-clip: border-box !important; }
+/* linha de baixo: tudo com a mesma altura */
+.atalhos-roda button, html:not(.movel) .cantinho .mini, html:not(.movel) .dock .sel-info { min-height: 48px; }
+html:not(.movel) .cantinho .mini { display: flex; align-items: center; }
+html.movel .moral, html.movel .placa-torcida .pt-moral .moral { height: 14px; }
+html.movel .moral .trilha { inset: 3.5px 5px; }
+html.movel .moral::before { inset: 1.5px; }
+
+/* ===== v5: cooldown redondo (ref. 03) nas ações com recarga + ícone novo de "dividir ao meio" ===== */
+.roda .tile { position: relative; }
+.roda .fatia.recarga .tile::after { content: ''; position: absolute; inset: 0; border-radius: 16%; z-index: 2; pointer-events: none;
+  background: conic-gradient(from 0deg, rgba(19,19,19,.82) calc(var(--cd, 0) * 360deg), transparent 0); }
+.roda .fatia.recarga .tile::before { content: ''; position: absolute; inset: 22%; z-index: 3; border-radius: 50%; border: 3px solid #f1f1ee; box-shadow: 0 0 0 2px #131313; pointer-events: none; opacity: .0; }
+
+/* ===== SELEÇÃO DE TORCIDA v4 (17/12): tudo numa tela. Grade de torcidas com nome à esquerda; card, ajustes e botões juntos à direita ===== */
+#menu.selecao::before { background: none; }
+#vSelecao { --pap: #efe8d8; }
+#vSelecao .sel-topo { top: 14px; left: 50%; right: auto; transform: translateX(-50%) rotate(-.8deg); text-align: center; min-width: min(380px, 90vw); padding: 8px 26px 8px; background: var(--amasso), var(--pap) !important; background-color: var(--pap) !important; color: var(--tinta); border: 2px solid var(--tinta); border-bottom: 8px solid var(--tema, var(--cor)); display: block; box-shadow: 0 6px 14px rgba(0,0,0,.25); pointer-events: none; clip-path: none; opacity: 1 !important; }
+#vSelecao .sel-topo small, #vSelecao .sel-topo > small:first-child { display: block; background: none !important; color: var(--tinta) !important; opacity: .7; padding: 0; letter-spacing: 3px; font-size: 12px; }
+#vSelecao .sel-topo b { color: var(--tinta) !important; text-shadow: 2px 2px 0 var(--tema, var(--cor)); font-size: clamp(26px, 3vw, 42px); }
+#vSelecao .sel-topo span { color: var(--tinta); opacity: .75; letter-spacing: 3px; background: none !important; }
+/* grade à esquerda */
+#vSelecao .sel-base { left: 14px; right: auto; top: 12px; bottom: 12px; width: 456px; height: auto; padding: 12px 12px 10px; display: flex; flex-direction: column; background: var(--amasso), var(--pap); background-color: var(--pap); border: 2px solid var(--tinta); border-top: 10px solid var(--tema, var(--cor)); animation: none !important; }
+#vSelecao .sel-base .seta { display: none; }
+#vSelecao .carrossel { height: auto; flex: 1; overflow: auto; -webkit-mask-image: none; mask-image: none; position: static; scrollbar-width: thin; }
+#vSelecao .trilho { position: static; transform: none !important; display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; height: auto; transition: none; align-items: stretch; }
+#vSelecao .trilho .clube { flex: none; width: auto; height: auto; min-height: 78px; opacity: 1; transform: none; background: var(--papel2); color: var(--tinta); border: 2px solid var(--tinta) !important; outline: 0; padding: 5px 2px 3px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px; clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+#vSelecao .trilho .clube img { width: 40px; height: 48px; object-fit: contain; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.3)); }
+#vSelecao .trilho .clube span { display: block; font-size: 8px; font-weight: 900; letter-spacing: .2px; line-height: 1.05; text-align: center; max-width: 100%; overflow-wrap: anywhere; color: inherit; }
+#vSelecao .trilho .clube:hover { background: #fff; }
+#vSelecao .trilho .clube.ativo { transform: none; background: var(--tema, var(--tinta)); color: var(--tema-txt, #fff); box-shadow: inset 0 0 0 3px var(--papel2); outline: 0 !important; }
+#vSelecao .trilho .clube.ativo span { color: var(--tema-txt, #fff); }
+#vSelecao .trilho .clube.rival { border-style: dashed !important; }
+#vSelecao .trilho .clube.rival::before { content: 'RIVAL'; top: -2px; right: 8px; font-size: 8px; padding: 0 3px; }
+#vSelecao .trilho .clube.travado { opacity: .3; }
+/* coluna direita: card + ajustes + botões, tudo junto */
+#vSelecao .sel-dir { position: absolute; right: 14px; top: 12px; bottom: 12px; width: min(350px, 30vw); display: flex; flex-direction: column; gap: 8px; overflow: auto; scrollbar-width: none; }
+#vSelecao .sel-ficha, #vSelecao .sel-ajustes { position: static; transform: none; width: auto; max-height: none; flex: none; background: var(--amasso), var(--pap) !important; background-color: var(--pap) !important; color: var(--tinta); border: 2px solid var(--tinta); border-top: 8px solid var(--tema, var(--cor)); padding: 10px 14px; backdrop-filter: none; clip-path: none; opacity: 1; animation: none !important; }
+#vSelecao .sel-ficha h4 { color: var(--tinta); border-bottom: 3px solid var(--tinta); font-size: 17px; letter-spacing: 1px; }
+#vSelecao .sel-ficha h5, #vSelecao .sel-ajustes h5 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 2px; font-size: 12px; margin: 8px 0 4px; border-bottom: 2px solid var(--tinta); }
+#vSelecao .sel-ficha dl { gap: 4px 10px; }
+#vSelecao .sel-ficha .cores i { display: inline-block; width: 14px; height: 14px; margin-right: 3px; border: 2px solid var(--tinta); vertical-align: middle; }
+#vSelecao .rv { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px; padding: 3px 0; border-bottom: 1px dotted rgba(0,0,0,.35); }
+#vSelecao .rv img { width: 20px; height: 25px; object-fit: contain; } #vSelecao .rv b { font-family: 'Permanent Marker', cursive; font-weight: 400; font-size: 13px; }
+#vSelecao .rv .cores i { width: 11px; height: 11px; margin: 0 0 0 2px; border-width: 1px; }
+#vSelecao .rv-vazio { opacity: .6; font-size: 11px; }
+#vSelecao .sel-ajustes .aj-chips { display: grid; gap: 3px; }
+#vSelecao .sel-ajustes .aj-chips > span { font-weight: 900; font-size: 9px; letter-spacing: 2px; opacity: .65; margin-top: 3px; }
+#vSelecao .sel-ajustes .linha { display: flex; gap: 4px; flex-wrap: wrap; } #vSelecao .sel-ajustes .chip { font-size: 11px; padding: 3px 7px; }
+#vSelecao .sel-ajustes label { display: grid; grid-template-columns: 1fr auto; font-size: 11px; font-weight: 800; gap: 0 8px; margin-top: 3px; }
+#vSelecao .sel-ajustes label input { grid-column: 1 / -1; height: 14px; }
+#vSelecao .sel-fixo { display: none; background: var(--pap); border: 2px dashed var(--tinta); padding: 8px 10px; font-weight: 800; font-size: 11px; line-height: 1.3; }
+#vSelecao[data-modo=multi] .sel-fixo { display: block; } #vSelecao[data-modo=multi] .sel-ajustes { display: none; }
+/* campanha/liga/copa: horário é sorteado, o resto dos ajustes vale */
+#vSelecao[data-modo=campanha] .aj-mais .aj-chips, #vSelecao[data-modo=liga] .aj-mais .aj-chips, #vSelecao[data-modo=campeonato] .aj-mais .aj-chips { display: none; }
+#vSelecao .sel-acoes { position: static; transform: none; width: auto; flex: none; margin-top: auto; gap: 6px; animation: none !important; }
+#vSelecao .sel-acoes .botao-grande { font-size: 24px; padding: 10px 8px; }
+#vSelecao .sel-confronto { background: var(--amasso), var(--pap) !important; background-color: var(--pap) !important; color: var(--tinta) !important; border: 2px solid var(--tinta); border-top: 6px solid var(--tema, var(--cor)); padding: 8px 10px; }
+#vSelecao .sel-confronto * { color: inherit; }
+#vSelecao .sel-confronto .vs img { width: 40px; height: 50px; }
+#vSelecao .dica-teclas.sel, .dica-teclas.sel { bottom: 10px; left: calc(50% + 10px); opacity: .85; font-size: 11px; color: var(--tinta); background: rgba(255,255,255,.8); padding: 2px 10px; }
+@media (max-height: 700px) { #vSelecao .sel-ajustes label:nth-of-type(n+4) { display: none; } }
+/* v4b: botões logo abaixo do card; confronto só quando há lista de rivais */
+#vSelecao .sel-ficha { order: 1; } #vSelecao .sel-acoes { order: 2; margin-top: 0; } #vSelecao .sel-fixo { order: 3; } #vSelecao .sel-ajustes { order: 4; }
+#vSelecao .sel-confronto .vs, #vSelecao .sel-confronto .rel { display: none; }
+#vSelecao .sel-confronto:not(:has(.lista)) { display: none; }
+#vSelecao .sel-ajustes .aj-chips { margin-bottom: 8px; }
+#vSelecao .sel-ajustes .aj-chips .linha:last-child { margin-bottom: 6px; }
+#vSelecao .sel-ajustes label { margin-top: 5px; }
+
+/* AJUSTES v5: botões sem anel/foco que vaza, AJUSTE abre o resto */
+#vSelecao .sel-ajustes .chip { --c: 6px; --b: 2px; white-space: nowrap; overflow: hidden; line-height: 1.1; padding: 5px 10px; min-width: 62px; text-align: center; }
+#vSelecao .sel-ajustes .chip::after { display: none !important; }
+#vSelecao .sel-ajustes .chip:focus:not(.ativo) { --fill: var(--kit-medio); --txt: var(--tinta); }
+#vSelecao .sel-ajustes .chip.ativo { --fill: var(--sel-fill); --txt: var(--sel-txt); }
+#vSelecao .sel-ajustes .aj-toggle { display: block; width: 100%; margin-top: 8px; padding: 7px 10px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; overflow: hidden; }
+#vSelecao .sel-ajustes .aj-toggle::after { display: none !important; }
+#vSelecao .sel-ajustes .aj-mais { margin-top: 6px; max-height: 38vh; overflow-y: auto; }
+#vSelecao .sel-ajustes .aj-mais.escondido { display: none; }
+#vSelecao .sel-ajustes label:nth-of-type(n+4) { display: grid !important; }
+
+/* SELEÇÃO v6: textura de papel rasgado + fita (identidade) */
+#vSelecao .sel-base, #vSelecao .sel-ficha, #vSelecao .sel-ajustes, #vSelecao .sel-topo {
+  background: var(--amasso), var(--ruido), linear-gradient(var(--tema, var(--cor)), var(--tema, var(--cor))) top / 100% 9px no-repeat, var(--pap) !important;
+  background-color: var(--pap) !important; border: 0 !important; clip-path: var(--rasgo); position: relative;
+  padding-top: 20px !important; filter: none;
+}
+#vSelecao .sel-base { position: absolute; }
+#vSelecao .sel-topo { position: absolute; }
+#vSelecao .sel-base::before, #vSelecao .sel-ficha::before, #vSelecao .sel-ajustes::before, #vSelecao .sel-topo::before {
+  content: ''; position: absolute; top: 3px; left: 50%; width: 70px; height: 18px; margin-left: -35px; background: var(--fita, rgba(226,214,170,.8)); transform: rotate(-3deg); z-index: 3; pointer-events: none;
+  clip-path: polygon(0 0, 4% 20%, 0 40%, 4% 60%, 0 80%, 3% 100%, 100% 100%, 96% 80%, 100% 60%, 96% 40%, 100% 20%, 97% 0);
+}
+#vSelecao .sel-ficha::before { left: 22%; } #vSelecao .sel-ajustes::before { left: 78%; } #vSelecao .sel-topo::before { left: 12%; }
+#vSelecao .sel-ficha, #vSelecao .sel-ajustes { top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; }
+
+/* nome da torcida na seleção: branco com contorno na cor da torcida (vence as regras antigas) */
+#vSelecao .sel-topo b { color: #fff !important; -webkit-text-stroke: 7px var(--nome-borda, #111); paint-order: stroke fill; text-shadow: 3px 4px 0 rgba(0,0,0,.3) !important; }
+
+/* barra de carregamento de verdade: a largura vem do jogo (--p de 0 a 1) */
+.abre-barra i { animation: none !important; width: calc((100% - 18px) * var(--p, 0)) !important; transition: width .12s linear; }
+.abre-carga small .pct { margin-left: 10px; color: #f2c200; }
+
+/* ============ CARGA v2 + AVISOS LEGAIS (20/12): papel claro, faixa grossa, dica irônica ============ */
+.abre { background: #e6e4dc !important; color: #121212; }
+.abre::before { background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), rgba(0,0,0,.18)) !important; }
+.abre::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; background: var(--ruido, none); mix-blend-mode: multiply; }
+.abre-logo { gap: 22px; z-index: 1; }
+.abre-logo .logo-img { width: clamp(220px, 30vw, 430px); filter: drop-shadow(5px 6px 0 rgba(0,0,0,.18)); }
+.abre-carga { width: min(640px, 82vw); }
+.abre-carga small { color: #121212 !important; font-size: 17px; letter-spacing: 8px; margin-bottom: 12px; }
+.abre-carga small .pct { color: var(--cor, #121212) !important; font-family: Anton, Impact, sans-serif; margin-left: 14px; }
+.abre-barra { height: 40px !important; background: #121212 !important; clip-path: var(--rasgo) !important; }
+.abre-barra::before { inset: 4px !important; background: #f1f1ee !important; clip-path: none !important; }
+.abre-barra::after { display: none !important; }
+.abre-barra i { z-index: 2; left: 4px !important; top: 4px !important; bottom: 4px !important; background: var(--cor, #121212) !important; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%) !important; width: calc((100% - 8px) * var(--p, 0)) !important; transition: none !important; }
+.abre-dica { margin: 16px auto 0; min-height: 46px; max-width: 560px; font: 700 20px/1.25 var(--ui, 'Barlow Condensed', Archivo, sans-serif); letter-spacing: .5px; color: #121212; }
+.abre-dica.troca { animation: dicaEntra .45s ease-out both; }
+@keyframes dicaEntra { from { opacity: 0; transform: translateY(8px) rotate(-1deg); } to { opacity: 1; transform: none; } }
+.abre-versao { z-index: 1; }
+
+/* aviso legal dentro da própria tela de carga: logo encolhe e sobe, barra sai, card entra */
+.abre-logo .logo-img { transition: width .7s cubic-bezier(.3,.9,.3,1); }
+.abre-carga { transition: opacity .35s, max-height .6s, margin .6s; max-height: 160px; }
+.abre.aviso .abre-logo .logo-img { width: clamp(110px, 15vw, 210px); }
+.abre.aviso .abre-carga { opacity: 0; max-height: 0; overflow: hidden; margin: 0; pointer-events: none; }
+.abre-aviso { position: relative; width: min(900px, 94vw); max-height: 0; opacity: 0; overflow: hidden; text-align: center; color: #121212; background: var(--papel, #dcdcd8) var(--ruido, none); padding: 0 3vw; filter: none; transition: max-height .6s ease .25s, opacity .4s ease .35s, padding .6s ease .25s; pointer-events: none; }
+.abre.aviso .abre-aviso { max-height: 620px; opacity: 1; padding: 26px 3vw 20px; pointer-events: auto; clip-path: var(--rasgo); }
+.abre-aviso.sai { animation: avisoSai .28s ease-in both; }
+.abre-aviso.entra { animation: avisoEntra .4s cubic-bezier(.2,1.3,.4,1) both; }
+@keyframes avisoEntra { from { opacity: 0; transform: translateY(22px) rotate(-1.5deg); } to { opacity: 1; transform: none; } }
+@keyframes avisoSai { from { opacity: 1; } to { opacity: 0; transform: translateX(-60px) rotate(-3deg); } }
+.aviso-selo { display: inline-block; font: 400 14px Anton, Impact, sans-serif; letter-spacing: 6px; color: #f1f1ee; background: #121212; padding: 3px 14px; transform: rotate(-2deg); }
+.abre-aviso h2 { margin: 12px 0 12px; font: 400 min(3.6vw, 42px)/1.05 Anton, Impact, sans-serif; letter-spacing: 1px; white-space: nowrap; }
+.abre-aviso p { font: 700 clamp(15px, 1.9vw, 21px)/1.35 var(--ui, 'Barlow Condensed', Archivo, sans-serif); letter-spacing: .3px; }
+.aviso-aperte { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.aviso-aperte b { font: 400 clamp(15px, 1.7vw, 20px) Anton, Impact, sans-serif; letter-spacing: 5px; color: #121212; animation: pulsa 1.1s ease-in-out infinite; }
+.aviso-aperte i { font-style: normal; font-size: 13px; letter-spacing: 6px; opacity: .6; }
+.aviso-aperte .so-movel { display: none; } html.movel .aviso-aperte .so-movel { display: block; } html.movel .aviso-aperte .so-pc { display: none; }
+@keyframes pulsa { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.97); } }
+
+/* v3 (20/12): aviso numa página só + barra que anda por animação (roda fora da thread principal, não engasga) */
+.abre.aviso .abre-logo .logo-img { width: clamp(90px, 11vw, 170px); }
+.abre-logo { gap: 16px; }
+.abre-aviso { width: min(1100px, 96vw); }
+.abre.aviso .abre-aviso { padding: 20px 3vw 16px; }
+.av-bloco + .av-bloco { margin-top: 14px; padding-top: 12px; border-top: 3px dashed rgba(0,0,0,.35); }
+.abre-aviso h2 { font-size: min(3.6vw, 5.4vh); margin: 8px 0 8px; }
+.abre-aviso p { font-size: min(2.05vw, 3vh); }
+.aviso-selo { font-size: min(1.2vw, 2vh); }
+.abre-barra i { width: calc(100% - 8px) !important; transform-origin: 0 50%; transform: scaleX(0); clip-path: none !important; will-change: transform; }
+.abre.aviso .abre-logo .logo-img { width: clamp(70px, min(11vw, 19vh), 170px); }
+.abre.aviso .abre-logo { padding-top: 1vh; }
+/* barra de carga lisa: sem riscos/tracejado dentro do preenchimento */
+.abre-barra i { background-image: none !important; background-color: var(--cor, #121212) !important; }
+.abre-barra i::before, .abre-barra i::after { content: none !important; background: none !important; }
+.abre-barra i { -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* GTO-fix: passo 3 da selecao (confirmacao + ajustes + policiamento) (23/12) */
+#vSelecao:not(.confirma) #ajPolicia { display: none; }
+#vSelecao.confirma #ajMais.escondido { display: block !important; }
+#vSelecao.confirma #bAjuste { display: none; }
+#vSelecao.confirma .sel-base .carrossel, #vSelecao.confirma .sel-base .seta { display: none; }
+#vSelecao .sel-resumo { flex: 1; min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 4px 6px; color: var(--tinta); scrollbar-width: thin; }
+#vSelecao .sel-resumo h4 { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 3px; font-size: 22px; margin: 4px 0 10px; border-bottom: 3px solid var(--tinta); }
+#vSelecao .sel-resumo .res-vs { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+#vSelecao .sel-resumo .res-vs > div, #vSelecao .sel-resumo .res-riv span { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 120px; text-align: center; }
+#vSelecao .sel-resumo .res-riv { display: flex; flex-wrap: wrap; gap: 10px; flex-direction: row; max-width: none; }
+#vSelecao .sel-resumo img { width: 64px; height: 80px; object-fit: contain; }
+#vSelecao .sel-resumo b { font-family: Anton, Impact, sans-serif; font-weight: 400; letter-spacing: 1px; font-size: 14px; }
+#vSelecao .sel-resumo em { font-style: normal; font-family: Anton, Impact, sans-serif; font-size: 28px; }
+#vSelecao .sel-resumo dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 10px; font-size: 13px; }
+#vSelecao .sel-resumo dt { font-weight: 900; letter-spacing: 2px; font-size: 10px; opacity: .65; align-self: center; }
+#vSelecao .sel-resumo dd { margin: 0; font-weight: 800; }
+#vSelecao .sel-resumo .res-dica { font-size: 12px; opacity: .75; margin: 0; }
+
+/* ====================================================================
+   GTO-fix (23/12) HUD v4: mais compacta, minimapa com moldura de cartaz, legenda do controle nova, HUD que some inteira
+   ==================================================================== */
+/* --- esconder a HUD: some tudo, fica só o jogo. Roda de ordens e controles de toque continuam (senão não dá pra jogar) --- */
+html.hud-off #hud > *:not(#roda):not(#joy):not(#acoesToque):not(#toqueBtns):not(#hudVolta):not(#caixaSel):not(#tropasToque) { display: none !important; }
+#hudVolta { display: none; position: absolute; right: 8px; top: 8px; z-index: 6; width: 34px; height: 24px; padding: 0; border: 0; background: rgba(241,241,238,.55); color: #131313; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; opacity: .28; cursor: pointer; pointer-events: auto; transition: opacity .15s; }
+#hudVolta:hover, #hudVolta:focus-visible { opacity: 1; }
+html.hud-off #hudVolta { display: block; }
+html.hud-off #padMenu { opacity: 1; }
+.pausa-h { margin: 10px 0 4px; }
+
+/* --- PC / controle: HUD mais junta --- */
+html:not(.movel) { --M: 12px; }
+html:not(.movel) .col-esq { width: 262px; gap: 6px; }
+html:not(.movel) .placa-torcida { grid-template-columns: 54px 1fr; gap: 10px; padding: 8px 12px 8px 9px; }
+html:not(.movel) .pt-esc { width: 54px; height: 54px; border-width: 3px; }
+html:not(.movel) .placa-torcida .pt-esc img { width: 30px; height: 38px; }
+html:not(.movel) .placa-torcida #hNome { font-size: 15px; letter-spacing: 1.2px; border-bottom: 3px solid var(--acc); display: inline-block; max-width: 100%; line-height: 1.1; }
+html:not(.movel) .placa-torcida #hConta { font-size: 36px; }
+html:not(.movel) .pt-num { margin: 3px 0 4px; }
+html:not(.movel) .pt-moral small { font-size: 11px; margin-bottom: 3px; }
+html:not(.movel) .placa-torcida .pt-moral .moral { height: 18px; }
+html.com-torcida .placa-torcida .moral::before { background: var(--acc); }
+html:not(.movel) .placa-torcida #classes { grid-column: 1 / -1; }
+html:not(.movel) .grupos, html:not(.movel) .buffs { gap: 4px; }
+html:not(.movel) .buffs div { font-size: 12px; padding: 3px 9px; }
+html:not(.movel) .placar-rivais div { font-size: 15px; padding: 2px 8px 2px 5px; border-width: 3px; }
+html:not(.movel) .placar-rivais img { width: 17px; height: 21px; }
+/* base: botões menores e mais colados */
+html:not(.movel) .atalhos-roda button, html:not(.movel) .cantinho .mini, html:not(.movel) .dock .sel-info { min-height: 38px; }
+html:not(.movel) .atalhos-roda { gap: 6px !important; }
+html:not(.movel) .atalhos-roda button { padding: 5px 16px 5px 5px; gap: 8px; }
+html:not(.movel) .atalhos-roda button span { font-size: 15px; letter-spacing: 1.2px; }
+html:not(.movel) .atalhos-roda kbd { width: 28px; height: 28px; font-size: 17px; }
+html:not(.movel) .cantinho { gap: 5px; }
+html:not(.movel) .cantinho .mini { padding: 7px 11px; font-size: 12px; }
+html:not(.movel) .dock .sel-info { padding: 7px 14px 7px 10px; }
+html:not(.movel) .dock .classes { gap: 4px; }
+html:not(.movel) .dock .classe { padding: 7px 9px; }
+
+/* --- minimapa: moldura de cartaz colado (tinta + faixa na cor da torcida + etiqueta) --- */
+html:not(.movel) .quadro-radar { padding: 20px 9px 9px; background: #131313; clip-path: none; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.5)); transform: rotate(.6deg); }
+html:not(.movel) .quadro-radar::before { content: 'RADAR DA CIDADE'; position: absolute; left: 9px; top: 4px; color: #f1f1ee; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 2.5px; line-height: 1; }
+html:not(.movel) .quadro-radar::after { content: ''; position: absolute; right: 9px; top: 6px; width: 34px; height: 7px; background: var(--acc); }
+html:not(.movel) .quadro-radar #radar { width: 176px; height: 176px; outline: 3px solid var(--acc); outline-offset: 0; }
+html:not(.movel) .fase { right: calc(var(--M) + 176px + 18px + 14px); }
+
+/* --- legenda do controle --- */
+#legendaPad.pad-leg { display: none; }
+html[data-entrada=pad] #legendaPad.pad-leg { display: block; position: absolute; left: var(--M, 12px); bottom: var(--M, 12px); top: auto; right: auto; transform: none; max-width: none; padding: 9px 14px 10px; background: var(--papel2) var(--ruido); color: #131313; border: 0; box-shadow: none; z-index: 5; filter: drop-shadow(3px 3px 0 rgba(0,0,0,.5)); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); outline: 0; }
+html[data-entrada=pad] #legendaPad.pad-leg::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--acc); }
+html.roda-on #legendaPad.pad-leg { display: none !important; }
+.pad-leg .pl-t { display: block; margin: 3px 0 5px; font: 400 12px Anton, Impact, sans-serif; letter-spacing: 3px; }
+.pad-leg .pl-cols { display: flex; gap: 20px; }
+.pad-leg .pl-col { display: flex; flex-direction: column; gap: 3px; }
+.pad-leg p { margin: 0; display: flex; align-items: center; gap: 7px; min-height: 22px; font: 700 13px/1 var(--ui, 'Barlow Condensed', Archivo, sans-serif); letter-spacing: 1.2px; white-space: nowrap; }
+.pad-leg .pg { width: 22px; height: 22px; flex: none; overflow: visible; }
+.gc { fill: #f1f1ee; stroke: #131313; stroke-width: 2; }
+.gs { fill: none; stroke: #131313; stroke-width: 2.200; stroke-linejoin: round; stroke-linecap: round; }
+.gf { fill: var(--acc); stroke: #131313; stroke-width: 1.500; }
+.pad-leg .pk { font-style: normal; font: 400 11px Anton, Impact, sans-serif; letter-spacing: 1px; background: #131313; color: #f1f1ee; padding: 3px 6px 2px; min-width: 22px; text-align: center; margin-right: -3px; clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }
+.pad-leg .pk + .pk { margin-left: 0; }
+
+/* --- GTO-fix (23/12): tela de carregamento com cartaz --- */
+.carga { position: fixed; inset: 0; z-index: 99990; display: grid; place-items: center; background: var(--papel) var(--ruido); transition: opacity .3s; }
+.carga.some { opacity: 0; pointer-events: none; }
+.carga.escondido { display: none; }
+.abre-carga { max-height: none; }
+.abre-carga .carga-poster { display: block; width: min(100%, calc(30vh * 960 / 420)); margin: 0 auto 14px; padding: 5px; background: #131313; clip-path: var(--rasgo); transform: rotate(-.5deg); filter: drop-shadow(4px 4px 0 rgba(0,0,0,.4)); }
+.carga-poster canvas { display: block; width: 100%; height: auto; aspect-ratio: 960 / 420; }
+.carga .abre-carga { width: min(720px, 90vw); }
+@media (max-height: 460px) { #abre .abre-logo .logo-img { display: none; } .abre-carga .carga-poster { width: min(100%, calc(38vh * 960 / 420)); margin-bottom: 8px; } }
+#abre .abre-logo { gap: 12px; }
+#abre .abre-logo .logo-img { width: clamp(150px, min(24vw, 38vh), 320px); }
+#abre .abre-logo .abre-versao { margin-top: 0; }
+/* GTO-fix: na tela de carregamento da partida o print do jogo ocupa mais espaço (23/12) */
+.carga .abre-carga { width: min(900px, 92vw); }
+.carga .abre-carga .carga-poster { width: min(100%, calc(52vh * 960 / 420)); }
+.carga .abre-barra { width: min(640px, 80vw); margin-left: auto; margin-right: auto; }
+
+/* GTO-fix: celular: cards da campanha rolam em vez de ficar um em cima do outro (23/12) */
+@media (max-width: 900px), (max-height: 520px) {
+  .hub-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 200px; grid-template-areas: "prox tabela" "jornal tabela" "agenda top"; overflow: auto; padding: 10px 14px; gap: 10px; }
+  .pn { min-height: 0; }
+}
+@media (max-height: 520px) {
+  .hub-topo { padding: 12px 18px 6px; } .hub-topo > img:first-of-type { width: 34px; height: 42px; } .hub-logo { height: 40px; } .hub-id b { font-size: 24px; } .hub-id small { font-size: 10px; } .hub-id span { font-size: 10px; }
+  .hub-sala { padding: 3px 18px; } .hub-sala .tr svg { width: 22px; height: 22px; } .hub-pe { padding: 6px 18px 8px; } .hub-pe .botao-grande { font-size: 22px; padding: 6px 22px 4px; }
+}
+/* GTO-fix: celular: placar e cronometro embaixo dos botoes do topo, sem ficar tapado (23/12) */
+html.movel .placar-rivais { top: calc(64px + env(safe-area-inset-top)); left: calc(206px + env(safe-area-inset-left)); transform: none; }
+html.movel .placar-jogo { top: calc(62px + env(safe-area-inset-top)); font-size: 22px; padding: 2px 10px; } html.movel .placar-jogo img { width: 20px; height: 25px; }
+html.movel .fase { top: calc(64px + env(safe-area-inset-top)); right: calc(130px + env(safe-area-inset-right)); }
+html.movel .fase { background: #131313; color: #f1f1ee; } html.movel .fase b, html.movel .fase small { color: #f1f1ee; }
+
+/* ===== MENU v7 (24/12): letreiro da cutscene nunca fica atras dos botoes; botoes cabem em tela baixa ===== */
+#menu { --meia: min(220px, 46vw); }
+#menu:has(#vInicio.escondido) .legenda { display: none; }
+.legenda { max-width: calc(50vw - var(--meia) - 4vw - 14px); }
+.legenda b { font-size: clamp(16px, 2.1vw, 42px); }
+.legenda span { letter-spacing: 1.5px; }
+@media (max-height: 760px) {
+  #vInicio .titulo .logo-img { width: clamp(110px, min(19vw, 27vh), 250px); }
+  #vInicio .botoes-menu { margin-top: 12px; gap: 7px; }
+  #vInicio .bm { min-height: 54px; padding-top: 7px; padding-bottom: 6px; }
+  .assina-fixa { left: auto; right: 8px; transform: none; }
+  body.em-menu #versaoRodape { right: auto !important; left: 6px; }
+}
+@media (max-height: 520px) {
+  #menu { --meia: 150px; }
+  #menu .filtro .faixa { height: 4vh; }
+  .legenda { bottom: calc(4vh + 24px); }
+  .legenda span { font-size: 10px; letter-spacing: 1px; }
+  #vInicio .titulo .logo-img { width: min(118px, 28vh); }
+  #vInicio .titulo .picho { font-size: 18px; right: -105px; bottom: 16px; }
+  #vInicio .botoes-menu { width: 300px; margin-top: 6px; gap: 5px; }
+  #vInicio .bm { min-height: 42px; padding: 4px 24px 3px 14px; }
+  #vInicio .bm b { font-size: 19px; line-height: 1.1; }
+  #vInicio .bm small { font-size: 10px; margin-top: 0; }
+  .btn-tutorial.novo::after { max-width: 150px; font-size: 11px; }
+}
+
+/* GTO-fix: festa na arquibancada: sinalizador, bandeirao e velocidade do time (24/12) */
+#gasFesta { position: absolute; bottom: 84px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column-reverse; align-items: center; gap: 4px; pointer-events: none; font-family: Anton, Impact, sans-serif; letter-spacing: .04em; white-space: nowrap; }
+#gasFesta .gas-linha { display: flex; align-items: center; gap: 6px; background: #f1f1ee; color: #131313; border-left: 6px solid var(--cor); padding: 3px 8px; font-size: 12px; box-shadow: 0 2px 0 #131313; }
+#gasFesta em { font-style: normal; }
+#gasFesta span { padding: 1px 6px; border: 1px solid #131313; }
+#gasFesta span b { font-weight: 400; }
+#gasFesta span.on { background: #131313; color: #f1f1ee; }
+#gasFesta span.rec { opacity: .55; border-style: dashed; }
+#gasFesta i { font-style: normal; background: #131313; color: #f1f1ee; border-bottom: 3px solid var(--cor); padding: 1px 6px; }
+html.movel #gasFesta { bottom: calc(8px + env(safe-area-inset-bottom)); gap: 2px; }
+html.movel #gasFesta .gas-linha { font-size: 10px; padding: 1px 5px; gap: 4px; }
+html.movel #gasFesta span { padding: 0 4px; }
+
+/* ===== MENU sem barras pretas (24/12): a cena ocupa a tela toda ===== */
+#menu .filtro .faixa { display: none; }
+#menu .legenda { bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
+#menu .dica-teclas:not(.sel) { bottom: 30px; color: #fff; text-shadow: 1px 1px 2px #000, 0 0 4px #000; }
+body.em-menu #versaoRodape { color: #fff !important; text-shadow: 1px 1px 2px #000; }
+
+/* ===== REVISÃO 24/12: toque, selo, seleção no celular ===== */
+/* joystick solto: nasce embaixo do dedo. A versão apagada (dica) só mostra onde encostar, até o primeiro uso */
+html[data-entrada=toque] .joy { position: fixed; left: calc(108px + env(safe-area-inset-left)); top: calc(100% - 108px - env(safe-area-inset-bottom)); bottom: auto; width: 136px; height: 136px; margin: -68px 0 0 -68px; opacity: 0; pointer-events: none !important; transition: opacity .12s; background: rgba(19,19,19,.28); border: 3px solid rgba(241,241,238,.75); box-shadow: none; backdrop-filter: none; }
+html[data-entrada=toque] .joy.dica { opacity: .4; }
+html[data-entrada=toque] .joy.on { opacity: 1; background: rgba(19,19,19,.38); border-color: #f1f1ee; }
+html[data-entrada=toque] .joy::before { inset: 34px; }
+html[data-entrada=toque] #joyKnob { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+#hud button, .roda, .roda * { touch-action: none; }
+.toque-btns .mini.apertado, .acoes-toque button.apertado { filter: brightness(1.35); }
+html[data-entrada=toque] #tPausa { min-width: 48px; min-height: 44px; display: grid; place-items: center; }
+.so-toque { display: none !important; } html[data-entrada=toque] .so-toque { display: block !important; }
+/* nome embaixo de cada fatia também na roda pequena (celular) */
+.roda:not([data-grande="1"]) .fatia em { display: block; font-size: 9.5px; letter-spacing: .2px; margin-top: 1px; }
+/* selo do shtlab ficava em cima do botão ESCONDER HUD */
+.cantinho .selo-jogo { position: static; align-self: center; flex: none; margin-left: 4px; }
+/* seleção: título e dica centrados no vão entre os dois painéis */
+#vSelecao .sel-topo, #vSelecao .dica-teclas.sel { left: calc((484px + 100vw - min(350px, 30vw) - 28px) / 2); }
+#vSelecao .dica-teclas.sel { max-width: calc(100vw - 512px - min(350px, 30vw)); white-space: normal; text-align: center; }
+html.movel .dica-teclas { display: none !important; }
+html.movel #vSelecao .sel-base { width: 38vw; padding: 8px 8px 6px; }
+html.movel #vSelecao .sel-topo { left: calc((38vw + 100vw - min(350px, 30vw)) / 2); min-width: 0; max-width: 29vw; padding: 5px 10px; }
+html.movel #vSelecao .sel-topo b { font-size: clamp(16px, 2.6vw, 26px); -webkit-text-stroke-width: 4px; }
+html.movel #vSelecao .sel-topo small, html.movel #vSelecao .sel-topo > small:first-child, html.movel #vSelecao .sel-topo span { font-size: 9px; letter-spacing: 1px; }
+html.movel #vSelecao .trilho { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+html.movel #vSelecao .trilho .clube { font-size: 8.5px; letter-spacing: 0; overflow-wrap: normal; word-break: normal; hyphens: none; padding-left: 1px; padding-right: 1px; }
+/* passo 2 no celular: a ficha sai e os ajustes da partida aparecem sem rolar */
+html.movel #vSelecao.confirma .sel-ficha { display: none; }
+html.movel .painel .voltar { position: sticky; bottom: 0; z-index: 3; }
+#vSelecao .dica-teclas.sel { font-size: 10px; letter-spacing: .6px; }
+/* pausa no celular: duas colunas, cabe inteira na tela deitada */
+@media (max-height: 520px) {
+  #pausa .caixa { width: min(640px, 92vw); max-height: 96vh; overflow: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 7px 18px; padding: 16px 22px; align-items: center; }
+  #pausa .caixa h2, #pausa .caixa #pTexto { grid-column: 1 / -1; margin: 0; } #pausa .caixa h2 { font-size: 30px; padding-bottom: 2px; }
+  #pausa .caixa #pTexto:empty { display: none; } #pausa .caixa .botao, #pausa .caixa .botao-grande { grid-column: 1; padding-top: 9px; padding-bottom: 9px; font-size: 16px; }
+  #pausa .caixa .pausa-h { grid-column: 2; grid-row: 2; margin: 0; } #pausa .caixa .linha { grid-column: 2; grid-row: 3; } #pausa .caixa label:nth-of-type(1) { grid-column: 2; grid-row: 4; } #pausa .caixa label:nth-of-type(2) { grid-column: 2; grid-row: 5; }
+  #pausa .assina-pausa { display: none !important; }
+}
+html.movel .painel .voltar { bottom: -12px; }
+/* GTO-fix: no celular os botoes da Afinidade ficam presos embaixo, antes caiam fora da tela (24/12) */
+@media (max-height:520px){#vAfinidade .afin-rodape{position:sticky;bottom:0;z-index:3;background:#d2d2ce;padding:6px 0;margin-top:4px}}
+/* GTO-fix: as 28 torcidas fecham certinho em 4 colunas x 7 linhas e ocupam o papel inteiro; antes eram 5 colunas e sobravam 3 na ultima linha (24/12) */
+html:not(.movel) #vSelecao .trilho { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(7, minmax(62px, 1fr)); height: 100%; gap: 6px; }
+html:not(.movel) #vSelecao .trilho .clube { min-height: 0; justify-content: center; padding: 3px 4px; }
+html:not(.movel) #vSelecao .trilho .clube img { width: auto; height: clamp(32px, 6.2vh, 60px); }
+html:not(.movel) #vSelecao .trilho .clube span { font-size: 9.5px; overflow-wrap: normal; }
+.tile svg.ic, .roda .tile svg.ic { padding: 5%; }
+/* GTO-fix: em janela estreita os botoes da esquerda sobem uma linha, antes o TUTORIAL ficava por baixo de POSTURA (24/12) */
+@media (max-width: 1240px) { html:not(.movel) .cantinho { bottom: calc(var(--M) + 48px); } }
+html:not(.movel) #vSelecao .sel-base { padding-bottom: 22px; }
+.placa-torcida .classe svg.ic { width: 25px; height: 25px; margin: -4px -2px; }
+
+/* ===== AJUSTES DO TOQUE (24/12): sensibilidade, canhoto e vibracao ===== */
+.tq-l { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; } .tq-l > span { min-width: 92px; font: 400 14px Anton, Impact, sans-serif; letter-spacing: 1px; }
+html.sem-vibra .tq-vibra { display: none; }
+@media (max-height: 520px) { #pausa .caixa .tq-aj { grid-column: 1 / -1; } #pausa .caixa .tq-aj h3 { margin: 4px 0; } }
+html.canhoto[data-entrada=toque] .joy.dica { left: calc(100% - 108px - env(safe-area-inset-right)); }
+html.canhoto[data-entrada=toque] .acoes-toque { right: auto; left: calc(16px + env(safe-area-inset-left)); }
+html.canhoto .acoes-toque .gr { right: auto; left: calc(24px + env(safe-area-inset-left)); }
+html.canhoto .acoes-toque .md, html.canhoto[data-entrada=toque] #tForma { right: auto; left: calc(134px + env(safe-area-inset-left)); }
+
+/* GTO-fix (26/12): abertura so com o logo grande; ao terminar a barra o logo encolhe e o aviso entra em movimento */
+#abre .abre-logo .logo-img { display: block; width: clamp(260px, min(74vw, 80vh), 760px); transition: width .7s cubic-bezier(.3,.9,.3,1); animation: logoChega .7s cubic-bezier(.2,1.2,.4,1) both; }
+#abre.aviso .abre-logo .logo-img { width: clamp(70px, min(14vw, 19vh), 210px); }
+@media (max-height: 460px) { #abre .abre-logo .logo-img { width: min(46vw, 46vh); } #abre.aviso .abre-logo .logo-img { width: 17vh; } }
+#abre.aviso .av-bloco { animation: avisoLinha .5s cubic-bezier(.2,1,.4,1) both; animation-delay: .35s; }
+#abre.aviso .av-bloco + .av-bloco { animation-delay: .6s; }
+#abre.aviso .aviso-aperte { animation: avisoLinha .5s ease-out .9s both; }
+@keyframes logoChega { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: scale(1); } }
+@keyframes avisoLinha { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: translateY(0); } }
+.abre-som { display: none; margin: 0; z-index: 1; font: 400 15px Anton, Impact, sans-serif; letter-spacing: 4px; color: #121212; text-align: center; animation: pulsa 1.1s ease-in-out infinite; }
+body.som-preso #abre:not(.aviso) .abre-som { display: block; }
+/* GTO-fix (26/12): carregamento da partida so com logo e barra, sem cartaz da torcida */
+.carga-logo { width: clamp(220px, min(70vw, 62vh), 640px); margin: 0 auto 22px; }
+.carga-logo img { display: block; width: 100%; height: auto; }

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111111">
+<title>GTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;900&family=Barlow+Condensed:wght@600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- GTO-fix: icone do GTO na aba e no atalho (24/12) -->
+<link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="icone-aba-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icone-aba-16.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="stylesheet" href="style.css?v=20261227m">
+<link rel="stylesheet" href="ficha.css?v=20261227m">
+<link rel="stylesheet" href="logo_gto.css?v=20261227m">
+<link rel="stylesheet" href="ranking.css?v=20261227m">
+</head>
+<body>
+<div class="muro" id="muro"></div>
+<div id="dicaIos"><span>Pra jogar em tela cheia: toque em <b>Compartilhar ⎙</b> e depois <b>Adicionar à Tela de Início</b></span><button id="dicaFecha">OK</button></div>
+<div id="gire"><div><img class="gire-logo" src="logo_gto.png" alt="GTO">GIRA O CELULAR<small>o jogo é na horizontal</small></div></div>
+<div id="campeao" class="campeao escondido"></div>
+<canvas id="tela"></canvas>
+
+<!-- MENU PRINCIPAL -->
+<div id="corte"></div>
+<!-- tela de título: aparece na hora, enquanto a cidade monta -->
+<div id="abre" class="abre mostra">
+  <div class="abre-logo">
+    <h1 class="logo-img"><img src="logo_gto.png" alt="GTO, Guerra das Tropas Organizadas"></h1>
+    <div class="abre-carga"><small>CARREGANDO</small><div class="abre-barra"><i></i></div><p class="abre-dica" id="abreDica"></p></div>
+    <div class="abre-aviso" id="avCard"><div id="avCorpo"></div><div class="aviso-aperte"><b class="so-pc">APERTE QUALQUER TECLA PARA CONTINUAR</b><b class="so-movel">TOQUE NA TELA PARA CONTINUAR</b></div></div>
+    <p class="abre-som">CLIQUE NA TELA PRA LIGAR O SOM</p><!-- GTO-fix: (26/12) -->
+    <span class="abre-versao">VERSÃO 1.0</span>
+  </div>
+</div>
+<!-- GTO-fix: tela de carregamento da partida (logo + barra + dica) (26/12) -->
+<div id="carga" class="carga escondido"><div class="abre-carga"><h1 class="carga-logo"><img src="logo_gto.png" alt="GTO"></h1><small>CARREGANDO A PARTIDA</small><div class="abre-barra"><i></i></div><p class="abre-dica" id="cargaDica"></p></div></div>
+<section id="menu" class="tela">
+  <div id="filtro" class="filtro" data-grade="quente"><i class="grao"></i><i class="vinheta"></i><i class="faixa cima"></i><i class="faixa baixo"></i></div>
+  <div id="legenda" class="legenda"></div>
+  <!-- abertura: título + botões grandes, as cutscenes rolam no fundo -->
+  <div id="vInicio" class="vista">
+    <header class="cartaz titulo">
+      <span class="fita f1"></span><span class="fita f2"></span>
+      <small id="versaoTopo">VERSÃO</small>
+      <h1 class="logo-img"><img src="logo_gto.png" alt="GTO, Guerra das Tropas Organizadas"></h1>
+      <p class="picho" id="picho">bonde formado</p>
+    </header>
+    <nav class="botoes-menu">
+      <button id="bNovo" class="bm"><b>NOVO JOGO</b><small>campanha: Série A e B, Copa e Libertadores</small></button>
+      <button id="bContinuar" class="bm"><b>CONTINUAR</b><small id="subCont">segue de onde parou</small></button>
+      <button id="bModos" class="bm"><b>MODO DE JOGO</b><small>pista livre, dia de jogo, copa, invasão de sede</small></button>
+      <button id="bAjustes" class="bm"><b>AJUSTES</b><small>som, gráfico, dificuldade padrão</small></button>
+    </nav>
+    <button id="bTutorial" class="btn-tutorial" type="button" aria-label="Tutorial guiado"><b>?</b><span>TUTORIAL</span></button>
+    <p class="dica-teclas">↑ ↓ escolhe · ENTER entra</p>
+    <a class="assina assina-fixa" href="https://shtlab.com.br" target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por shtlab"><span>Desenvolvido por</span><img src="shtlab.png" alt=""><b>shtlab</b></a>
+  </div>
+
+<!-- modos de jogo -->
+  <div id="vModos" class="vista escondido">
+    <div class="cartaz painel largo">
+      <span class="fita f4"></span>
+      <h2>MODO DE JOGO</h2>
+      <div class="modos">
+        <button class="modo" data-modo="dia"><b>DIA DE JOGO</b><small>3 atos + partida 11x11</small></button>
+        <button class="modo" data-modo="campeonato"><b>COPA</b><small>Copa do Brasil: mata-mata, 16 clubes</small></button>
+        <button class="modo" data-modo="livre"><b>PISTA LIVRE</b><small>até 4 rivais soltos na cidade</small></button>
+        <button class="modo" data-modo="rua"><b>INVASÃO DE SEDE</b><small>5 torcidas, 5 sedes: rouba a bandeira</small></button>
+      </div>
+      <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
+    </div>
+  </div>
+
+  <!-- ajustes -->
+  <div id="vAjustes" class="vista escondido">
+    <div class="cartaz painel largo">
+      <span class="fita f3"></span>
+      <h2>AJUSTES</h2>
+      <h3>AFINIDADE DAS TORCIDAS</h3>
+      <button id="bAfin" class="botao" type="button">ALIADAS E RIVAIS</button>
+      <h3>DIFICULDADE</h3>
+      <div class="linha"><button class="chip" data-dif="facil">FÁCIL</button><button class="chip" data-dif="normal">NORMAL</button><button class="chip" data-dif="dificil">DIFÍCIL</button></div>
+      <h3>GRÁFICO</h3>
+      <div class="linha"><button class="chip" data-qual="baixa">BAIXO</button><button class="chip" data-qual="media">MÉDIO</button><button class="chip" data-qual="alta">ALTO</button></div>
+      <h3>SOM</h3><!-- GTO-fix: volume de musica e de efeitos separados (23/12) -->
+      <label>Música <output id="oMusMenu"></output><input id="iMusMenu" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+      <label>Efeitos sonoros <output id="oVolMenu"></output><input id="iVolMenu" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+      <h3>MÚSICA DA PARTIDA</h3><!-- GTO-fix: liga/desliga a musica da partida (25/12) -->
+      <div class="linha"><button class="chip" data-muspartida="on" type="button">LIGADA</button><button class="chip" data-muspartida="off" type="button">DESLIGADA</button></div>
+      <div class="tq-aj so-toque"><!-- GTO-fix: ajustes do toque (24/12) -->
+        <h3>TOQUE NA TELA</h3>
+        <label>Sensibilidade da câmera <output class="o-sens"></output><input class="i-sens" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+        <div class="tq-l"><span>JOYSTICK</span><button class="chip" data-mao="destro" type="button">NA ESQUERDA</button><button class="chip" data-mao="canhoto" type="button">NA DIREITA</button></div>
+        <div class="tq-l tq-vibra"><span>VIBRAÇÃO</span><button class="chip" data-vibra="on" type="button">LIGADA</button><button class="chip" data-vibra="off" type="button">DESLIGADA</button></div>
+      </div>
+      <button class="botao voltar" data-voltar="vInicio">◂ VOLTAR</button>
+    </div>
+  </div>
+
+  <!-- afinidade entre torcidas -->
+  <div id="vAfinidade" class="vista escondido">
+    <div class="cartaz painel largo afin">
+      <span class="fita f3"></span>
+      <h2>AFINIDADE DAS TORCIDAS</h2>
+      <p id="afinDica" class="afin-dica"></p>
+      <div id="afinGrade" class="afin-grade"></div>
+      <div id="afinMenu" class="afin-menu oculto">
+        <b id="afinMenuTitulo"></b>
+        <button type="button" class="chip" data-est="aliada">ALIADA</button><button type="button" class="chip" data-est="neutra">NEUTRA</button><button type="button" class="chip" data-est="rival">RIVAL</button><button type="button" class="chip" data-est="arqui">ARQUI</button>
+      </div>
+      <div class="afin-rodape">
+        <button id="afinReset" class="botao" type="button">VOLTAR AO PRESET</button>
+        <button id="afinVoltarBtn" class="botao voltar" data-voltar="vAjustes">◂ VOLTAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- seleção de torcida: o personagem aparece no palco atrás da interface -->
+  <div id="vSelecao" class="vista escondido">
+    <div class="sel-topo"><small id="selEtapa">1 · ESCOLHE A TUA TORCIDA</small><b id="nomeTorcida">—</b><span id="nomeClube">—</span></div>
+    <div class="sel-dir">
+      <aside id="selFicha" class="sel-ficha"></aside>
+      <div id="selAjustes" class="sel-ajustes">
+        <h5>DIFICULDADE</h5>
+        <div class="aj-chips">
+          <div class="linha"><button class="chip" data-dif="facil">FÁCIL</button><button class="chip" data-dif="normal">MÉDIO</button><button class="chip" data-dif="dificil">DIFÍCIL</button></div>
+        </div>
+        <!-- GTO-fix: nivel de policiamento escolhido no passo 3 (substitui o slider de viaturas) (23/12) -->
+        <div id="ajPolicia" class="aj-chips">
+          <span>POLICIAMENTO</span>
+          <div class="linha"><button class="chip" data-pol="0">SEM</button><button class="chip" data-pol="2">LEVE</button><button class="chip" data-pol="4">NORMAL</button><button class="chip" data-pol="8">PESADO</button></div>
+        </div>
+        <button id="bAjuste" class="botao aj-toggle" type="button">AJUSTE DA PARTIDA</button>
+        <div id="ajMais" class="aj-mais escondido">
+          <div class="aj-chips">
+            <span>HORÁRIO</span>
+            <div class="linha"><button class="chip" data-hora="manha">MANHÃ</button><button class="chip" data-hora="tarde">TARDE</button><button class="chip" data-hora="noite">NOITE</button></div>
+          </div>
+          <label>Civis na cidade <output id="oCivis"></output><input id="iCivis" type="range" min="50" max="1000" step="25" value="500"></label>
+          <label>Tropa inicial <output id="oTropa"></output><input id="iTropa" type="range" min="3" max="50" value="10"></label>
+          <label>Power-ups <output id="oItens"></output><input id="iItens" type="range" min="0" max="50" value="20"></label>
+          <label>Limite da tropa <output id="oMax"></output><input id="iMax" type="range" min="100" max="1000" step="50" value="1000"></label>
+        </div>
+      </div>
+      <p id="selFixo" class="sel-fixo">PADRÃO DO ONLINE: 500 civis · tropa 10 · 20 power-ups · 5 viaturas · limite 300 · IA média · rival sorteado</p>
+      <div class="sel-acoes">
+        <div id="selConfronto" class="sel-confronto escondido"></div>
+        <button id="selAdd" class="botao escondido">+ ADICIONAR RIVAL</button>
+        <button id="selTravar" class="botao-grande">TRAVAR ▸</button>
+        <div class="linha"><button id="selSortear" class="botao">SORTEAR</button><button id="selVoltar" class="botao">◂ VOLTAR</button></div>
+      </div>
+    </div>
+    <p class="dica-teclas sel">SETAS movem · ENTER trava · ESC volta · arrasta pra girar</p>
+    <div class="sel-base">
+      <button id="carEsq" class="seta">◀</button>
+      <div id="selResumo" class="sel-resumo escondido"></div>
+      <div class="carrossel"><div id="clubes" class="trilho"></div></div>
+      <button id="carDir" class="seta">▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- HUD -->
+<section id="hud" class="tela escondido">
+  <div class="col-esq">
+    <div class="placa-torcida">
+      <div class="pt-esc"><img id="hEscudo" alt=""></div>
+      <div class="pt-info">
+        <b id="hNome"></b>
+        <div class="pt-num"><span id="hConta"></span><em id="hDelta" class="delta"></em></div>
+        <small id="hClasses"></small>
+        <div class="pt-moral"><small id="hMoralTxt">MORAL</small><div class="moral"><div class="trilha"><i id="hMoral"></i></div></div></div>
+      </div>
+      <div id="classes" class="classes" title="Seleciona só aquela classe (Shift soma)"></div>
+    </div>
+    <div id="grupos" class="grupos"></div>
+    <div id="buffs" class="buffs"></div>
+    <div id="metas" class="metas escondido"></div>
+  </div>
+  <div id="placar" class="placar-rivais"></div>
+  <div class="quadro-radar"><canvas id="radar" width="256" height="256"></canvas></div>
+  <div id="feed" class="feed"></div>
+  <div id="fase" class="fase escondido"><b id="faseT"></b><span id="faseR"></span><small id="faseD"></small></div>
+  <div id="placarJogo" class="placar-jogo escondido"></div>
+  <div id="banner" class="banner"></div>
+  <div id="caixaSel" class="caixa-sel escondido"></div>
+  <div id="comandos" class="dock">
+    <div class="sel-info" title="Quem tá selecionado">
+      <img id="sEscudo" alt="">
+      <div><b><span id="sConta">0</span> <em id="sTitulo">TROPA INTEIRA</em></b><small id="sDetalhe"></small></div>
+    </div>
+    <div class="abas">
+      <button id="ordensBtn" class="aba" title="Postura, ações e formação">☰ ORDENS</button>
+    </div>
+    <div id="cmdGrade" class="pop escondido"></div>
+  </div>
+  <div id="atalhosRoda" class="atalhos-roda">
+    <button data-cat="TROPAS"><kbd>Q</kbd><span>TROPAS</span></button>
+    <button data-cat="POSTURA"><kbd>E</kbd><span>POSTURA</span></button>
+    <button data-cat="AÇÕES"><kbd>R</kbd><span>AÇÕES</span></button>
+    <button data-cat="FORMAÇÃO"><kbd>T</kbd><span>FORMAÇÃO</span></button>
+  </div>
+  <div class="cantinho">
+    <button id="camBtn" class="mini" title="Trocar câmera (C)"><b>ISOMÉTRICA</b></button>
+    <button id="ajudaBtn" class="mini" title="Atalhos">? ATALHOS</button>
+    <button id="hudBtn" class="mini" title="Esconder a HUD (U)">ESCONDER HUD</button><!-- GTO-fix: esconde toda a HUD (23/12) -->
+    <button id="tutBtn" class="mini" title="Tutorial guiado">? TUTORIAL</button>
+    <button id="modo" class="escondido"></button>
+    <a class="selo-jogo" href="https://shtlab.com.br" target="_blank" rel="noopener noreferrer" aria-label="shtlab" title="shtlab"><img src="shtlab.png" alt=""></a>
+  </div>
+  <div id="ajuda" class="ajuda escondido">
+    <p><kbd>ESQ</kbd> clica = seleciona · arrasta = caixa · 2 cliques = tropa toda</p>
+    <p><kbd>DIR</kbd> no chão = vai · no rival = ataca · na tua tropa = menu de ordens</p>
+    <p><kbd>Q</kbd> tropas · <kbd>E</kbd> postura · <kbd>R</kbd> ações · <kbd>T</kbd> formação: abre a roda (segura e solta na fatia, ou clica) · <kbd>ESC</kbd> pausa</p>
+    <p><kbd>1-5</kbd> só uma tropa (comuns, porreteiros, puxadores, fogueteiros, taca-pedras; <kbd>SHIFT</kbd> soma) · <kbd>F1-F6</kbd> formação (bonde, círculo, quadrado, 3, 5 e 7 fileiras) · <kbd>TAB</kbd> tropa toda · <kbd>ALT+1-5</kbd> chama bonde salvo (2× pula a câmera) · <kbd>ALT+SHIFT+1-5</kbd> salva bonde · <kbd>U</kbd> esconde/mostra a HUD</p>
+    <p><kbd>WASD</kbd>/<kbd>SETAS</kbd>/mouse na borda anda a câmera · <kbd>ESPAÇO</kbd> volta pro bonde · <kbd>Z/X</kbd> gira · <kbd>C</kbd> ângulo</p>
+  </div>
+  <div id="toqueBtns" class="toque-btns">
+    <button id="tPossuir" class="mini escondido">TROCAR</button>
+    <button id="tSair" class="mini escondido">SAIR</button>
+    <button id="tPausa" class="mini" aria-label="Pausa"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h5v16H5zM14 4h5v16h-5z" fill="currentColor"/></svg></button>
+  </div>
+  <div id="tropasToque" class="tropas-toque escondido"></div>
+  <div id="joy" class="joy dica"><div id="joyKnob" class="joy-knob"></div></div>
+  <div id="acoesToque" class="acoes-toque">
+    <button data-a="ordens" id="bOrdens" class="gr"><b></b><span>ORDENS</span></button>
+    <button id="tTropas" class="md"><b></b><span>TROPAS</span></button>
+    <button id="tForma" class="md"><b></b><span>FORMAÇÃO</span></button> <!-- GTO-fix: botão de formação no toque (23/12) -->
+  </div>
+  <!-- GTO-fix: legenda do controle redesenhada, com todos os botões e símbolos de verdade (23/12) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="pg-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" class="gc"/><path d="M7.500 7.500l9 9M16.500 7.500l-9 9" class="gs"/></symbol>
+    <symbol id="pg-o" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" class="gc"/><circle cx="12" cy="12" r="5" class="gs"/></symbol>
+    <symbol id="pg-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" class="gc"/><rect x="7.500" y="7.500" width="9" height="9" class="gs"/></symbol>
+    <symbol id="pg-t" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" class="gc"/><path d="M12 6.500l5.200 9H6.800z" class="gs"/></symbol>
+    <symbol id="pg-du" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" class="gc"/><path d="M9 2h6v7H9z" class="gf"/></symbol>
+    <symbol id="pg-dd" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" class="gc"/><path d="M9 15h6v7H9z" class="gf"/></symbol>
+    <symbol id="pg-dl" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" class="gc"/><path d="M2 9h7v6H2z" class="gf"/></symbol>
+    <symbol id="pg-dr" viewBox="0 0 24 24"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" class="gc"/><path d="M15 9h7v6h-7z" class="gf"/></symbol>
+  </defs></svg>
+  <div id="legendaPad" class="pad-leg">
+    <b class="pl-t">CONTROLE</b>
+    <div class="pl-cols">
+      <div class="pl-col">
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-x"/></svg><span>AVANÇAR</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-o"/></svg><span>RECUAR</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-q"/></svg><span>FECHAR</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-t"/></svg><span>DISPERSAR</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-du"/></svg><span>FESTA</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-dl"/></svg><span id="lpA">PICHAR</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-dr"/></svg><span id="lpB">BARRICADA</span></p>
+      <p><svg class="pg" viewBox="0 0 24 24" aria-hidden="true"><use href="#pg-dd"/></svg><span>DIVIDIR</span></p>
+      </div>
+      <div class="pl-col">
+      <p><em class="pk">L1</em><span>TROPAS</span></p>
+      <p><em class="pk">R1</em><span>ORDENS</span></p>
+      <p><em class="pk">R1</em><em class="pk">□</em><span>FORMAÇÃO</span></p>
+      <p><em class="pk">L2</em><em class="pk">R2</em><span>ZOOM</span></p>
+      <p><em class="pk">L3</em><span>POSSUIR</span></p>
+      <p><em class="pk">R3</em><span>CÂMERA LIVRE</span></p>
+      <p><em class="pk">OPTIONS</em><span>PAUSA</span></p>
+      <p><em class="pk">SHARE</em><span>AJUDA</span></p>
+      </div>
+    </div>
+  </div>
+  <div id="ajudaToque" class="ajuda escondido">
+    <p><b>TOQUE</b></p>
+    <p><kbd>1 TOQUE</kbd> na tua tropa seleciona (2 toques = tropa toda) · de novo na selecionada abre o menu de ordens</p>
+    <p><kbd>1 TOQUE</kbd> no chão = a tropa vai · no rival = ataca</p>
+    <p><kbd>ARRASTAR NO LADO DO JOYSTICK</kbd> anda · <kbd>ARRASTAR NO OUTRO LADO</kbd> gira a câmera · <kbd>SEGURAR + ARRASTAR NO OUTRO LADO</kbd> caixa de seleção</p>
+    <p><kbd>2 DEDOS</kbd> pinça = zoom · arrastar os dois = anda pelo mapa</p>
+  </div>
+  <div id="ajudaPad" class="ajuda escondido">
+    <p><b>CONTROLE</b> (SHARE/SELECT fecha)</p>
+    <p><kbd>ANALÓGICO ESQ</kbd> move a tropa · <kbd>ANALÓGICO DIR</kbd> gira/inclina a câmera · <kbd>L2/R2</kbd> zoom − / +</p>
+    <p><kbd>□</kbd> tropa fechada · <kbd>✕</kbd> avançar · <kbd>○</kbd> recuar · <kbd>△</kbd> dispersar (a tropa se espalha atrás de civis, mas pode se perder)</p>
+    <p><kbd>▲</kbd> festa · <kbd>◀</kbd> pichar (bandeirão no estádio) · <kbd>▶</kbd> barricada (sinalizador no estádio) · <kbd>▼</kbd> dividir ao meio</p>
+    <p>Segurando <kbd>R1</kbd>: roda de ordens · segurando <kbd>L1</kbd>: roda de tropas (tropa toda, classes, bondes) · aponta com o analógico esq (direto na direção da fatia) e solta pra confirmar · <kbd>◀ ▶</kbd> trocam o anel · <kbd>□</kbd> pula pras formações · <kbd>○</kbd> cancela</p>
+    <p><kbd>OPTIONS</kbd> pausa</p>
+  </div>
+  <div id="roda" class="roda escondido"></div>
+  <button id="hudVolta" type="button" title="Mostrar a HUD (U)" aria-label="Mostrar a HUD">HUD</button>
+</section>
+
+<!-- CAMPANHA / CAMPEONATO -->
+<section id="torneio" class="tela escondido sobrepor">
+  <div class="cartaz caixa-larga">
+    <span class="fita f1"></span>
+    <div id="torneioConteudo"></div>
+    <div class="linha botoes-tor"><button id="tJogar" class="botao-grande">JOGAR ▸</button><button id="tNovo" class="botao">RECOMEÇAR</button><button id="tMenu" class="botao">MENU</button></div>
+  </div>
+</section>
+
+<!-- MENU DA CAMPANHA (hub entre as partidas) -->
+<section id="campanha" class="tela escondido sobrepor">
+  <div class="hub cartaz">
+    <header class="hub-topo">
+      <img id="hubEscudo" alt="">
+      <div class="hub-id"><small id="hubCamp">CAMPANHA</small><b id="hubNome"></b><span id="hubSub"></span></div>
+      <img class="hub-logo" src="logo_gto_letras.png" alt="GTO">
+    </header>
+    
+    <div id="hubSala" class="hub-sala"></div>
+    <div id="hubConteudo" class="hub-grid"></div>
+    
+    <footer class="hub-pe"><button id="hubMenu" class="botao">◂ MENU</button><button id="hubNovo" class="botao">RECOMEÇAR</button><button id="hubJogar" class="botao-grande">JOGAR ▸</button></footer>
+  </div>
+</section>
+
+<!-- EDITOR DE MAPA -->
+<section id="editor" class="tela escondido sobrepor">
+  <div class="cartaz caixa-larga">
+    <span class="fita f2"></span>
+    <div class="tor-topo"><h2>EDITOR DE MAPA</h2><span>Escolhe o pincel e clica nos quarteirões. O estádio fica no centro.</span></div>
+    <div class="linha" id="pinceis">
+      <button class="chip" data-pincel="alto">PRÉDIOS ALTOS</button><button class="chip" data-pincel="baixo">CASAS BAIXAS</button>
+      <button class="chip" data-pincel="praca">PRAÇA</button><button class="chip" data-pincel="vazio">LARGO VAZIO</button><button class="chip" data-pincel="sede">SEDE DE TORCIDA</button>
+    </div>
+    <div id="gradeMapa" class="grade-mapa"></div>
+    <div class="linha botoes-tor"><button id="eSalvar" class="botao-grande">SALVAR E USAR</button><button id="eAleatorio" class="botao">SORTEAR</button><button id="eFechar" class="botao">FECHAR</button></div>
+  </div>
+</section>
+
+<!-- pergunta pos-jogo: brigar com a neutra? (GTO-fix 23/12) -->
+<section id="briga" class="tela escondido sobrepor">
+  <div class="cartaz caixa">
+    <span class="fita f1"></span>
+    <h2>FIM DE JOGO</h2>
+    <p id="brigaTexto"></p>
+    <button id="bBrigaSim" class="botao-grande" type="button">PARTIR PRA BRIGA</button>
+    <button id="bBrigaNao" class="botao" type="button">DEIXAR QUIETO</button>
+  </div>
+</section>
+
+<!-- PAUSA / FIM -->
+<section id="pausa" class="tela escondido sobrepor">
+  <div class="cartaz caixa">
+    <span class="fita f1"></span>
+    <h2 id="pTitulo">PAUSA</h2>
+    <p id="pTexto"></p>
+    <button id="pContinuar" class="botao-grande">CONTINUAR</button>
+    <button id="pTorneio" class="botao-grande escondido">VOLTAR AO TORNEIO ▸</button>
+    <button id="pReiniciar" class="botao">REINICIAR</button>
+    <button id="tTutorial" class="botao so-toque">TUTORIAL</button>
+    <button id="pMenu" class="botao">MENU PRINCIPAL</button>
+    <h3 class="pausa-h">HUD NA PARTIDA</h3><!-- GTO-fix: liga/desliga a HUD pela pausa (23/12) -->
+    <div class="linha"><button class="chip" data-hud="on" type="button">LIGADA</button><button class="chip" data-hud="off" type="button">ESCONDIDA</button></div>
+    <label>Música<input id="iMus" type="range" min="0" max="1" step="0.05" value="0.55"></label><!-- GTO-fix: volumes separados na pausa tambem (23/12) -->
+    <label>Efeitos sonoros<input id="iVol" type="range" min="0" max="1" step="0.05" value="0.55"></label>
+    <h3 class="pausa-h">MÚSICA DA PARTIDA</h3><!-- GTO-fix: (25/12) -->
+    <div class="linha"><button class="chip" data-muspartida="on" type="button">LIGADA</button><button class="chip" data-muspartida="off" type="button">DESLIGADA</button></div>
+      <div class="tq-aj so-toque"><!-- GTO-fix: ajustes do toque na pausa (24/12) -->
+        <h3>TOQUE NA TELA</h3>
+        <label>Sensibilidade da câmera <output class="o-sens"></output><input class="i-sens" type="range" min="0.4" max="2" step="0.1" value="1"></label>
+        <div class="tq-l"><span>JOYSTICK</span><button class="chip" data-mao="destro" type="button">NA ESQUERDA</button><button class="chip" data-mao="canhoto" type="button">NA DIREITA</button></div>
+        <div class="tq-l tq-vibra"><span>VIBRAÇÃO</span><button class="chip" data-vibra="on" type="button">LIGADA</button><button class="chip" data-vibra="off" type="button">DESLIGADA</button></div>
+      </div>
+    <a class="assina assina-pausa" href="https://shtlab.com.br" target="_blank" rel="noopener noreferrer" aria-label="Desenvolvido por shtlab"><span>Desenvolvido por</span><img src="shtlab.png" alt=""><b>shtlab</b></a>
+  </div>
+</section>
+
+<div id="versaoRodape" style="position:fixed;right:6px;bottom:4px;z-index:99999;font:700 10px Archivo,sans-serif;color:#777;opacity:.85;pointer-events:none">versao</div><!-- GTO-fix: rodape de versao preenchido por src/versao.js (2026-12-23) -->
+<script src="texturas_dados.js?v=20261227m"></script>
+<script src="dist/jogo.js?v=20261227m"></script>
+
+
+</body>
+</html>
