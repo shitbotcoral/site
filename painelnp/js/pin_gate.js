@@ -20,7 +20,7 @@
       if (init && init.body && typeof init.body === "string") {
         try {
           const obj = JSON.parse(init.body);
-          if (["painel", "atualizarStatus", "salvarConfigSite", "salvarProdutoLoja"].includes(obj.action) && !obj.pin) {
+          if (["painel", "atualizarStatus", "atualizarStatusLote", "salvarConfigSite", "salvarProdutoLoja"].includes(obj.action) && !obj.pin) {
             obj.pin = pin;
             init = Object.assign({}, init, { body: JSON.stringify(obj) });
           }
