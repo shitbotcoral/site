@@ -233,7 +233,7 @@
         <div class="bg-white border border-black/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
           <div><h3 class="font-display font-black text-base uppercase">Fila de Envio</h3><span id="contadorFilaDisparo" class="text-xs font-bold text-neutral-500">0 na fila</span></div>
           <div class="flex items-center gap-2">
-            <button id="btnDisparoMassa" onclick="NP.app.dispararSequencial()" class="px-4 py-2 rounded-full bg-[#E11D3A] text-white text-xs font-extrabold uppercase cursor-pointer">Disparar Próximo Marcado</button>
+            <button id="btnDisparoMassa" onclick="NP.app.dispararSequencial()" class="hidden md:inline-block px-4 py-2 rounded-full bg-[#E11D3A] text-white text-xs font-extrabold uppercase cursor-pointer">Disparar Próximo Marcado</button>
             <button onclick="NP.app.limparFila('disparador')" class="px-3 py-2 rounded-full border border-black/15 text-xs font-extrabold text-neutral-600 cursor-pointer">Limpar</button>
           </div>
         </div>
@@ -246,6 +246,11 @@
           </div>
         </div>
         <div id="mobileCardsDisparador" class="flex flex-col gap-2.5 md:hidden"></div>
+        <div id="envioProximo" class="np-prox md:hidden hidden">
+          <button id="btnEnviarProximo" type="button" onclick="NP.app.enviarProximo()">Enviar próximo</button>
+          <p id="infoEnviarProximo"></p>
+          <button id="btnRecomecarEnvio" type="button" onclick="NP.app.recomecarEnvio()" class="hidden">Recomeçar do primeiro</button>
+        </div>
       </div>
     </div>
   </section>
