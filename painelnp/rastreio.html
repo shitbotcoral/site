@@ -14,10 +14,6 @@
     <button onclick="consultar()" class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-extrabold uppercase">Atualizar</button>
   </header>
   <main class="max-w-lg w-full mx-auto p-4 space-y-4">
-    <div id="buscaBox" class="bg-white border border-black/10 rounded-3xl p-4 flex gap-2">
-      <input id="inpPed" type="text" placeholder="Digite seu pedido (Ex: SC-042)" class="flex-1 bg-[#F7F7F9] border border-black/15 rounded-full px-4 py-2.5 text-sm font-mono font-bold uppercase outline-none">
-      <button onclick="consultar()" class="px-5 py-2.5 rounded-full bg-[#E11D3A] text-white text-xs font-black uppercase">Ver</button>
-    </div>
     <div id="cardStatus" class="hidden bg-white border border-black/10 rounded-3xl p-5 space-y-3 shadow-sm"></div>
     <div id="mapaWrap" class="hidden bg-white border border-black/10 rounded-3xl overflow-hidden shadow-sm">
       <div class="px-4 py-2.5 bg-[#0A0A0C] text-white flex items-center justify-between text-xs font-extrabold uppercase"><span>Localização do Entregador</span><span id="motoAtualizado" class="text-emerald-400 font-mono text-[10px]">AO VIVO</span></div>
@@ -30,15 +26,17 @@
     const p = new URLSearchParams(location.search);
     let map = null, markerMoto = null, timer = null, mostrado = "";
     const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-    if (p.get("pedido")) { document.getElementById("inpPed").value = p.get("pedido").toUpperCase(); consultar(); }
+    const pedido = String(p.get("pedido") || "").trim().toUpperCase(), chave = p.get("k") || "";
+    if (pedido && chave) consultar();
+    else { const c = document.getElementById("cardStatus"); c.classList.remove("hidden"); c.innerHTML = '<p class="text-sm font-extrabold">Abre o rastreio pelo link que chegou no teu WhatsApp.</p>'; }
     async function consultar() {
-      const cod = document.getElementById("inpPed").value.trim().toUpperCase();
-      if (!cod) return;
+      const cod = pedido;
+      if (!cod || !chave) return;
       const box = document.getElementById("cardStatus");
       box.classList.remove("hidden");
       if (mostrado !== cod) box.innerHTML = `<p class="text-xs font-bold text-neutral-400">Buscando pedido ${esc(cod)}...</p>`;
       try {
-        const resp = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "rastrearPedidoPublico", pedido: cod }) });
+        const resp = await fetch(API_URL, { method: "POST", body: JSON.stringify({ action: "rastrearPedidoPublico", pedido: cod, chave: chave }) });
         const data = await resp.json();
         if (data.status !== "sucesso") { box.innerHTML = `<p class="text-sm font-extrabold text-[#E11D3A]">${esc(data.detalhe || "Pedido não encontrado.")}</p>`; return; }
         const ped = data.pedido;
