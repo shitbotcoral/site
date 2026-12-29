@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../loja/css/np-tema.css?v=1.0">
-  <link rel="stylesheet" href="css/styles.css?v=11.0">
+  <link rel="stylesheet" href="css/styles.css?v=14.0">
 </head>
 <body class="min-h-screen flex flex-col pb-24 md:pb-8">
   <div id="toast-container" class="no-print fixed top-3 right-3 z-[9999] max-w-xs"></div>
@@ -50,10 +50,6 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
         <span class="tab-t">Rotas</span><span class="tab-n" id="badge-rotas">0</span>
       </button>
-      <button id="tab-btn-estoque" onclick="NP.app.mudarAba('estoque')" class="tab-btn">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        <span class="tab-t">Estoque</span><span class="tab-n" id="badge-estoque">0</span>
-      </button>
       <button id="tab-btn-correios" onclick="NP.app.mudarAba('correios')" class="tab-btn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4"/><path d="M12 11v10"/></svg>
         <span class="tab-t">Correios</span><span class="tab-n" id="badge-correios">0</span>
@@ -68,7 +64,7 @@
       </button>
       <button id="tab-btn-loja" onclick="NP.app.mudarAba('loja'); if(NP.lojaAdmin){ NP.lojaAdmin.renderizar(); NP.lojaAdmin.carregarDadosLoja(true); }" class="tab-btn tab-btn-loja">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span class="tab-t">Loja / Site</span>
+        <span class="tab-t">Loja / Site</span><span class="tab-n" id="badge-estoque">0</span>
       </button>
     </nav>
   </header>
@@ -206,25 +202,6 @@
     </div>
   </section>
 
-  <section id="view-estoque" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4 space-y-4">
-    <div class="bg-white border border-black/10 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 class="font-display font-black text-base sm:text-lg uppercase">Estoque &amp; Ranking de Saída</h2>
-        <p class="text-xs font-bold text-neutral-500">Saldos em tempo real sincronizados com a planilha</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btnModo-produtos" onclick="NP.estoque.mudarModo('produtos')" class="bg-[#0A0A0C] text-white px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase cursor-pointer">Grades por Camisa</button>
-        <button id="btnModo-grades" onclick="NP.estoque.mudarModo('grades')" class="bg-white hover:bg-neutral-100 text-[#0A0A0C] border border-black/15 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase cursor-pointer">Mais Vendidos</button>
-        <button onclick="NP.app.sincronizarPlanilha(true)" class="px-3.5 py-1.5 rounded-full bg-[#E11D3A] text-white text-xs font-extrabold uppercase cursor-pointer">Atualizar</button>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 gap-3">
-      <div class="kpi-card"><span class="block text-[10.5px] font-bold text-neutral-500">Saldo Disponível</span><strong id="kpiEstoqueSaldo" class="font-display font-black text-2xl text-[#0A0A0C] mt-0.5 block">0</strong></div>
-      <div class="kpi-card is-highlight"><span class="block text-[10.5px] font-bold text-neutral-500">Total Vendidos</span><strong id="kpiEstoqueVendidos" class="font-display font-black text-2xl text-[#E11D3A] mt-0.5 block">0</strong></div>
-    </div>
-    <div id="conteudoEstoqueDinamico"></div>
-  </section>
-
   <section id="view-correios" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4"><div id="correiosRoot"></div></section>
 
   <section id="view-disparador" class="tab-view hidden max-w-7xl w-full mx-auto px-3.5 sm:px-4 py-4">
@@ -331,12 +308,12 @@
   <script src="js/parser.js?v=13.0"></script>
   <script src="js/templates.js?v=13.0"></script>
   <script src="js/etiquetas.js?v=11.0"></script>
-  <script src="js/estoque.js?v=11.0"></script>
+  <script src="js/estoque.js?v=14.0"></script>
   <script src="js/correios.js?v=11.0"></script>
   <script src="js/pin_gate.js?v=12.0"></script>
   <script src="js/mapa.js?v=11.0"></script>
   <script src="js/rotas.js?v=13.0"></script>
-  <script src="js/app.js?v=13.0"></script>
-  <script src="js/loja_admin.js?v=11.0"></script>
+  <script src="js/app.js?v=14.0"></script>
+  <script src="js/loja_admin.js?v=14.0"></script>
 </body>
 </html>

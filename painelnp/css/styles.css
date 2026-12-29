@@ -259,7 +259,7 @@ body .tab-view p.text-xs.font-bold.text-neutral-500 { font-weight: 500; }
   .np-cor-detalhe { padding: 14px; }
 }
 @media (max-width: 767px) {
-  body > header nav { grid-template-columns: repeat(7, 1fr); }
+  body > header nav { grid-template-columns: repeat(6, 1fr); }
   .tab-btn { font-size: 9.5px; }
   .np-cor-linha { padding: 10px 8px 10px 12px; }
   .np-cor-copiar { min-width: 96px; }
@@ -302,3 +302,8 @@ body.mapa-cheio #modalDadosCliente, body.mapa-cheio #modalAjustarPino, body.mapa
 .np-confirma button { border: 0; border-radius: 999px; padding: 14px; font: 800 13px/1 var(--np-f); cursor: pointer; background: var(--p-chip); color: var(--np-preto); }
 .np-confirma button[data-r="1"] { background: var(--np-coral); color: #FFFFFF; }
 @media (max-width: 767px) { .np-mapa-estilos button { padding: 10px 11px; } }
+/* estoque na vitrine: toca no número e digita */
+.np-qtd { width: 100%; min-width: 0; height: 44px; text-align: center; border-width: 1.5px; border-style: solid; border-radius: 12px; font: 800 17px var(--np-mono); outline: none; -moz-appearance: textfield; }
+.np-qtd:focus { border-color: #0A0A0C; box-shadow: 0 0 0 2px rgba(10,10,12,.15); }
+.np-qtd::-webkit-inner-spin-button, .np-qtd::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.np-kpi3 .kpi-card { min-width: 0; padding-left: 10px; padding-right: 10px; }
