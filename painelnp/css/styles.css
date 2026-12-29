@@ -307,3 +307,13 @@ body.mapa-cheio #modalDadosCliente, body.mapa-cheio #modalAjustarPino, body.mapa
 .np-qtd:focus { border-color: #0A0A0C; box-shadow: 0 0 0 2px rgba(10,10,12,.15); }
 .np-qtd::-webkit-inner-spin-button, .np-qtd::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .np-kpi3 .kpi-card { min-width: 0; padding-left: 10px; padding-right: 10px; }
+
+/* disparador no celular: envia um por toque */
+@media (max-width: 767px) {
+  .np-prox:not(.hidden) { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 30; background: #FFFFFF; border: 1px solid var(--p-linha); border-radius: 22px; padding: 10px; box-shadow: 0 10px 30px -12px rgba(10,10,12,.3); text-align: center; }
+  #btnEnviarProximo { width: 100%; min-height: 54px; border-radius: 999px; background: var(--np-coral); color: #FFFFFF; font-size: 15px; font-weight: 900; text-transform: uppercase; }
+  #btnEnviarProximo:active { opacity: .85; }
+  #btnEnviarProximo:disabled { background: #EAEAEF; color: #0A0A0C; }
+  #infoEnviarProximo:not(:empty) { margin-top: 6px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  #btnRecomecarEnvio { margin-top: 2px; padding: 8px 12px; font-size: 11.5px; font-weight: 800; text-decoration: underline; color: var(--ink-muted); }
+}
