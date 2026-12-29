@@ -308,6 +308,40 @@ body.mapa-cheio #modalDadosCliente, body.mapa-cheio #modalAjustarPino, body.mapa
 .np-qtd::-webkit-inner-spin-button, .np-qtd::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .np-kpi3 .kpi-card { min-width: 0; padding-left: 10px; padding-right: 10px; }
 
+/* Log de salvamentos */
+.np-log-bt { border: 1px solid rgba(10,10,12,.18); border-radius: 999px; background: #FFFFFF; color: #0A0A0C; font-size: 10px; font-weight: 800; padding: 3px 9px; cursor: pointer; min-height: 0 !important; height: 18px; line-height: 16px; padding: 0 9px !important; }
+.np-log-bt.is-erro { border-color: #E11D3A; background: #E11D3A; color: #FFFFFF; }
+.np-log { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: flex-end; justify-content: center; background: rgba(10,10,12,.45); }
+.np-log > div { width: 100%; max-width: 460px; max-height: 80vh; display: flex; flex-direction: column; background: #FFFFFF; color: #0A0A0C; border-radius: 24px 24px 0 0; }
+.np-log header { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; }
+.np-log h3 { margin: 0; font-size: 17px; font-weight: 800; }
+.np-log header button { width: 36px; height: 36px; border: 0; border-radius: 999px; background: #F3F3F5; font-weight: 800; cursor: pointer; }
+.np-log ul { margin: 0; padding: 0 18px 18px; list-style: none; overflow-y: auto; }
+.np-log-linha { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(10,10,12,.08); }
+.np-log-linha > div { min-width: 0; }
+.np-log-linha strong { display: block; font-size: 12.5px; overflow-wrap: anywhere; }
+.np-log-linha small { display: block; font-size: 11px; color: #6B6B73; }
+.np-log-linha em { flex: none; font-style: normal; font-size: 10px; font-weight: 800; text-transform: uppercase; border-radius: 999px; padding: 4px 8px; background: #F3F3F5; }
+.np-log-linha.is-salvo em { background: #DCFCE7; color: #166534; }
+.np-log-linha.is-salvando em, .np-log-linha.is-fila em { background: #FEF3C7; color: #92400E; }
+.np-log-linha.is-erro em { background: #E11D3A; color: #FFFFFF; }
+.np-log-bts { display: flex; gap: 8px; margin-top: 8px; }
+.np-log-bts button { border: 1px solid rgba(10,10,12,.18); border-radius: 999px; background: #FFFFFF; font-size: 11px; font-weight: 800; padding: 7px 12px; cursor: pointer; }
+.np-log-vazio { font-size: 12px; color: #6B6B73; padding: 16px 0; text-align: center; }
+@media (min-width: 640px) { .np-log { align-items: center; } .np-log > div { border-radius: 24px; } }
+.np-andamento { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 8px; padding: 11px 14px; text-align: left; border: 1px solid rgba(10,10,12,.15); border-radius: 16px; background: #FFFFFF; color: #0A0A0C; box-shadow: 0 12px 30px -12px rgba(10,10,12,.35); cursor: pointer; }
+.np-andamento span { min-width: 0; }
+.np-andamento b { display: block; font-size: 12.5px; font-weight: 800; }
+.np-andamento small { display: block; font-size: 11px; color: #6B6B73; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.np-andamento i { flex: none; width: 16px; height: 16px; border-radius: 999px; }
+.np-andamento.is-indo i { border: 2.5px solid rgba(10,10,12,.15); border-top-color: #0A0A0C; animation: npGira .8s linear infinite; }
+.np-andamento.is-salvo i { background: #16A34A; }
+.np-andamento.is-espera i { background: #F59E0B; }
+.np-andamento.is-erro { border-color: #E11D3A; border-width: 2px; }
+.np-andamento.is-erro i { background: #E11D3A; }
+.np-andamento.is-erro small { white-space: normal; }
+@keyframes npGira { to { transform: rotate(360deg); } }
+
 /* disparador no celular: envia um por toque */
 @media (max-width: 767px) {
   .np-prox:not(.hidden) { position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 30; background: #FFFFFF; border: 1px solid var(--p-linha); border-radius: 22px; padding: 10px; box-shadow: 0 10px 30px -12px rgba(10,10,12,.3); text-align: center; }
