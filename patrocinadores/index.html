@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrocínio Shitbot Coral 2027 | Planos pra tua marca</title>
+<meta name="description" content="Bote sua marca na resenha. Plano mensal a partir de R$ 1.200, com vlog, stories e reels. Página feita em Recife.">
+<meta name="theme-color" content="#141414">
+<link rel="canonical" href="https://shitbotcoral.com.br/patrocinadores/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://shitbotcoral.com.br/patrocinadores/">
+<meta property="og:title" content="Bote sua marca na resenha">
+<meta property="og:description" content="Planos mensais de patrocínio do Shitbot Coral, a partir de R$ 1.200.">
+<meta property="og:image" content="https://shitbotcoral.com.br/patrocinadores/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fonts/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Titulo;src:url(fonts/titulo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cond;src:url(fonts/cond800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Regra da marca: entre preto e vermelho sempre tem branco. */
+:root{--preto:#141414;--verm:#ff1914;--branco:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:450 17px/1.55 Archivo,system-ui,sans-serif;color:var(--branco);background:var(--preto);overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--branco);outline-offset:3px;box-shadow:0 0 0 7px var(--preto)}
+section{padding:56px 20px;position:relative;scroll-margin-top:8px}
+.miolo{max-width:1040px;margin:0 auto}
+.estreito{max-width:720px}
+.claro{background:var(--branco) url(img/branco.webp);color:var(--preto)}
+.faixa{display:block;position:relative;z-index:2}
+
+h1,h2,h3{font-family:Titulo,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;text-wrap:balance}
+h1,h2{color:var(--branco);-webkit-text-stroke:.09em var(--preto);paint-order:stroke fill;text-shadow:.02em .03em 0 var(--preto),.035em .06em 0 var(--preto),.05em .09em 0 var(--preto),.08em .15em .12em rgba(0,0,0,.45);transform:rotate(-2deg)}
+h2{font-size:clamp(42px,11vw,76px);margin-bottom:28px}
+h3{font-size:34px}
+.sub{font:400 26px/1.1 Cond,sans-serif;text-transform:uppercase;margin:36px 0 12px}
+
+.etiqueta{display:inline-block;background:var(--branco);color:var(--preto);font:400 19px/1.1 Cond,sans-serif;text-transform:uppercase;letter-spacing:.02em;padding:7px 14px 6px;transform:rotate(-2deg);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.etiqueta.verm{background:var(--verm);color:var(--branco);border:3px solid var(--branco)}
+
+.botao{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:12px 24px;font:400 21px/1.1 Cond,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;text-align:center;border:3px solid var(--branco);box-shadow:4px 4px 0 rgba(0,0,0,.5);transition:transform .2s ease,box-shadow .2s ease}
+.botao.verm{background:var(--verm);color:var(--branco)}
+.botao.br{background:var(--branco);color:var(--preto)}
+.botao.pr{background:var(--preto);color:var(--branco);border-color:var(--preto)}
+@media(hover:hover){.botao:hover{transform:translateY(-2px);box-shadow:6px 7px 0 rgba(0,0,0,.45)}}
+
+/* capa */
+.capa{text-align:center;position:relative;overflow:hidden}
+.capa h1{margin:0 auto}
+.capa .lead{font:400 19px/1.3 Barlow,sans-serif;max-width:30ch;margin:4px auto 20px}
+.botoes{display:flex;flex-direction:column;gap:14px;max-width:360px;margin:0 auto}
+@media(min-width:640px){.botoes{flex-direction:row;max-width:none;justify-content:center}}
+
+/* numeros */
+.abre{font-size:19px;max-width:60ch;margin-bottom:12px}
+.quando{font:400 18px/1.3 Barlow,sans-serif;margin-bottom:8px}
+.numeros{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none}
+.numeros li{background:var(--preto);color:var(--branco);padding:16px 14px;font-size:14px;line-height:1.35}
+.numeros b{display:block;font:400 clamp(34px,9vw,48px)/1 Titulo,sans-serif;text-transform:uppercase;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.numeros .largo{grid-column:1/-1}
+@media(min-width:800px){.numeros{grid-template-columns:repeat(4,1fr)}.numeros .largo{grid-column:span 2}}
+
+/* entregas */
+.entregas{display:grid;gap:26px}
+.entregas article{border-top:3px solid var(--branco);padding-top:16px}
+.entregas .etiqueta{margin-bottom:10px}
+@media(min-width:760px){.entregas{grid-template-columns:1fr 1fr 1fr}}
+
+/* planos */
+.planos{display:grid;gap:34px;margin-top:34px}
+.plano{background:var(--branco) url(img/branco.webp);color:var(--preto);padding:10px;position:relative;display:flex;flex-direction:column;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .25s ease}
+.plano::before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:36px;background:url(img/fita.webp) center/100% 100%;transform:translateX(-50%) rotate(-3deg)}
+.plano header{background:var(--preto);color:var(--branco);padding:28px 18px 18px}
+.plano.master header{background:var(--verm)}
+.plano header p{font:400 18px/1.3 Barlow,sans-serif;margin-top:6px}
+.preco{font:400 54px/1 Titulo,sans-serif;white-space:nowrap;padding:20px 8px 2px;font-variant-numeric:tabular-nums}
+.preco small{font:400 17px Cond,sans-serif;text-transform:uppercase}
+.lista{list-style:none;padding:8px 10px}
+.lista li{padding:10px 0 10px 26px;border-bottom:1px solid rgba(20,20,20,.16);position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:16px;width:14px;height:9px;background:var(--verm);transform:skewX(-18deg)}
+.lista li:last-child{border:0}
+.vaga{padding:4px 10px 16px;font:400 19px Cond,sans-serif;text-transform:uppercase;margin-top:auto}
+@media(hover:hover){.plano:hover{transform:translateY(-4px)}}
+@media(min-width:900px){.planos{grid-template-columns:1.12fr 1fr 1fr;align-items:stretch;gap:22px}}
+.todos{margin-top:40px;max-width:720px}
+.todos ul,.regras{list-style:none}
+.todos li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+
+/* teste */
+.teste h3{margin-bottom:12px}
+.avulso{list-style:none;margin:22px 0;border-top:3px solid var(--preto)}
+.avulso li{padding:14px 0;border-bottom:1px solid rgba(20,20,20,.25)}
+.avulso b{display:block;font:400 24px/1.2 Cond,sans-serif;text-transform:uppercase}
+.teste .nota{margin-bottom:12px}
+
+/* calendario */
+.jogos{list-style:none;display:grid;gap:10px}
+.jogos li{display:grid;grid-template-columns:82px 1fr;gap:14px;align-items:center;background:var(--branco);color:var(--preto);padding:8px}
+.jogos time{background:var(--preto);color:var(--branco);text-align:center;font:400 27px/1 Titulo,sans-serif;padding:11px 4px;font-variant-numeric:tabular-nums}
+.jogos time span{display:block;font:400 17px/1 Cond,sans-serif;margin-top:4px}
+.jogos b{display:block;font:400 22px/1.1 Cond,sans-serif;text-transform:uppercase}
+.jogos em{font-style:normal;font-size:14px}
+.jogos .classico time{background:var(--verm)}
+.jogos i{font:400 14px Cond,sans-serif;font-style:normal;text-transform:uppercase;border:2px solid var(--preto);padding:0 6px;margin-left:6px;white-space:nowrap}
+@media(min-width:760px){.jogos{grid-template-columns:1fr 1fr}}
+.depois{margin-top:22px}
+.aviso{font-size:14px;margin-top:6px}
+.entra{margin-top:22px;font:400 21px/1.35 Barlow,sans-serif}
+
+/* passos */
+.passos{list-style:none;counter-reset:p}
+.passos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(20,20,20,.2)}
+.passos li::before{content:counter(p);font:400 34px/52px Titulo,sans-serif;text-align:center;background:var(--verm);color:var(--branco);transform:rotate(-4deg)}
+
+@media(min-width:800px){.regras{columns:2;column-gap:44px}}
+.regras li{break-inside:avoid;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.regras b{display:block;font:400 22px/1.2 Cond,sans-serif;text-transform:uppercase}
+
+details{border-bottom:2px solid var(--preto)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:58px;padding:12px 0;font:400 22px/1.2 Cond,sans-serif;text-transform:uppercase}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 34px/1 Titulo,sans-serif}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 16px}
+
+.fim{text-align:center;padding:88px 20px}
+.fim p{max-width:36ch;margin:0 auto 26px;font:400 22px/1.35 Barlow,sans-serif}
+.contato{margin-top:26px;font-size:16px}
+.contato a{display:inline-block;padding:10px 4px}
+footer{text-align:center;padding:34px 20px 110px;font-size:14px;line-height:1.7}
+footer .caveira{width:52px;margin:0 auto 12px}
+footer a{display:inline-block;padding:8px 4px}
+
+/* barra fixa no celular */
+.barra{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9;transform:translateY(160%);visibility:hidden;transition:transform .3s ease,visibility .3s}
+.barra .botao{width:100%}
+.barra.on{transform:none;visibility:visible}
+@media(min-width:900px){.barra{display:none}footer{padding-bottom:40px}}
+
+/* entrada em cascata, roda uma vez, sem empurrar nada */
+.js .sobe{opacity:0;translate:0 18px;transition:opacity .5s ease,translate .5s ease,transform .25s ease}
+.js .sobe.vi{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.js .sobe{opacity:1;translate:none}}
+/* ===== v2: identidade v6, camadas e movimento ===== */
+body{background:#101011}
+section{padding-top:76px;padding-bottom:76px}
+section:not(.claro):not(.capa){background:radial-gradient(120% 60% at 85% 100%,rgba(255,25,20,.2),transparent 60%),radial-gradient(90% 50% at 0 0,rgba(255,255,255,.06),transparent 60%),#101011}
+.faixa{height:74px;margin:-37px 0;background:url(img/rasgo.webp) center/max(100%,1000px) 100% no-repeat;pointer-events:none}
+.progresso{position:fixed;left:0;top:0;height:7px;width:100%;background:var(--verm);border-block:2px solid var(--branco);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+
+.capa{padding:0 20px 64px;min-height:max(620px,100svh);display:flex;flex-direction:column;isolation:isolate;background:#101011}
+.capa{--y:0px;--mx:0px}
+.cena{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.c-arruda{position:absolute;width:max(100%,620px);max-width:none;left:50%;top:4%;translate:-50% 0;transform:translate3d(calc(var(--mx)*.4),calc(var(--y)*.45),0);animation:zoom 14s ease-out both}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(16,16,17,.85) 70%,#101011 88%)}
+.brasas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.c-torcedor{position:absolute;z-index:0;pointer-events:none;height:380px;width:auto;max-width:none;left:50%;top:84px;translate:-50% 0;transform:translate3d(var(--mx),calc(var(--y)*.2),0);animation:sobe 1s .15s cubic-bezier(.2,.8,.2,1) both;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
+.capa .nome{width:min(230px,58%);margin:14px auto 0;animation:cai .7s ease both}
+.capa-texto{margin-top:auto;padding-top:336px;position:relative;z-index:1}
+.manchete{position:relative;padding:22px 0 18px}
+.manchete::before{content:"";position:absolute;left:50%;top:50%;width:max(115vw,620px);height:100%;translate:-50% -50%;rotate:-5deg;background:url(img/rasgo.webp) center/100% 100%;animation:risca .7s .45s cubic-bezier(.2,.8,.2,1) both}
+.capa .manchete h1{position:relative;font-size:clamp(46px,13.4vw,104px);max-width:none}
+.manchete h1 span{display:block;animation:pancada .5s .8s cubic-bezier(.2,1.4,.4,1) both}
+.manchete h1 span+span{animation-delay:.98s}
+.capa .botoes{gap:10px}
+.capa .lead{font-size:18px;margin-bottom:16px;animation:cai .6s 1.15s ease both}
+.capa .botoes{animation:cai .6s 1.3s ease both}
+@media(min-width:900px){
+  .capa{padding-inline:max(32px,calc(50% - 600px));min-height:max(660px,100svh)}
+  .cena::after{background:linear-gradient(90deg,#101011 22%,rgba(16,16,17,.5) 55%,transparent),linear-gradient(transparent 70%,#101011)}
+  .c-arruda{width:78%;left:auto;right:0;translate:0 0;top:0}
+  .c-torcedor{z-index:2;height:min(90%,62vw);left:auto;right:1%;translate:0 0;top:auto;bottom:0}
+  .capa .nome{margin:28px 0 0;width:250px}
+  .capa-texto{margin:auto 0;padding-top:20px;width:min(640px,56%);text-align:left}
+  .manchete::before{width:135vw;left:-25vw;translate:0 -50%}
+  .capa .manchete h1{font-size:clamp(60px,6.6vw,100px)}
+  .capa .lead{margin-inline:0}
+  .capa .botoes{justify-content:flex-start;margin:0}
+}
+@keyframes zoom{from{scale:1.16;opacity:0}20%{opacity:1}to{scale:1}}
+@keyframes sobe{from{opacity:0;margin-top:90px}to{opacity:1;margin-top:0}}
+@keyframes cai{from{opacity:0;translate:0 -14px}}
+@keyframes risca{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes pancada{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+
+.js h2.sobe{rotate:-4deg;translate:-40px 0}
+.js h2.sobe.vi{rotate:0deg}
+
+.vitrine{margin-top:48px}
+.vitrine .sub{margin-top:0}
+.exemplos{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;justify-items:center}
+.exemplos figure{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.exemplos .ex-vlog{grid-column:1/-1}
+.exemplos figcaption{font:400 19px/1 Cond,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.tela{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:4px solid var(--branco);border-radius:14px;background:#101011 url(img/arruda.webp) center 30%/cover;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.tela img{position:absolute;height:94%;width:auto;max-width:none;left:6%;top:3%}
+.tela .etiqueta{position:absolute;right:6%;top:40%;font:400 clamp(24px,6vw,44px)/1 Titulo,sans-serif;padding:12px 16px}
+.tempo{position:absolute;left:12px;right:12px;bottom:12px;height:6px;background:rgba(255,255,255,.4)}
+.tempo i,.barras i{display:block;height:100%;background:var(--branco);transform-origin:left;animation:enche 4.5s linear infinite}
+@keyframes enche{from{transform:scaleX(0)}}
+.fone{position:relative;width:min(176px,100%);aspect-ratio:176/308;border:4px solid var(--branco);border-radius:20px;background:#101011 url(img/arruda.webp) 62% 30%/auto 100%;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.fone img{position:absolute;bottom:15%;left:50%;translate:-50% 0;height:80%;width:auto;max-width:none}
+.fone::after{content:"";position:absolute;left:0;right:0;bottom:0;height:25%;background:linear-gradient(transparent,#101011 40%)}
+.barras{position:absolute;left:10px;right:10px;top:10px;height:4px;background:rgba(255,255,255,.35);z-index:1}
+.link{position:absolute;z-index:1;left:50%;bottom:12px;translate:-50% 0;background:var(--branco);color:var(--preto);border-radius:30px;padding:6px 16px;font:400 18px Cond,sans-serif;text-transform:uppercase;white-space:nowrap;animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{scale:1.08}}
+.play{position:absolute;z-index:1;right:14px;bottom:12px;border:14px solid transparent;border-left:22px solid var(--branco);border-right:0;filter:drop-shadow(0 3px 8px #000)}
+.vitrine .aviso{text-align:center;margin-top:18px}
+@media(min-width:760px){.exemplos{grid-template-columns:minmax(0,1fr) 176px 176px;gap:24px;align-items:end}.exemplos .ex-vlog{grid-column:auto}}
+
+.atalhos{display:flex;gap:8px;margin:22px 0 14px}
+.atalhos button{flex:1;min-height:48px;cursor:pointer;background:transparent;color:var(--branco);border:2px solid var(--branco);font:400 18px/1.1 Cond,sans-serif;text-transform:uppercase;padding:6px 4px;transition:background .25s,color .25s}
+.atalhos button[aria-pressed=true]{background:var(--branco);color:var(--preto)}
+.atalhos b{display:block;font:400 22px/1.1 Titulo,sans-serif}
+@media(max-width:899px){
+  .planos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:18px 20px 30px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .planos::-webkit-scrollbar{display:none}
+  .plano{flex:0 0 min(86%,420px);scroll-snap-align:center}
+  .js .plano.sobe{opacity:1;translate:0 0}
+}
+@media(min-width:900px){.atalhos{display:none}}
+
+.jogos li{position:relative;transition:transform .25s ease}
+.jogos li.passou{opacity:.45}
+.jogos li.proximo{outline:4px solid var(--verm);box-shadow:0 0 0 7px var(--branco)}
+.jogos li.proximo::after{content:"Próximo jogo";position:absolute;right:8px;top:-11px;background:var(--preto);color:var(--branco);border:2px solid var(--branco);font:400 14px/1 Cond,sans-serif;text-transform:uppercase;padding:4px 8px}
+@media(min-width:760px){.jogos{gap:18px}}
+
+.fim{overflow:hidden}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
+.capa .botoes,.capa-texto .botoes{margin-top:18px}
+</style>
+</head>
+<body>
+
+<div class="progresso" aria-hidden="true"></div>
+<main>
+<section class="capa" id="capa">
+  <div class="cena" aria-hidden="true">
+    <img class="c-arruda" src="img/arruda.webp" width="1080" height="1120" alt="">
+    <canvas class="brasas"></canvas>
+  </div>
+  <img class="c-torcedor" src="img/torcedor.webp" width="760" height="1116" alt="" fetchpriority="high">
+  <img class="nome" src="img/nome.webp" width="900" height="379" alt="Shitbot Coral">
+  <div class="capa-texto">
+    <div class="manchete"><h1><span>Bote sua marca</span> <span>na resenha</span></h1></div>
+    <div class="botoes">
+    <a class="botao br" href="#planos">Ver os planos do mês</a>
+    <a class="botao verm" data-wa="geral" href="https://wa.me/5581994465372?text=Oi%21%20Vi%20a%20p%C3%A1gina%20de%20patroc%C3%ADnio%20do%20Shitbot%20Coral%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a>
+  </div>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section class="claro">
+  <div class="miolo">
+    <h2 class="sobe">A galera que vai ver tua marca</h2>
+    <p class="abre">Resenha do Santa Cruz feita no Recife por Gabriel, com cachaça e arriação. O forte é o vlog de jogo. E em 2027 o Santa joga a Série B, junto com Sport e Náutico.</p>
+    <p class="quando">Números dos painéis em 21/12/2026.</p>
+    <h3 class="sub">Instagram</h3>
+    <ul class="numeros">
+      <li class="sobe"><b>67,7 mil</b>seguidores</li>
+      <li class="sobe"><b>1,36 mi</b>de views em 30 dias</li>
+      <li class="sobe largo"><b>12,7 mi</b>de views em 90 dias, contando um viral de 2 milhões</li>
+      <li class="sobe"><b>2,38 mi</b>de contas alcançadas em 90 dias</li>
+      <li class="sobe"><b>82%</b>homens</li>
+      <li class="sobe"><b>63%</b>de 25 a 44 anos</li>
+      <li class="sobe"><b>62%</b>na Grande Recife (cerca de), sendo 33% na cidade do Recife</li>
+    </ul>
+    <h3 class="sub">YouTube</h3>
+    <ul class="numeros">
+      <li class="sobe"><b>18,4 mil</b>inscritos</li>
+      <li class="sobe"><b>531 mil</b>views em 2026</li>
+      <li class="sobe largo"><b>7 a 14 min</b>de tempo médio assistido nos vlogs</li>
+    </ul>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section>
+  <div class="miolo">
+    <h2 class="sobe">O que tua marca leva</h2>
+    <div class="entregas">
+      <article><h3 class="etiqueta">Cobertura</h3><p>Um jogo que vira 1 vlog no YouTube, com os stories e reels do plano. Se a gente não viajar, cobre do bar ou do estúdio. Sem jogo, vale um especial: contratações, Carnaval, evento do clube.</p></article>
+      <article><h3 class="etiqueta">Stories</h3><p>Master e Camisa 10: 2 por jogo, 1 antes e 1 depois. Torcedor: 1 por jogo, antes ou depois. Em todo jogo, pelo menos 1 leva teu link.</p></article>
+      <article><h3 class="etiqueta">Reel com a marca</h3><p>Vídeo curto no Instagram com tua logo na tela.</p></article>
+      <article><h3 class="etiqueta">Reel que cita a marca</h3><p>Tua logo e a gente falando da marca. Esse reel é só teu.</p></article>
+      <article><h3 class="etiqueta">Tela de 30s no vlog</h3><p>Tua logo e teu QR code ficam 30 segundos na tela enquanto a gente fala da marca.</p></article>
+      <article><h3 class="etiqueta">Tela de 15s no vlog</h3><p>Tua logo e teu QR code ficam 15 segundos na tela, sem fala.</p></article>
+    </div>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section id="planos">
+  <div class="miolo">
+    <h2 class="sobe">Planos do mês</h2>
+    <p>Todo plano tem 4 coberturas em até 30 dias, com preço fixo.</p>
+    <div class="atalhos" role="group" aria-label="Ir pro plano">
+      <button type="button" aria-pressed="true">Master<b>R$ 6.000</b></button>
+      <button type="button" aria-pressed="false">Camisa 10<b>R$ 2.800</b></button>
+      <button type="button" aria-pressed="false">Torcedor<b>R$ 1.200</b></button>
+    </div>
+    <div class="planos">
+      <article class="plano master sobe">
+        <header><h3>Master</h3><p>A marca principal do mês.</p></header>
+        <p class="preco">R$ 6.000 <small>por mês</small></p>
+        <ul class="lista">
+          <li>4 vlogs</li>
+          <li>2 telas de 30s citando a marca em cada vlog</li>
+          <li>8 stories (2 por jogo)</li>
+          <li>8 reels com a marca, sendo 2 que citam a marca</li>
+          <li>Exclusividade no teu ramo</li>
+        </ul>
+        <p class="vaga">Só existe 1 Master por mês.</p>
+        <a class="botao verm" data-wa="master" href="https://wa.me/5581994465372?text=Oi%21%20Quero%20o%20plano%20mensal%20Master%20do%20Shitbot%20Coral.%20Minha%20marca%20%C3%A9%3A%20">Quero o Master</a>
+      </article>
+      <article class="plano sobe">
+        <header><h3>Camisa 10</h3><p>Pra marca que quer ser falada.</p></header>
+        <p class="preco">R$ 2.800 <small>por mês</small></p>
+        <ul class="lista">
+          <li>4 vlogs</li>
+          <li>1 tela de 30s citando a marca em cada vlog</li>
+          <li>8 stories (2 por jogo)</li>
+          <li>4 reels com a marca, sendo 1 que cita a marca</li>
+        </ul>
+        <p class="vaga">Vagas limitadas.</p>
+        <a class="botao pr" data-wa="camisa10" href="https://wa.me/5581994465372?text=Oi%21%20Quero%20o%20plano%20mensal%20Camisa%2010%20do%20Shitbot%20Coral.%20Minha%20marca%20%C3%A9%3A%20">Quero o Camisa 10</a>
+      </article>
+      <article class="plano sobe">
+        <header><h3>Torcedor</h3><p>Pra marca que quer aparecer.</p></header>
+        <p class="preco">R$ 1.200 <small>por mês</small></p>
+        <ul class="lista">
+          <li>4 vlogs</li>
+          <li>1 tela de 15s em cada vlog, sem fala</li>
+          <li>4 stories (1 por jogo)</li>
+          <li>2 reels com a marca</li>
+        </ul>
+        <p class="vaga">Vagas limitadas.</p>
+        <a class="botao pr" data-wa="torcedor" href="https://wa.me/5581994465372?text=Oi%21%20Quero%20o%20plano%20mensal%20Torcedor%20do%20Shitbot%20Coral.%20Minha%20marca%20%C3%A9%3A%20">Quero o Torcedor</a>
+      </article>
+    </div>
+    <div class="todos">
+      <h3 class="sub">Em todos os planos</h3>
+      <ul>
+        <li>Teu link na descrição e no comentário fixado do vlog</li>
+        <li>Teu link no link da bio do Instagram enquanto o plano estiver ativo</li>
+        <li>No fim do mês, os links do que saiu e os prints dos números</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section class="claro teste">
+  <div class="miolo estreito">
+    <h3>Quer testar antes?</h3>
+    <p>Compra 1 jogo avulso. Também serve pra quem já é do mensal e quer um jogo a mais.</p>
+    <ul class="avulso">
+      <li><b>Master, R$ 1.900</b>2 telas de 30s citando a marca, 2 stories, 2 reels sem fala e exclusividade naquele jogo</li>
+      <li><b>Camisa 10, R$ 900</b>1 tela de 30s citando a marca, 2 stories e 1 reel sem fala</li>
+      <li><b>Torcedor, R$ 350</b>1 tela de 15s sem fala e 1 story</li>
+    </ul>
+    <p class="nota"><strong>O teste vira o mês:</strong> fecha o mensal do mesmo plano em até 7 dias depois do vlog e paga só a diferença. O jogo do teste conta como a 1ª das 4 coberturas. Vale se ainda houver vaga.</p>
+    <p class="nota">Com o mês lotado naquele plano, não tem jogo avulso.</p>
+    <a class="botao pr" data-wa="teste" href="https://wa.me/5581994465372?text=Oi%21%20Quero%20testar%201%20jogo%20no%20Shitbot%20Coral%20antes%20de%20fechar%20o%20m%C3%AAs.%20Minha%20marca%20%C3%A9%3A%20">Quero testar 1 jogo</a>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section>
+  <div class="miolo">
+    <h2 class="sobe">Calendário</h2>
+    <h3 class="sub">Pernambucano 2027, 1ª fase (horário do Recife)</h3>
+    <ul class="jogos">
+      <li><time datetime="2027-01-06T20:30-03:00">06/01<span>20h30</span></time><div><b>Central x Santa Cruz</b><em>Lacerdão (Caruaru)</em></div></li>
+      <li><time datetime="2027-01-09T16:30-03:00">09/01<span>16h30</span></time><div><b>Santa Cruz x Maguary</b><em>Arruda</em></div></li>
+      <li><time datetime="2027-01-13T19:30-03:00">13/01<span>19h30</span></time><div><b>Vitória-PE x Santa Cruz</b><em>Lacerdão (Caruaru)</em></div></li>
+      <li class="classico"><time datetime="2027-01-16T16:30-03:00">16/01<span>16h30</span></time><div><b>Santa Cruz x Sport</b><em>Arruda</em> <i>Clássico</i></div></li>
+      <li><time datetime="2027-01-20T21:30-03:00">20/01<span>21h30</span></time><div><b>Santa Cruz x Íbis</b><em>Arruda</em></div></li>
+      <li class="classico"><time datetime="2027-01-23T16:30-03:00">23/01<span>16h30</span></time><div><b>Náutico x Santa Cruz</b><em>Aflitos</em> <i>Clássico</i></div></li>
+      <li><time datetime="2027-01-31T18:00-03:00">31/01<span>18h</span></time><div><b>Santa Cruz x Retrô</b><em>Arruda</em></div></li>
+      <li><time datetime="2027-02-14T18:00-03:00">14/02<span>18h</span></time><div><b>Santa Cruz x Decisão</b><em>Arruda</em></div></li>
+    </ul>
+    <p class="depois">Se o Santa passar, tem mata-mata de 17/02 a 13/03. A Série B vai de 20/03 a 27/11.</p>
+    <p class="aviso">Datas e horários podem mudar conforme a tabela oficial.</p>
+    <p class="entra">Fechou, pagou e mandou o material? Tua marca entra na primeira cobertura a partir de 3 dias depois.</p>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section class="claro">
+  <div class="miolo estreito">
+    <h2 class="sobe">Como contratar</h2>
+    <ol class="passos">
+      <li>Escolhe o plano e chama no WhatsApp.</li>
+      <li>A gente confirma vaga e datas e manda o termo pra assinar.</li>
+      <li>Paga por Pix ou cartão.</li>
+      <li>Manda a logo, o link do QR code e o que quer que a gente fale, até 3 dias antes da primeira cobertura.</li>
+      <li>Aprova a tela e a fala. Pronto, é ver no ar.</li>
+    </ol>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section>
+  <div class="miolo">
+    <h2 class="sobe">Regras do jogo</h2>
+    <ul class="regras">
+      <li><b>Pagamento</b>O mês é pago antes de começar. No avulso, metade pra reservar e metade antes de o vlog ir ao ar.</li>
+      <li><b>Prazo</b>O vlog costuma sair 2 dias depois do jogo, no máximo em 5. Os reels saem em até 7 dias depois do jogo.</li>
+      <li><b>Aprovação</b>Tu aprova a tela e o texto da fala antes da estreia, com 1 ajuste incluído. O resto do vlog é livre. Tu tem 24 horas pra responder. Sem resposta, vale como aprovado.</li>
+      <li><b>Jogo adiado</b>A cobertura passa pra nova data, pro jogo seguinte ou pra um especial.</li>
+      <li><b>Se a gente falhar</b>Repomos em até 30 dias. Se não der, devolvemos o dinheiro daquela parte.</li>
+      <li><b>Jogo a mais</b>O mensal cobre 4. Passou disso, é vendido como avulso, e quem já é do mensal tem preferência.</li>
+      <li><b>Reels divididos</b>Reel que cita a marca é só dela. Reel que só mostra a logo pode ter até 2 marcas, nunca concorrentes.</li>
+      <li><b>Concorrente</b>O Master tem exclusividade no ramo. Nos outros planos pode ter outra marca do mesmo ramo no mês, mas não na mesma tela nem no mesmo reel. A exclusividade não vale pra marcas que já estejam ativas ou que sejam nossas (listadas no termo), nem pra patrocinador do clube, placa de estádio, uniforme, produto de torcedor ou marca de convidado que apareça sem pagar.</li>
+      <li><b>Cancelamento</b>Até 7 dias antes da primeira cobertura, devolve tudo. Depois disso, o que já foi feito é cobrado e metade do que falta é devolvida. No avulso, quem cancela depois desse prazo perde a metade da reserva.</li>
+      <li><b>Renovação</b>Não renova sozinho. Quem está no mês tem preferência pra continuar.</li>
+      <li><b>Permuta</b>Até 30% do valor, só com produto físico que dê pra mostrar no conteúdo.</li>
+      <li><b>Anúncio</b>Pode repostar à vontade. Impulsionar com dinheiro ou usar em campanha é combinado à parte.</li>
+      <li><b>Transparência</b>Todo conteúdo pago sai identificado como publicidade.</li>
+      <li><b>Bebida</b>Só pra maiores de 18, com aviso de consumo responsável.</li>
+      <li><b>Casa de aposta</b>Só com autorização do Ministério da Fazenda e com os avisos que a lei exige.</li>
+    </ul>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section class="claro">
+  <div class="miolo estreito">
+    <h2 class="sobe">Perguntas frequentes</h2>
+    <details><summary>E se o Santa estiver perdendo?</summary><p>A resenha sai do mesmo jeito, com tudo que tá no plano.</p></details>
+    <details><summary>Vocês vão em jogo fora?</summary><p>Nem sempre. Quando não dá, a cobertura sai de um bar ou do estúdio.</p></details>
+    <details><summary>Clássico é mais caro?</summary><p>Não. O preço é o mesmo com ou sem clássico.</p></details>
+    <details><summary>Tem fidelidade?</summary><p>Não. Acabou o mês, tu só continua se quiser.</p></details>
+    <details><summary>Meu concorrente pode aparecer junto?</summary><p>No Master, não. Nos outros pode aparecer no mesmo mês, mas nunca na mesma tela ou reel.</p></details>
+    <details><summary>Vocês garantem quantas pessoas vão ver?</summary><p>Não. A gente garante o que foi combinado. Os números daqui são de 21/12/2026.</p></details>
+    <details><summary>Vocês são do Santa Cruz?</summary><p>Não. A página é independente e não fala pelo clube.</p></details>
+    <details><summary>Emite nota fiscal?</summary><p>Sim, pela SHITBOT LTDA.</p></details>
+  </div>
+</section>
+<span class="faixa" aria-hidden="true"></span>
+
+<section class="fim" id="fim">
+  <h2 class="sobe">Bora fechar o mês?</h2>
+  <p>Chama no WhatsApp e diz qual plano tu quer.</p>
+  <a class="botao verm" data-wa="geral" href="https://wa.me/5581994465372?text=Oi%21%20Vi%20a%20p%C3%A1gina%20de%20patroc%C3%ADnio%20do%20Shitbot%20Coral%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a>
+  <div class="contato">
+    <a href="https://wa.me/5581994465372">WhatsApp: (81) 99446-5372</a> ·
+    <a href="mailto:shitbotcoral@gmail.com">E-mail: shitbotcoral@gmail.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img class="caveira" src="img/caveira.webp" width="151" height="200" alt="" loading="lazy">
+  SHITBOT LTDA, Recife, Pernambuco<br>
+  <a href="https://www.instagram.com/shitbotcoral">Instagram</a> ·
+  <a href="https://www.youtube.com/@shitbotcoral">YouTube</a> ·
+  <a href="https://x.com/shitbotcoral">X</a> · @shitbotcoral<br>
+  Página independente, sem vínculo oficial com o Santa Cruz Futebol Clube.
+</footer>
+
+<div class="barra" id="barra">
+  <a class="botao verm" data-wa="geral" href="https://wa.me/5581994465372?text=Oi%21%20Vi%20a%20p%C3%A1gina%20de%20patroc%C3%ADnio%20do%20Shitbot%20Coral%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a>
+</div>
+
+<script>
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  var sobe = new IntersectionObserver(function (es) {
+    var n = 0;
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (n++ * 70) + "ms";
+      e.target.classList.add("vi");
+      sobe.unobserve(e.target);
+      setTimeout(function () { e.target.style.transitionDelay = ""; }, 1000);
+    });
+  });
+  document.querySelectorAll(".sobe").forEach(function (el) { sobe.observe(el); });
+
+  // barra do WhatsApp: some na capa, nos planos e no fechamento, que já têm botão
+  var perto = new Set();
+  var barra = document.getElementById("barra");
+  var obs = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.isIntersecting ? perto.add(e.target) : perto.delete(e.target); });
+    barra.classList.toggle("on", !perto.size);
+  });
+  document.querySelectorAll("#capa, .plano .botao, .teste .botao, #fim").forEach(function (el) { obs.observe(el); });
+}
+// movimento: nada aqui empurra o conteúdo
+(function () {
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var capa = document.getElementById("capa"), cena = capa, prog = document.querySelector(".progresso"), pedindo = false;
+  function rolou() {
+    pedindo = false;
+    var total = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = "scaleX(" + Math.min(1, scrollY / total) + ")";
+    if (!calmo && scrollY < capa.offsetHeight) cena.style.setProperty("--y", scrollY + "px");
+  }
+  addEventListener("scroll", function () { if (!pedindo) { pedindo = true; requestAnimationFrame(rolou); } }, { passive: true });
+  if (!calmo && matchMedia("(pointer: fine)").matches) capa.addEventListener("pointermove", function (e) {
+    cena.style.setProperty("--mx", ((e.clientX / innerWidth - .5) * -22) + "px");
+  });
+
+  // atalhos de preço <-> cartões no celular
+  var trilho = document.querySelector(".planos"), cartoes = trilho.querySelectorAll(".plano"), atalhos = document.querySelectorAll(".atalhos button");
+  atalhos.forEach(function (b, k) {
+    b.addEventListener("click", function () {
+      var c = cartoes[k];
+      trilho.scrollTo({ left: c.offsetLeft - cartoes[0].offsetLeft, behavior: calmo ? "auto" : "smooth" });
+    });
+  });
+  trilho.addEventListener("scroll", function () {
+    var meio = trilho.getBoundingClientRect().left + trilho.clientWidth / 2, melhor = 0, dist = 1e9;
+    cartoes.forEach(function (c, k) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - meio); if (d < dist) { dist = d; melhor = k; } });
+    atalhos.forEach(function (b, k) { b.setAttribute("aria-pressed", k === melhor); });
+  }, { passive: true });
+
+  // próximo jogo (considera 2h de partida)
+  var achou = false;
+  document.querySelectorAll(".jogos li").forEach(function (li) {
+    var t = new Date(li.querySelector("time").dateTime).getTime() + 72e5;
+    if (t < Date.now()) li.classList.add("passou"); else if (!achou) { li.classList.add("proximo"); achou = true; }
+  });
+
+  // brasas subindo na capa
+  var cv = document.querySelector(".brasas"), c = cv.getContext("2d"), ps = [], naTela = true, rodando = false;
+  function mede() { cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+  function quadro() {
+    if (!naTela || document.hidden) { rodando = false; return; }
+    c.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(function (p) {
+      p.y -= p.v; p.x += Math.sin((p.y + p.f) / 40) * .4;
+      if (p.y < 0) { p.y = cv.height; p.x = Math.random() * cv.width; }
+      c.globalAlpha = Math.min(1, p.y / cv.height) * .8; c.fillStyle = p.c;
+      c.fillRect(p.x, p.y, p.t, p.t);
+    });
+    requestAnimationFrame(quadro);
+  }
+  function liga() { if (!rodando && !calmo) { rodando = true; requestAnimationFrame(quadro); } }
+  mede(); addEventListener("resize", mede);
+  for (var n = 0; n < 45; n++) ps.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, v: .3 + Math.random() * .9, t: 1 + Math.random() * 2.5, f: Math.random() * 999, c: n % 3 ? "#ff1914" : "#fff" });
+  document.addEventListener("visibilitychange", liga);
+
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; if (naTela) liga(); }).observe(capa);
+
+  // números contam uma vez; o texto final é o original
+  if (!calmo) {
+    var conta = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        conta.unobserve(e.target);
+        var el = e.target, fim = el.textContent, m = fim.match(/^([\d.,]+)(.*)$/);
+        if (!m || / a /.test(fim)) return;
+        var alvo = parseFloat(m[1].replace(",", ".")), casas = (m[1].split(",")[1] || "").length, t0 = performance.now();
+        (function passo(t) {
+          var k = Math.min(1, (t - t0) / 900);
+          el.textContent = k < 1 ? (alvo * (1 - Math.pow(1 - k, 3))).toFixed(casas).replace(".", ",") + m[2] : fim;
+          if (k < 1) requestAnimationFrame(passo);
+        })(t0);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll(".numeros b").forEach(function (b) { conta.observe(b); });
+  }
+})();
+</script>
+</body>
+</html>
