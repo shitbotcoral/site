@@ -28,7 +28,7 @@
 :root{--preto:#141414;--verm:#ff1914;--branco:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:450 17px/1.55 Archivo,system-ui,sans-serif;color:var(--branco);background:var(--preto) url(img/preto.webp);overflow-x:hidden}
+body{font:450 17px/1.55 Archivo,system-ui,sans-serif;color:var(--branco);background:var(--preto);overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--branco);outline-offset:3px;box-shadow:0 0 0 7px var(--preto)}
@@ -36,7 +36,7 @@ section{padding:56px 20px;position:relative;scroll-margin-top:8px}
 .miolo{max-width:1040px;margin:0 auto}
 .estreito{max-width:720px}
 .claro{background:var(--branco) url(img/branco.webp);color:var(--preto)}
-.faixa{display:block;height:22px;background:url(img/faixa.webp) center/auto 100%;position:relative;z-index:2;margin:-11px 0}
+.faixa{display:block;position:relative;z-index:2}
 
 h1,h2,h3{font-family:Titulo,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;text-wrap:balance}
 h1,h2{color:var(--branco);-webkit-text-stroke:.09em var(--preto);paint-order:stroke fill;text-shadow:.02em .03em 0 var(--preto),.035em .06em 0 var(--preto),.05em .09em 0 var(--preto),.08em .15em .12em rgba(0,0,0,.45);transform:rotate(-2deg)}
@@ -54,13 +54,9 @@ h3{font-size:34px}
 @media(hover:hover){.botao:hover{transform:translateY(-2px);box-shadow:6px 7px 0 rgba(0,0,0,.45)}}
 
 /* capa */
-.capa{padding:16px 20px 56px;text-align:center;overflow:hidden}
-.capa .nome{width:min(380px,66%);margin:0 auto}
-.capa h1{font-size:clamp(50px,13.5vw,100px);max-width:11em;margin:0 auto}
-.palco{position:relative;padding:30px 0 26px}
-.palco::before{content:"";position:absolute;left:50%;top:50%;width:max(130vw,900px);height:min(100%,260px);transform:translate(-50%,-50%) rotate(-5deg);background:url(img/bandeira.webp) center/100% 100% no-repeat}
-.palco h1{position:relative}
-.capa .lead{font:400 22px/1.3 Barlow,sans-serif;max-width:30ch;margin:4px auto 20px}
+.capa{text-align:center;position:relative;overflow:hidden}
+.capa h1{margin:0 auto}
+.capa .lead{font:400 19px/1.3 Barlow,sans-serif;max-width:30ch;margin:4px auto 20px}
 .botoes{display:flex;flex-direction:column;gap:14px;max-width:360px;margin:0 auto}
 @media(min-width:640px){.botoes{flex-direction:row;max-width:none;justify-content:center}}
 
@@ -153,25 +149,121 @@ footer a{display:inline-block;padding:8px 4px}
 .js .sobe{opacity:0;translate:0 18px;transition:opacity .5s ease,translate .5s ease,transform .25s ease}
 .js .sobe.vi{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.js .sobe{opacity:1;translate:none}}
+/* ===== v2: identidade v6, camadas e movimento ===== */
+body{background:#101011}
+section{padding-top:76px;padding-bottom:76px}
+section:not(.claro):not(.capa){background:radial-gradient(120% 60% at 85% 100%,rgba(255,25,20,.2),transparent 60%),radial-gradient(90% 50% at 0 0,rgba(255,255,255,.06),transparent 60%),#101011}
+.faixa{height:74px;margin:-37px 0;background:url(img/rasgo.webp) center/max(100%,1000px) 100% no-repeat;pointer-events:none}
+.progresso{position:fixed;left:0;top:0;height:7px;width:100%;background:var(--verm);border-block:2px solid var(--branco);transform-origin:0 50%;transform:scaleX(0);z-index:10}
+
+.capa{padding:0 20px 64px;min-height:max(620px,100svh);display:flex;flex-direction:column;isolation:isolate;background:#101011}
+.capa{--y:0px;--mx:0px}
+.cena{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.c-arruda{position:absolute;width:max(100%,620px);max-width:none;left:50%;top:4%;translate:-50% 0;transform:translate3d(calc(var(--mx)*.4),calc(var(--y)*.45),0);animation:zoom 14s ease-out both}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(16,16,17,.85) 70%,#101011 88%)}
+.brasas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.c-torcedor{position:absolute;z-index:0;pointer-events:none;height:54svh;min-height:350px;width:auto;max-width:none;left:50%;top:92px;translate:-50% 0;transform:translate3d(var(--mx),calc(var(--y)*.2),0);animation:sobe 1s .15s cubic-bezier(.2,.8,.2,1) both;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.capa .nome{width:min(230px,58%);margin:14px auto 0;animation:cai .7s ease both}
+.capa-texto{margin-top:auto;padding-top:max(185px,28svh);position:relative;z-index:1}
+.manchete{position:relative;padding:22px 0 18px}
+.manchete::before{content:"";position:absolute;left:50%;top:50%;width:max(115vw,620px);height:100%;translate:-50% -50%;rotate:-5deg;background:url(img/rasgo.webp) center/100% 100%;animation:risca .7s .45s cubic-bezier(.2,.8,.2,1) both}
+.capa .manchete h1{position:relative;font-size:clamp(46px,13.4vw,104px);max-width:none}
+.manchete h1 span{display:block;animation:pancada .5s .8s cubic-bezier(.2,1.4,.4,1) both}
+.manchete h1 span+span{animation-delay:.98s}
+.capa .botoes{gap:10px}
+.capa .lead{font-size:18px;margin-bottom:16px;animation:cai .6s 1.15s ease both}
+.capa .botoes{animation:cai .6s 1.3s ease both}
+@media(min-width:900px){
+  .capa{padding-inline:max(32px,calc(50% - 600px));min-height:max(660px,100svh)}
+  .cena::after{background:linear-gradient(90deg,#101011 22%,rgba(16,16,17,.5) 55%,transparent),linear-gradient(transparent 70%,#101011)}
+  .c-arruda{width:78%;left:auto;right:0;translate:0 0;top:0}
+  .c-torcedor{z-index:2;height:94%;left:auto;right:6%;translate:0 0;top:6%}
+  .capa .nome{margin:28px 0 0;width:250px}
+  .capa-texto{margin:auto 0;padding-top:20px;width:min(640px,56%);text-align:left}
+  .manchete::before{width:calc(100% + 45vw);left:-25vw;translate:0 -50%}
+  .capa .manchete h1{font-size:clamp(60px,6.6vw,100px)}
+  .capa .lead{margin-inline:0}
+  .capa .botoes{justify-content:flex-start;margin:0}
+}
+@keyframes zoom{from{scale:1.16;opacity:0}20%{opacity:1}to{scale:1}}
+@keyframes sobe{from{opacity:0;margin-top:90px}to{opacity:1;margin-top:0}}
+@keyframes cai{from{opacity:0;translate:0 -14px}}
+@keyframes risca{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+@keyframes pancada{from{opacity:0;scale:1.5}to{opacity:1;scale:1}}
+
+.js h2.sobe{rotate:-4deg;translate:-40px 0}
+.js h2.sobe.vi{rotate:0deg}
+
+.vitrine{margin-top:44px;max-width:560px}
+@media(min-width:900px){.vitrine{margin-inline:auto;text-align:center;max-width:640px}}
+.abas,.atalhos{display:flex;gap:8px;margin-bottom:14px}
+.abas button,.atalhos button{flex:1;min-height:48px;cursor:pointer;background:transparent;color:var(--branco);border:2px solid var(--branco);font:400 18px/1.1 Cond,sans-serif;text-transform:uppercase;padding:6px 4px;transition:background .25s,color .25s}
+.abas button[aria-pressed=true],.atalhos button[aria-pressed=true]{background:var(--branco);color:var(--preto)}
+.palquinho{display:grid;height:340px;border:3px solid var(--branco);background:#101011 url(img/arruda.webp) center 30%/cover;overflow:hidden}
+.ex{grid-area:1/1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;opacity:0;scale:1.06;transition:opacity .45s,scale .45s}
+.ex.on{opacity:1;scale:1}
+.cartao{display:flex;gap:16px;align-items:center;background:var(--branco);color:var(--preto);padding:18px;rotate:-2deg;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.tualogo{font:400 32px/1 Titulo,sans-serif;text-transform:uppercase;border:3px dashed var(--preto);background:var(--branco);color:var(--preto);padding:14px 16px;text-align:center}
+.qr{width:96px;height:96px;background:conic-gradient(var(--preto) 25%,#fff 0 50%,var(--preto) 0 75%,#fff 0) 0 0/24px 24px;border:8px solid var(--preto);outline:4px solid #fff}
+.relogio{position:absolute;left:16px;right:16px;bottom:16px;height:10px;background:rgba(255,255,255,.4)}
+.relogio i,.barras i{display:block;height:100%;background:var(--branco);transform-origin:left;animation:enche 4.5s linear infinite}
+@keyframes enche{from{transform:scaleX(0)}}
+.fone{position:relative;width:176px;height:308px;border:4px solid var(--branco);border-radius:20px;background:#101011;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.fone img{position:absolute;bottom:0;left:-12%;width:124%;max-width:none}
+.fone .tualogo{position:absolute;left:50%;top:44px;translate:-50% 0;rotate:-4deg;font-size:25px;white-space:nowrap}
+.fone .tualogo.canto{left:auto;right:8px;top:10px;translate:0 0;font-size:18px;padding:7px 9px}
+.barras{position:absolute;left:10px;right:10px;top:10px;height:4px;background:rgba(255,255,255,.35);z-index:1}
+.link{position:absolute;left:50%;bottom:22px;translate:-50% 0;background:var(--branco);color:var(--preto);border-radius:30px;padding:6px 16px;font:400 18px Cond,sans-serif;text-transform:uppercase;white-space:nowrap;animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{50%{scale:1.08}}
+.play{position:absolute;left:50%;top:44%;translate:-35% -50%;border:26px solid transparent;border-left:40px solid var(--branco);border-right:0;filter:drop-shadow(0 3px 8px #000)}
+
+.atalhos{margin-top:22px}
+.atalhos b{display:block;font:400 22px/1.1 Titulo,sans-serif}
+@media(max-width:899px){
+  .planos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:18px 20px 30px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .planos::-webkit-scrollbar{display:none}
+  .plano{flex:0 0 min(86%,420px);scroll-snap-align:center}
+  .js .plano.sobe{opacity:1;translate:0 0}
+}
+@media(min-width:900px){.atalhos{display:none}}
+
+.jogos li{position:relative;transition:transform .25s ease}
+.jogos li.passou{opacity:.45}
+.jogos li.proximo{outline:4px solid var(--verm);box-shadow:0 0 0 7px var(--branco)}
+.jogos li.proximo::after{content:"Próximo jogo";position:absolute;right:8px;top:-11px;background:var(--preto);color:var(--branco);border:2px solid var(--branco);font:400 14px/1 Cond,sans-serif;text-transform:uppercase;padding:4px 8px}
+@media(min-width:760px){.jogos{gap:18px}}
+
+.fim{overflow:hidden}
+.fim-torcedor{width:min(250px,62%);margin:-30px auto -40px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.ex{transition:none}}
 </style>
 </head>
 <body>
 
+<div class="progresso" aria-hidden="true"></div>
 <main>
 <section class="capa" id="capa">
+  <div class="cena" aria-hidden="true">
+    <img class="c-arruda" src="img/arruda.webp" width="1080" height="1120" alt="">
+    <canvas class="brasas"></canvas>
+  </div>
+  <img class="c-torcedor" src="img/torcedor.webp" width="640" height="963" alt="" fetchpriority="high">
   <img class="nome" src="img/nome.webp" width="900" height="379" alt="Shitbot Coral">
-  <div class="palco"><h1>Bote tua marca na resenha do Santa</h1></div>
-  <p class="lead">Plano de um mês: 4 vlogs no YouTube, mais stories e reels. Tua marca aparece jogo após jogo.</p>
-  <div class="botoes">
+  <div class="capa-texto">
+    <div class="manchete"><h1><span>Bote tua marca</span> <span>na resenha do Santa</span></h1></div>
+    <p class="lead">Plano de um mês: 4 vlogs no YouTube, mais stories e reels. Tua marca aparece jogo após jogo.</p>
+    <div class="botoes">
     <a class="botao br" href="#planos">Ver os planos do mês</a>
     <a class="botao verm" data-wa="geral" href="https://wa.me/5581994465372?text=Oi%21%20Vi%20a%20p%C3%A1gina%20de%20patroc%C3%ADnio%20do%20Shitbot%20Coral%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a>
+  </div>
   </div>
 </section>
 <span class="faixa" aria-hidden="true"></span>
 
 <section class="claro">
   <div class="miolo">
-    <h2>A galera que vai ver tua marca</h2>
+    <h2 class="sobe">A galera que vai ver tua marca</h2>
     <p class="abre">O Shitbot Coral é resenha de futebol sobre o Santa Cruz, com cachaça e arriação, feita no Recife por Gabriel. O carro-chefe é o vlog de jogo. Em 2027 o Santa joga a Série B, na mesma divisão de Sport e Náutico.</p>
     <p class="quando">Números dos painéis em 21/12/2026.</p>
     <h3 class="sub">Instagram</h3>
@@ -196,7 +288,7 @@ footer a{display:inline-block;padding:8px 4px}
 
 <section>
   <div class="miolo">
-    <h2>O que tua marca leva</h2>
+    <h2 class="sobe">O que tua marca leva</h2>
     <div class="entregas">
       <article><h3 class="etiqueta">Cobertura</h3><p>Um jogo ou um especial que vira 1 vlog no YouTube, com os stories e reels do plano. Jogo fora sem viagem a gente cobre do bar ou do estúdio. Sem jogo, pode ser um especial: contratações, Carnaval, evento do clube.</p></article>
       <article><h3 class="etiqueta">Stories</h3><p>No Master e no Camisa 10 são 2 por jogo, 1 antes e 1 depois. No Torcedor é 1 por jogo, antes ou depois. Pelo menos 1 story de cada jogo leva teu link.</p></article>
@@ -205,14 +297,41 @@ footer a{display:inline-block;padding:8px 4px}
       <article><h3 class="etiqueta">Tela de 30s no vlog</h3><p>Tua logo e teu QR code ficam 30 segundos na tela enquanto a gente fala da marca.</p></article>
       <article><h3 class="etiqueta">Tela de 15s no vlog</h3><p>Tua logo e teu QR code ficam 15 segundos na tela, sem fala.</p></article>
     </div>
+
+    <div class="vitrine sobe">
+      <h3 class="sub">Assim tua marca aparece</h3>
+      <div class="abas" role="group" aria-label="Escolher exemplo">
+        <button type="button" aria-pressed="true">Tela no vlog</button>
+        <button type="button" aria-pressed="false">Story</button>
+        <button type="button" aria-pressed="false">Reel</button>
+      </div>
+      <div class="palquinho" aria-hidden="true">
+        <div class="ex ex-vlog on">
+          <div class="cartao"><span class="tualogo">Tua logo</span><span class="qr"></span></div>
+          <span class="relogio"><i></i></span>
+        </div>
+        <div class="ex ex-story">
+          <div class="fone"><span class="barras"><i></i></span><img src="img/torcedor.webp" alt="" loading="lazy"><span class="tualogo">Tua logo</span><span class="link">Teu link</span></div>
+        </div>
+        <div class="ex ex-reel">
+          <div class="fone"><img src="img/torcedor2.webp" alt="" loading="lazy"><span class="tualogo canto">Tua logo</span><span class="play"></span></div>
+        </div>
+      </div>
+      <p class="aviso">Exemplo ilustrativo. A tela e a fala tu aprova antes.</p>
+    </div>
   </div>
 </section>
 <span class="faixa" aria-hidden="true"></span>
 
 <section id="planos">
   <div class="miolo">
-    <h2>Planos do mês</h2>
+    <h2 class="sobe">Planos do mês</h2>
     <p>Todo plano tem 4 coberturas em até 30 dias. Preço fixo, com ou sem clássico, e sem fidelidade.</p>
+    <div class="atalhos" role="group" aria-label="Ir pro plano">
+      <button type="button" aria-pressed="true">Master<b>R$ 6.000</b></button>
+      <button type="button" aria-pressed="false">Camisa 10<b>R$ 2.800</b></button>
+      <button type="button" aria-pressed="false">Torcedor<b>R$ 1.200</b></button>
+    </div>
     <div class="planos">
       <article class="plano master sobe">
         <header><h3>Master</h3><p>A marca principal do mês.</p></header>
@@ -282,7 +401,7 @@ footer a{display:inline-block;padding:8px 4px}
 
 <section>
   <div class="miolo">
-    <h2>Calendário</h2>
+    <h2 class="sobe">Calendário</h2>
     <h3 class="sub">Pernambucano 2027, 1ª fase (horário do Recife)</h3>
     <ul class="jogos">
       <li><time datetime="2027-01-06T20:30-03:00">06/01<span>20h30</span></time><div><b>Central x Santa Cruz</b><em>Lacerdão (Caruaru)</em></div></li>
@@ -303,7 +422,7 @@ footer a{display:inline-block;padding:8px 4px}
 
 <section class="claro">
   <div class="miolo estreito">
-    <h2>Como contratar</h2>
+    <h2 class="sobe">Como contratar</h2>
     <ol class="passos">
       <li>Escolhe o plano do mês e chama no WhatsApp.</li>
       <li>A gente confirma a vaga e as datas e manda o termo pra assinar.</li>
@@ -317,7 +436,7 @@ footer a{display:inline-block;padding:8px 4px}
 
 <section>
   <div class="miolo estreito">
-    <h2>Regras do jogo</h2>
+    <h2 class="sobe">Regras do jogo</h2>
     <ul class="regras">
       <li><b>Pagamento</b>O mês é pago antes de começar. No avulso, metade pra reservar e metade antes de o vlog ir ao ar.</li>
       <li><b>Prazo</b>O vlog costuma sair 2 dias depois do jogo, no máximo em 5. Os reels saem em até 7 dias depois do jogo.</li>
@@ -341,7 +460,7 @@ footer a{display:inline-block;padding:8px 4px}
 
 <section class="claro">
   <div class="miolo estreito">
-    <h2>Perguntas frequentes</h2>
+    <h2 class="sobe">Perguntas frequentes</h2>
     <details><summary>E se o Santa estiver perdendo?</summary><p>A entrega é a mesma: vlog, stories e reels do plano. Ganhando ou perdendo, a resenha sai.</p></details>
     <details><summary>E se não tiver jogo no mês?</summary><p>A cobertura pode ser um especial: contratações, Carnaval ou evento do clube.</p></details>
     <details><summary>Vocês vão em jogo fora?</summary><p>Nem sempre. Quando a gente não viaja, faz a cobertura de um bar ou do estúdio.</p></details>
@@ -357,7 +476,8 @@ footer a{display:inline-block;padding:8px 4px}
 <span class="faixa" aria-hidden="true"></span>
 
 <section class="fim" id="fim">
-  <h2>Bora fechar o mês?</h2>
+  <img class="fim-torcedor sobe" src="img/torcedor2.webp" width="560" height="836" alt="" loading="lazy">
+  <h2 class="sobe">Bora fechar o mês?</h2>
   <p>4 coberturas pra tua marca aparecer jogo após jogo. Chama no WhatsApp e diz qual plano tu quer.</p>
   <a class="botao verm" data-wa="geral" href="https://wa.me/5581994465372?text=Oi%21%20Vi%20a%20p%C3%A1gina%20de%20patroc%C3%ADnio%20do%20Shitbot%20Coral%20e%20quero%20saber%20mais.">Chamar no WhatsApp</a>
   <div class="contato">
@@ -404,6 +524,90 @@ if ("IntersectionObserver" in window) {
   });
   document.querySelectorAll("#capa, .plano .botao, .teste .botao, #fim").forEach(function (el) { obs.observe(el); });
 }
+// movimento: nada aqui empurra o conteúdo
+(function () {
+  var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var capa = document.getElementById("capa"), cena = capa, prog = document.querySelector(".progresso"), pedindo = false;
+  function rolou() {
+    pedindo = false;
+    var total = document.documentElement.scrollHeight - innerHeight;
+    prog.style.transform = "scaleX(" + Math.min(1, scrollY / total) + ")";
+    if (!calmo && scrollY < capa.offsetHeight) cena.style.setProperty("--y", scrollY + "px");
+  }
+  addEventListener("scroll", function () { if (!pedindo) { pedindo = true; requestAnimationFrame(rolou); } }, { passive: true });
+  if (!calmo && matchMedia("(pointer: fine)").matches) capa.addEventListener("pointermove", function (e) {
+    cena.style.setProperty("--mx", ((e.clientX / innerWidth - .5) * -22) + "px");
+  });
+
+  // exemplos: troca sozinho até alguém tocar
+  var abas = document.querySelectorAll(".abas button"), ex = document.querySelectorAll(".ex"), i = 0, visivel = false, manual = false;
+  function mostra(n) { i = n; abas.forEach(function (b, k) { b.setAttribute("aria-pressed", k === n); ex[k].classList.toggle("on", k === n); }); }
+  abas.forEach(function (b, k) { b.addEventListener("click", function () { manual = true; mostra(k); }); });
+
+  // atalhos de preço <-> cartões no celular
+  var trilho = document.querySelector(".planos"), cartoes = trilho.querySelectorAll(".plano"), atalhos = document.querySelectorAll(".atalhos button");
+  atalhos.forEach(function (b, k) {
+    b.addEventListener("click", function () {
+      var c = cartoes[k];
+      trilho.scrollTo({ left: c.offsetLeft - cartoes[0].offsetLeft, behavior: calmo ? "auto" : "smooth" });
+    });
+  });
+  trilho.addEventListener("scroll", function () {
+    var meio = trilho.getBoundingClientRect().left + trilho.clientWidth / 2, melhor = 0, dist = 1e9;
+    cartoes.forEach(function (c, k) { var r = c.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - meio); if (d < dist) { dist = d; melhor = k; } });
+    atalhos.forEach(function (b, k) { b.setAttribute("aria-pressed", k === melhor); });
+  }, { passive: true });
+
+  // próximo jogo (considera 2h de partida)
+  var achou = false;
+  document.querySelectorAll(".jogos li").forEach(function (li) {
+    var t = new Date(li.querySelector("time").dateTime).getTime() + 72e5;
+    if (t < Date.now()) li.classList.add("passou"); else if (!achou) { li.classList.add("proximo"); achou = true; }
+  });
+
+  // brasas subindo na capa
+  var cv = document.querySelector(".brasas"), c = cv.getContext("2d"), ps = [], naTela = true, rodando = false;
+  function mede() { cv.width = cv.offsetWidth; cv.height = cv.offsetHeight; }
+  function quadro() {
+    if (!naTela || document.hidden) { rodando = false; return; }
+    c.clearRect(0, 0, cv.width, cv.height);
+    ps.forEach(function (p) {
+      p.y -= p.v; p.x += Math.sin((p.y + p.f) / 40) * .4;
+      if (p.y < 0) { p.y = cv.height; p.x = Math.random() * cv.width; }
+      c.globalAlpha = Math.min(1, p.y / cv.height) * .8; c.fillStyle = p.c;
+      c.fillRect(p.x, p.y, p.t, p.t);
+    });
+    requestAnimationFrame(quadro);
+  }
+  function liga() { if (!rodando && !calmo) { rodando = true; requestAnimationFrame(quadro); } }
+  mede(); addEventListener("resize", mede);
+  for (var n = 0; n < 45; n++) ps.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, v: .3 + Math.random() * .9, t: 1 + Math.random() * 2.5, f: Math.random() * 999, c: n % 3 ? "#ff1914" : "#fff" });
+  document.addEventListener("visibilitychange", liga);
+
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; if (naTela) liga(); }).observe(capa);
+  new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }, { threshold: .5 }).observe(document.querySelector(".palquinho"));
+  if (!calmo) setInterval(function () { if (visivel && !manual && !document.hidden) mostra((i + 1) % 3); }, 4500);
+
+  // números contam uma vez; o texto final é o original
+  if (!calmo) {
+    var conta = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        conta.unobserve(e.target);
+        var el = e.target, fim = el.textContent, m = fim.match(/^([\d.,]+)(.*)$/);
+        if (!m || / a /.test(fim)) return;
+        var alvo = parseFloat(m[1].replace(",", ".")), casas = (m[1].split(",")[1] || "").length, t0 = performance.now();
+        (function passo(t) {
+          var k = Math.min(1, (t - t0) / 900);
+          el.textContent = k < 1 ? (alvo * (1 - Math.pow(1 - k, 3))).toFixed(casas).replace(".", ",") + m[2] : fim;
+          if (k < 1) requestAnimationFrame(passo);
+        })(t0);
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll(".numeros b").forEach(function (b) { conta.observe(b); });
+  }
+})();
 </script>
 </body>
 </html>
