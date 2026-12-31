@@ -163,9 +163,10 @@ section:not(.claro):not(.capa){background:radial-gradient(120% 60% at 85% 100%,r
 .c-arruda{position:absolute;width:max(100%,620px);max-width:none;left:50%;top:4%;translate:-50% 0;transform:translate3d(calc(var(--mx)*.4),calc(var(--y)*.45),0);animation:zoom 14s ease-out both}
 .cena::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(16,16,17,.85) 70%,#101011 88%)}
 .brasas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.c-torcedor{position:absolute;z-index:0;pointer-events:none;height:380px;width:auto;max-width:none;left:50%;top:84px;translate:-50% 0;transform:translate3d(var(--mx),calc(var(--y)*.2),0);animation:sobe 1s .15s cubic-bezier(.2,.8,.2,1) both;-webkit-mask-image:linear-gradient(#000 94%,transparent);mask-image:linear-gradient(#000 94%,transparent)}
-.capa .nome{width:min(230px,58%);margin:14px auto 0;animation:cai .7s ease both}
-.capa-texto{margin-top:auto;padding-top:336px;position:relative;z-index:1}
+@media(max-width:899px),(pointer:coarse){.brasas{display:none}.c-arruda,.c-torcedor{transform:none}.c-arruda{animation:none}}
+.c-torcedor{position:absolute;z-index:1;pointer-events:none;height:380px;width:auto;max-width:none;left:50%;top:112px;translate:-50% 0;transform:translate3d(var(--mx),calc(var(--y)*.2),0);animation:sobe 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.capa .nome{position:relative;z-index:0;width:min(300px,82%);margin:22px auto 0;animation:cai .7s ease both}
+.capa-texto{margin-top:auto;padding-top:336px;position:relative;z-index:2}
 .manchete{position:relative;padding:22px 0 18px}
 .manchete::before{content:"";position:absolute;left:50%;top:50%;width:max(115vw,620px);height:100%;translate:-50% -50%;rotate:-5deg;background:url(img/rasgo.webp) center/100% 100%;animation:risca .7s .45s cubic-bezier(.2,.8,.2,1) both}
 .capa .manchete h1{position:relative;font-size:clamp(46px,13.4vw,104px);max-width:none}
@@ -178,8 +179,9 @@ section:not(.claro):not(.capa){background:radial-gradient(120% 60% at 85% 100%,r
   .capa{padding-inline:max(32px,calc(50% - 600px));min-height:max(660px,100svh)}
   .cena::after{background:linear-gradient(90deg,#101011 22%,rgba(16,16,17,.5) 55%,transparent),linear-gradient(transparent 70%,#101011)}
   .c-arruda{width:78%;left:auto;right:0;translate:0 0;top:0}
-  .c-torcedor{z-index:2;height:min(90%,62vw);left:auto;right:1%;translate:0 0;top:auto;bottom:0}
-  .capa .nome{margin:28px 0 0;width:250px}
+  .capa{--alt:min(max(540px,80svh),58vw)}
+  .c-torcedor{z-index:3;height:var(--alt);left:auto;right:1%;translate:0 0;top:auto;bottom:0}
+  .capa .nome{position:absolute;margin:0;width:calc(var(--alt)*.68);right:1%;bottom:calc(var(--alt)*.91)}
   .capa-texto{margin:auto 0;padding-top:20px;width:min(640px,56%);text-align:left}
   .manchete::before{width:135vw;left:-25vw;translate:0 -50%}
   .capa .manchete h1{font-size:clamp(60px,6.6vw,100px)}
@@ -222,7 +224,7 @@ section:not(.claro):not(.capa){background:radial-gradient(120% 60% at 85% 100%,r
 .atalhos button[aria-pressed=true]{background:var(--branco);color:var(--preto)}
 .atalhos b{display:block;font:400 22px/1.1 Titulo,sans-serif}
 @media(max-width:899px){
-  .planos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -20px;padding:18px 20px 30px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .planos{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:14px;margin:0 -20px;padding:18px 20px 30px;scrollbar-width:none}
   .planos::-webkit-scrollbar{display:none}
   .plano{flex:0 0 min(86%,420px);scroll-snap-align:center}
   .js .plano.sobe{opacity:1;translate:0 0}
@@ -250,7 +252,7 @@ section:not(.claro):not(.capa){background:radial-gradient(120% 60% at 85% 100%,r
     <img class="c-arruda" src="img/arruda.webp" width="1080" height="1120" alt="">
     <canvas class="brasas"></canvas>
   </div>
-  <img class="c-torcedor" src="img/torcedor.webp" width="760" height="1116" alt="" fetchpriority="high">
+  <img class="c-torcedor" src="img/torcedor-v2.webp" width="760" height="1116" alt="" fetchpriority="high">
   <img class="nome" src="img/nome.webp" width="900" height="379" alt="Shitbot Coral">
   <div class="capa-texto">
     <div class="manchete"><h1><span>Bote sua marca</span> <span>na resenha</span></h1></div>
@@ -504,11 +506,13 @@ if ("IntersectionObserver" in window) {
 (function () {
   var calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var capa = document.getElementById("capa"), cena = capa, prog = document.querySelector(".progresso"), pedindo = false;
+  // no celular: sem brasas nem paralaxe, que travam a rolagem
+  var leve = matchMedia("(max-width:899px), (pointer:coarse)").matches;
   function rolou() {
     pedindo = false;
     var total = document.documentElement.scrollHeight - innerHeight;
     prog.style.transform = "scaleX(" + Math.min(1, scrollY / total) + ")";
-    if (!calmo && scrollY < capa.offsetHeight) cena.style.setProperty("--y", scrollY + "px");
+    if (!calmo && !leve && scrollY < capa.offsetHeight) cena.style.setProperty("--y", scrollY + "px");
   }
   addEventListener("scroll", function () { if (!pedindo) { pedindo = true; requestAnimationFrame(rolou); } }, { passive: true });
   if (!calmo && matchMedia("(pointer: fine)").matches) capa.addEventListener("pointermove", function (e) {
@@ -550,7 +554,7 @@ if ("IntersectionObserver" in window) {
     });
     requestAnimationFrame(quadro);
   }
-  function liga() { if (!rodando && !calmo) { rodando = true; requestAnimationFrame(quadro); } }
+  function liga() { if (!rodando && !calmo && !leve) { rodando = true; requestAnimationFrame(quadro); } }
   mede(); addEventListener("resize", mede);
   for (var n = 0; n < 45; n++) ps.push({ x: Math.random() * cv.width, y: Math.random() * cv.height, v: .3 + Math.random() * .9, t: 1 + Math.random() * 2.5, f: Math.random() * 999, c: n % 3 ? "#ff1914" : "#fff" });
   document.addEventListener("visibilitychange", liga);
